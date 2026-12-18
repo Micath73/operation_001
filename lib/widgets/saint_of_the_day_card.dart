@@ -1,6 +1,6 @@
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:operation_001/controllers/saint_of_the_day_controller.dart';
+import 'package:operation_001/theme.dart';
 import 'package:operation_001/models/saint_model.dart';
 import 'package:operation_001/screens/saint_detail_screen.dart';
 
@@ -30,8 +30,9 @@ class SaintOfDayCard extends StatelessWidget {
             height: 140,
             margin: const EdgeInsets.symmetric(vertical: 8),
             decoration: BoxDecoration(
-              color: colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
-              borderRadius: BorderRadius.circular(20),
+              color: colorScheme.surface,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: colorScheme.outline),
             ),
             child: const Center(child: CircularProgressIndicator()),
           );
@@ -47,45 +48,17 @@ class SaintOfDayCard extends StatelessWidget {
             height: 140,
             margin: const EdgeInsets.symmetric(vertical: 8),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(20),
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  colorScheme.primary,
-                  Color.lerp(colorScheme.primary, Colors.black, 0.35)!,
-                ],
-              ),
+              color: colorScheme.surface,
+              borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: colorScheme.secondary.withValues(alpha: 0.35),
-                width: 1.2,
+                color: AppColors.of(context).goldDecorative,
+                width: 1,
               ),
-              boxShadow: [
-                BoxShadow(
-                  color: colorScheme.primary.withValues(alpha: 0.25),
-                  blurRadius: 10,
-                  offset: const Offset(0, 4),
-                ),
-              ],
             ),
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(20),
+              borderRadius: BorderRadius.circular(16),
               child: Stack(
                 children: [
-                  // Ambient light glow spot in the background
-                  Positioned(
-                    right: -20,
-                    top: -20,
-                    child: Container(
-                      width: 130,
-                      height: 130,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: colorScheme.secondary.withValues(alpha: 0.18),
-                      ),
-                    ),
-                  ),
-
                   // Main Content Row
                   Padding(
                     padding: const EdgeInsets.all(12.0),
@@ -97,17 +70,7 @@ class SaintOfDayCard extends StatelessWidget {
                           height: double.infinity,
                           decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(14),
-                            border: Border.all(
-                              color: colorScheme.secondary.withValues(alpha: 0.5),
-                              width: 1.2,
-                            ),
-                            boxShadow: [
-                              BoxShadow(
-                                color: Colors.black.withValues(alpha: 0.3),
-                                blurRadius: 6,
-                                offset: const Offset(0, 2),
-                              ),
-                            ],
+                            border: Border.all(color: colorScheme.outline),
                           ),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(13),
@@ -119,10 +82,10 @@ class SaintOfDayCard extends StatelessWidget {
                               alignment: Alignment.topCenter,
                               errorBuilder: (context, error, stackTrace) {
                                 return Container(
-                                  color: const Color(0xFF1E293B),
-                                  child: const Icon(
+                                  color: colorScheme.surfaceContainerHighest,
+                                  child: Icon(
                                     Icons.church_rounded,
-                                    color: Color(0xFFC9A24B),
+                                    color: colorScheme.primary,
                                     size: 36,
                                   ),
                                 );
@@ -144,7 +107,7 @@ class SaintOfDayCard extends StatelessWidget {
                                   Text(
                                     primary.isSolemnity ? 'SOLEMNITY' : 'SAINT OF THE DAY',
                                     style: TextStyle(
-                                      color: colorScheme.secondary,
+                                      color: colorScheme.onSurfaceVariant,
                                       fontSize: 10.5,
                                       fontWeight: FontWeight.bold,
                                       letterSpacing: 1.2,
@@ -158,13 +121,13 @@ class SaintOfDayCard extends StatelessWidget {
                                         vertical: 2,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: colorScheme.secondary.withValues(alpha: 0.22),
+                                        color: colorScheme.secondaryContainer,
                                         borderRadius: BorderRadius.circular(6),
                                       ),
                                       child: Text(
                                         '+$extraCount More',
                                         style: TextStyle(
-                                          color: colorScheme.secondary,
+                                          color: colorScheme.onSecondaryContainer,
                                           fontSize: 9.5,
                                           fontWeight: FontWeight.bold,
                                         ),
@@ -178,8 +141,8 @@ class SaintOfDayCard extends StatelessWidget {
                                 primary.name,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
-                                style: const TextStyle(
-                                  color: Colors.white, // Crisp white contrast
+                                style: TextStyle(
+                                  color: colorScheme.onSurface,
                                   fontSize: 17,
                                   fontWeight: FontWeight.bold,
                                   height: 1.2,
@@ -193,7 +156,7 @@ class SaintOfDayCard extends StatelessWidget {
                                   vertical: 6,
                                 ),
                                 decoration: BoxDecoration(
-                                  color: colorScheme.secondary,
+                                  color: colorScheme.secondaryContainer,
                                   borderRadius: BorderRadius.circular(8),
                                 ),
                                 child: Row(
@@ -202,7 +165,7 @@ class SaintOfDayCard extends StatelessWidget {
                                     Text(
                                       'Reflect Today',
                                       style: TextStyle(
-                                        color: colorScheme.onSecondary,
+                                        color: colorScheme.onSecondaryContainer,
                                         fontSize: 11.5,
                                         fontWeight: FontWeight.bold,
                                       ),
@@ -211,7 +174,7 @@ class SaintOfDayCard extends StatelessWidget {
                                     Icon(
                                       Icons.arrow_forward_rounded,
                                       size: 13,
-                                      color: colorScheme.onSecondary,
+                                      color: colorScheme.onSecondaryContainer,
                                     ),
                                   ],
                                 ),
@@ -248,14 +211,18 @@ class SaintOfDayCard extends StatelessWidget {
     showModalBottomSheet<void>(
       context: context,
       isScrollControlled: true,
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.of(context).containerHigh,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
       builder: (sheetContext) {
         return SafeArea(
           child: Container(
-            margin: const EdgeInsets.all(12),
             decoration: BoxDecoration(
-              color: Theme.of(sheetContext).colorScheme.surface,
-              borderRadius: BorderRadius.circular(24),
+              color: AppColors.of(sheetContext).containerHigh,
+              borderRadius: const BorderRadius.vertical(
+                top: Radius.circular(24),
+              ),
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
@@ -265,7 +232,7 @@ class SaintOfDayCard extends StatelessWidget {
                   width: 36,
                   height: 4,
                   decoration: BoxDecoration(
-                    color: Colors.black26,
+                    color: Theme.of(sheetContext).colorScheme.outlineVariant,
                     borderRadius: BorderRadius.circular(2),
                   ),
                 ),
@@ -286,16 +253,20 @@ class SaintOfDayCard extends StatelessWidget {
                     shrinkWrap: true,
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
                     itemCount: saints.length,
-                    separatorBuilder: (_, __) => const Divider(height: 1),
+                    separatorBuilder: (_, _) => const Divider(height: 1),
                     itemBuilder: (_, index) {
                       final s = saints[index];
                       return ListTile(
                         leading: CircleAvatar(
-                          backgroundColor: const Color(0xFF1E293B),
+                          backgroundColor: Theme.of(sheetContext).colorScheme.surfaceContainerHigh,
                           foregroundImage: AssetImage(
                             s.imagePath.isNotEmpty ? s.imagePath : 'assets/saints/placeholder.jpg',
                           ),
-                          child: const Icon(Icons.church, size: 18, color: Color(0xFFC9A24B)),
+                          child: Icon(
+                            Icons.church,
+                            size: 18,
+                            color: Theme.of(sheetContext).colorScheme.primary,
+                          ),
                         ),
                         title: Text(s.name),
                         subtitle: Text(

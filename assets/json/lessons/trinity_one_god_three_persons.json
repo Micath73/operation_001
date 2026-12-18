@@ -1,173 +1,230 @@
 {
   "id": "trinity_one_god_three_persons",
   "title": "The Trinity: One God in Three Persons",
+  "titleAm": "ቅድስት ሥላሴ፦ በሦስት አካላት አንድ አምላክ",
   "category": "Catechism",
+  "categoryAm": "ትምህርተ ክርስቶስ",
   "summary": "The Most Holy Trinity is the central mystery of Christian faith and life: one God existing eternally as three distinct divine Persons—Father, Son, and Holy Spirit—consubstantial and inseparable in being and operation.",
+  "summaryAm": "ቅድስት ሥላሴ የክርስትና እምነትና ሕይወት ማዕከላዊ ምሥጢር ነው፤ እርሱም አንድ አምላክ ዘላለማዊ በሆነው በሦስት አካላት — አብ፣ ወልድና መንፈስ ቅዱስ — የሚኖር፤ አካላቱ በሕላዌ አንድ ሲሆኑ በሕላዌያቸውም ሆነ በሥራቸው የማይነጣጠሉ ናቸው።",
   "blocks": [
     {
       "type": "heading",
-      "text": "Introduction: The Central Mystery of Faith"
+      "text": "Introduction: The Central Mystery of Faith",
+      "textAm": "መግቢያ፦ ማዕከላዊ የእምነት ምስጢር"
     },
     {
       "type": "paragraph",
-      "text": "The mystery of the Most Holy Trinity stands at the heart of Christian belief and practice. It is the mystery of God in himself—the source from which all other mysteries of faith flow and the light that illuminates them. The entire history of salvation is the story of how the one true God, Father, Son, and Holy Spirit, reveals himself to humanity and draws us into communion with his divine life. [CCC 234]"
+      "text": "The mystery of the Most Holy Trinity stands at the heart of Christian belief and practice. It is the mystery of God in himself—the source from which all other mysteries of faith flow and the light that illuminates them. The entire history of salvation is the story of how the one true God, Father, Son, and Holy Spirit, reveals himself to humanity and draws us into communion with his divine life. [CCC 234]",
+      "textAm": "የቅድስት ሥላሴ ምስጢር የክርስትና እምነትና ሕይወት ሁነኛ ምስጢር ነው፡፡ ይህ በእግዚአብሔር በራሱ ውስጥ ያለ ምስጢር ነው፡፡ ስለዚህም የሌሎቹ የእምነት ምስጢራት ሁሉ ምንጭና የሚያብራራቸውም ብርሃን ነው፡፡ በ«እምነት እውነታዎች ቅደም ተከተል» በጣም መሠረታዊና አስፈላጊ የሆነ ትምህርት ነው፡፡ የድኅነት መላው ታሪክ አንድ እውነተኛ አምላክ፣ አብ፣ ወልድና መንፈስ ቅዱስ፣ ራሱን ለሰዎች ከሚገልጥበትና «ከኃጢአት የሚመለሱትን ከርሱ ጋር አንድ ከሚያደርግበት» መንገድና ብልሀት ታሪክ ጋር አንድ ነው፡፡ [CCC 234]"
     },
     {
       "type": "scripture",
       "reference": "Matthew 28:19 (RSV-CE)",
-      "text": "Go therefore and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit."
+      "referenceAm": "ማቴዎስ 28፥19",
+      "text": "Go therefore and make disciples of all nations, baptizing them in the name of the Father and of the Son and of the Holy Spirit.",
+      "textAm": "እንግዲህ ሂዱና አሕዛብን ሁሉ በአብና በወልድ በመንፈስ ቅዱስም ስም እያጠመቃችኋቸው ደቀ መዛሙርት አድርጓቸው።"
     },
     {
       "type": "callout",
       "title": "CCC 234: Central Mystery",
-      "text": "The Trinity is the central mystery of Christian faith and life, the mystery of God in himself, and the source of all other mysteries of faith."
+      "titleAm": "ትምህርተ ክርስቶስ 234፦ ሁነኛው ምስጢር",
+      "text": "The Trinity is the central mystery of Christian faith and life, the mystery of God in himself, and the source of all other mysteries of faith.",
+      "textAm": "የቅድስት ሥላሴ ምስጢር የክርስትና እምነትና ሕይወት ሁነኛ ምስጢር ነው፡፡ ይህ በእግዚአብሔር በራሱ ውስጥ ያለ ምስጢር ነው፡፡ ስለዚህም የሌሎቹ የእምነት ምስጢራት ሁሉ ምንጭና የሚያብራራቸውም ብርሃን ነው፡፡"
     },
     {
       "type": "heading",
-      "text": "I. The Revelation of the Trinity"
+      "text": "I. The Revelation of the Trinity",
+      "textAm": "I. የቅድስት ሥላሴ መገለጥ"
     },
     {
       "type": "paragraph",
-      "text": "The Trinity is a mystery of faith in the strict sense—a truth hidden in God that could never be known unless God himself revealed it. While traces of God's Trinitarian being appear in creation and throughout the Old Testament, the full mystery of God's inner life as Father, Son, and Holy Spirit remained inaccessible until the Incarnation of the Son and the sending of the Holy Spirit. [CCC 237]"
+      "text": "The Trinity is a mystery of faith in the strict sense—a truth hidden in God that could never be known unless God himself revealed it. While traces of God's Trinitarian being appear in creation and throughout the Old Testament, the full mystery of God's inner life as Father, Son, and Holy Spirit remained inaccessible until the Incarnation of the Son and the sending of the Holy Spirit. [CCC 237]",
+      "textAm": "ቅድስት ሥላሴ በትክክለኛ አገላለጽ፣ የእምነት ምስጢር ነው፤ «በእግዚአብሔር ውስጥ ከተደበቁትና በእግዚአብሔር እስከ አልተገለጡም ድረስ ከቶ ሊታወቁ ከማይችሉት ምስጢራት አንዱ ነው፡፡» በርግጠኝነት ለመናገር፣ የሥላሴን ሦስትነት አንዳንድ ምልክቶች በብሉይ ኪዳን ውስጥ በሰፈረው መገለጥና ፍጥረትን በሚመለከት ሥራው አመላክቷል፡፡ ነገር ግን፣ የቅድስት ሥላሴነቱ ጥልቅ ህላዌ በሰው አእምሮ ብቻ ወይም የእግዚአብሔር ልጅ ሥጋ ከመልበሱና መንፈስ ቅዱስ ከመውረዱ በፊት በነበረው በእስራኤል እምነት እንኳ ሊደረስበት የማይችል ምስጢር ነው፡፡ [CCC 237]"
     },
     {
       "type": "paragraph",
-      "text": "The Church distinguishes between theology (the mystery of God's inmost Trinitarian life) and economy (all the works by which God reveals himself). Through God's saving works in history, the mystery of his inner life is disclosed to us; and conversely, the mystery of the Trinity illuminates our understanding of all God's works. [CCC 236]"
+      "text": "The Church distinguishes between theology (the mystery of God's inmost Trinitarian life) and economy (all the works by which God reveals himself). Through God's saving works in history, the mystery of his inner life is disclosed to us; and conversely, the mystery of the Trinity illuminates our understanding of all God's works. [CCC 236]",
+      "textAm": "የቤተ ክርስቲያን አበው በሥነ ሃይማኖትና በነገረ መለኮት መካከል ልዩነት ያደርጋሉ፤ «ሥነ ሃይማኖት» በቅድስት ሥላሴ ውስጥ ስለሚገኘው የእግዚአብሔር ጥልቅ የሕይወት ምስጢር ያወሳል፡፡ «ነገረ መለኮት» ደግሞ እግዚአብሔር ራሱን በሚገልጥባቸውና ሕይወቱን በሚያንጸባርቅባቸው በመላው ሥራዎቹ ላይ ያተኩራል፡፡ በነገረ መለኮት አማካይነት ሥነ ሃይማኖት ይገለጥልናል፤ በአንጻሩ ደግሞ ሥነ ሃይማኖት ጠቅላላውን ነገረ መለኮት ያብራራልናል፡፡ [CCC 236]"
     },
     {
       "type": "scripture",
       "reference": "John 1:1, 14 (RSV-CE)",
-      "text": "In the beginning was the Word, and the Word was with God, and the Word was God. And the Word became flesh and dwelt among us."
+      "referenceAm": "ዮሐንስ 1፥1፣ 14",
+      "text": "In the beginning was the Word, and the Word was with God, and the Word was God. And the Word became flesh and dwelt among us.",
+      "textAm": "በመጀመሪያ ቃል ነበረ፤ ቃልም ከእግዚአብሔር ጋር ነበረ፤ ቃልም እግዚአብሔር ነበረ። ቃልም ሥጋ ሆነ፤ በእኛም አደረ።"
     },
     {
       "type": "heading",
-      "text": "II. The Father Revealed by the Son"
+      "text": "II. The Father Revealed by the Son",
+      "textAm": "II. የአብ በወልድ መገለጥ"
     },
     {
       "type": "paragraph",
-      "text": "Jesus Christ revealed God as Father in an entirely new way. He is not Father merely as Creator, but eternally Father in relation to his only Son, who is eternally Son only in relation to the Father. Jesus alone fully knows the Father and reveals him to those to whom the Son chooses to make him known. [CCC 240]"
+      "text": "Jesus Christ revealed God as Father in an entirely new way. He is not Father merely as Creator, but eternally Father in relation to his only Son, who is eternally Son only in relation to the Father. Jesus alone fully knows the Father and reveals him to those to whom the Son chooses to make him known. [CCC 240]",
+      "textAm": "ኢየሱስ ተሰምቶ በማይታወቅ አኳኋን የእግዚአብሔርን አባትነት ገለጠ። አባት የሆነው ፈጣሪ በመሆኑ ብቻ አይደለም፤ ልጁ ከአባቱ ጋር ባለው ግንኙነት ብቻ ልጅ እንደሆነ ሁሉ፣ በተቃራኒው እሱም ከአንድያ ልጁ ጋር ባለው ግንኙነት ዘላለማዊ አባት ነው። «ከአብ በቀር ወልድን የሚያውቅ ማንም የለም፤ እንዲሁም ከወልድ በቀር አብን የሚያውቅ የለም፤ ወልድ ሊገልጥለት ፈቃዱ ካልሆነ ማንም አብን ሊያውቅ አይችልም።» [CCC 240]"
     },
     {
       "type": "scripture",
       "reference": "John 14:9-10 (RSV-CE)",
-      "text": "He who has seen me has seen the Father; how can you say, 'Show us the Father'? Do you not believe that I am in the Father and the Father in me?"
+      "referenceAm": "ዮሐንስ 14፥9-10",
+      "text": "He who has seen me has seen the Father; how can you say, 'Show us the Father'? Do you not believe that I am in the Father and the Father in me?",
+      "textAm": "እኔን ያየ አብን አይቶአል፤ እንዴት አንተ፦ አብን አሳየን ትላለህ? እኔ በአብ እንዳለሁ አብም በእኔ እንዳለ አታምንምን?"
     },
     {
       "type": "paragraph",
-      "text": "Following apostolic tradition, the Church confessed at the Council of Nicaea (325) that the Son is consubstantial with the Father—one God with him. The Council of Constantinople (381) further proclaimed the Son as eternally begotten of the Father, true God from true God, begotten not made, of one being with the Father. [CCC 242]"
+      "text": "Following apostolic tradition, the Church confessed at the Council of Nicaea (325) that the Son is consubstantial with the Father—one God with him. The Council of Constantinople (381) further proclaimed the Son as eternally begotten of the Father, true God from true God, begotten not made, of one being with the Father. [CCC 242]",
+      "textAm": "ይህንኑ ሐዋርያዊ ወግ በመከተል ቤተ ክርስቲያን (በ325 ዓ.ም.) በኒቂያ በተካሄደው የመጀመሪያው የአብያተ ክርስቲያናት ጠቅላላ ጉባኤ ላይ ወልድ ከአብ «የማይነጠል»፣ ማለትም ያለው አንድና ብቸኛ አምላክ መሆኑን ያረጋገጠችው፡፡ በ381 ዓ.ም. በቁስጥንጥንያ የተካሄደው ሁለተኛው የአብያተ ክርስቲያናት ጉባኤ የኒቂያ ጸሎተ ሃይማኖትን ሲያጠናቅር ይህንኑ አባባል በማስረገጥ «የእግዚአብሔር አንድያ ልጅ፣ የአብ ዘላለማዊ ልጅ፣ ከብርሃን የተገኘ ብርሃን፣ ከእውነተኛ አምላክ የተገኘ እውነተኛ አምላክ የተወለደ እንጂ ያልተፈጠረ፣ ከአብም ጋር እኩል» የሆነ እንደሆነ አረጋግጧል፡፡ [CCC 242]"
     },
     {
       "type": "callout",
       "title": "CCC 242: Consubstantial Son",
-      "text": "The Church confesses the Son as consubstantial with the Father—eternally begotten, true God from true God, one in being with the Father."
+      "titleAm": "ትምህርተ ክርስቶስ 242፦ ከአብ ጋር በሕላዌ አንድ የሆነ ወልድ",
+      "text": "The Church confesses the Son as consubstantial with the Father—eternally begotten, true God from true God, one in being with the Father.",
+      "textAm": "ቤተ ክርስቲያን ወልድን ከአብ ጋር በሕላዌ አንድ እንደሆነ ታምናለች፤ ለዘለዓለም አንድያ ልጅ የሆነ፣ ከእውነተኛ አምላክ የተገኘ እውነተኛ አምላክ፣ ከአብ ጋር አንድ ሕላዌ ያለው ነው።"
     },
     {
       "type": "heading",
-      "text": "III. The Holy Spirit: Lord and Giver of Life"
+      "text": "III. The Holy Spirit: Lord and Giver of Life",
+      "textAm": "III. መንፈስ ቅዱስ፦ ጌታና ሕይወት ሰጪ"
     },
     {
       "type": "paragraph",
-      "text": "Before his Passion, Jesus promised to send another Advocate, the Holy Spirit, who had been at work since creation and spoken through the prophets. The Spirit would remain with the disciples, teaching them and guiding them into all truth, thus revealing himself as another divine Person alongside the Father and the Son. [CCC 243]"
+      "text": "Before his Passion, Jesus promised to send another Advocate, the Holy Spirit, who had been at work since creation and spoken through the prophets. The Spirit would remain with the disciples, teaching them and guiding them into all truth, thus revealing himself as another divine Person alongside the Father and the Son. [CCC 243]",
+      "textAm": "ከፋሲካው በፊት፣ ኢየሱስ «ሌላ ጰራቅሊጦስ» (ጠበቃ)፣ የሆነውን መንፈስ ቅዱስን እንደሚልክ አበሰረ። ከፍጥረተ ዓለም ጀምሮ ሲሰራ የቆየውና ቀደም ሲልም «በነቢያቱ አፍ የተናገረው» «መንፈስ ቅዱስ አሁን ከደቀ መዛሙርቱ ጋር ሆኖና በእነርሱም ውስጥ ሰርፆ ያስተምራቸዋል፣ «ወደ እውነቱ ሁሉ» ይመራቸዋል፡፡ በዚህም አኳኋን መንፈስ ቅዱስ ከኢየሱስና ከአብ ጋር ሌላው መለኮታዊ አካል መሆኑ ተገለጠ፡፡ [CCC 243]"
     },
     {
       "type": "paragraph",
-      "text": "The eternal origin of the Holy Spirit is made known through his mission in time. The Spirit is sent by the Father in the name of the Son and by the Son from the Father, revealing the full mystery of the Trinity after Jesus' glorification. [CCC 244]"
+      "text": "The eternal origin of the Holy Spirit is made known through his mission in time. The Spirit is sent by the Father in the name of the Son and by the Son from the Father, revealing the full mystery of the Trinity after Jesus' glorification. [CCC 244]",
+      "textAm": "የመንፈስ ቅዱስ ዘላለማዊ ምንጭ በጊዜ ሂደት በተልእኮ ተከሠተ፡፡ መንፈስ ቅዱስ ለሐዋርያቱና ለቤተ ክርስቲያን ከአብ፣ በወልድ ስም፣ እንዲሁም ወልድ ወደ አብ ከተመለሰ በኋላ በራሱ በወልድ በአካል የተላከ ነው፡፡ ከኢየሱስ መክበር በኋላ የመንፈስ ቅዱስ በአካል መላክ የቅድስት ሥላሴን ምስጢር በተሟላ መልኩ ይገልጣል፡፡ [CCC 244]"
     },
     {
       "type": "scripture",
       "reference": "2 Corinthians 13:14 (RSV-CE)",
-      "text": "The grace of the Lord Jesus Christ and the love of God and the fellowship of the Holy Spirit be with you all."
+      "referenceAm": "2 ቆሮንቶስ 13፥14",
+      "text": "The grace of the Lord Jesus Christ and the love of God and the fellowship of the Holy Spirit be with you all.",
+      "textAm": "የጌታ የኢየሱስ ክርስቶስ ጸጋ፣ የእግዚአብሔርም ፍቅር፣ የመንፈስ ቅዱስም ኅብረት ከሁላችሁ ጋር ይሁን።"
     },
     {
       "type": "callout",
       "title": "CCC 245: The Spirit's Origin",
-      "text": "The Church confesses the Holy Spirit as proceeding from the Father, the source of the whole divinity, while also being sent by the Son, revealing his eternal relation to both Father and Son."
+      "titleAm": "ትምህርተ ክርስቶስ 245፦ የመንፈስ ቅዱስ ምንጭ",
+      "text": "The apostolic faith concerning the Spirit was confessed by the second ecumenical council at Constantinople (381): \"We believe in the Holy Spirit, the Lord and giver of life, who proceeds from the Father.\" By this confession, the Church recognizes the Father as \"the source and origin of the whole divinity\". But the eternal origin of the Spirit is not unconnected with the Son's origin: \"The Holy Spirit, the third person of the Trinity, is God, one and equal with the Father and the Son, of the same substance and also of the same nature. . . Yet he is not called the Spirit of the Father alone,. . . but the Spirit of both the Father and the Son.\" The Creed of the Church from the Council of Constantinople confesses: \"With the Father and the Son, he is worshipped and glorified.\"",
+      "textAm": "መንፈስ ቅዱስን በተመለከተ ያለው ሐዋርያዊ እምነት በ381 ዓ.ም. ቁስጥንጥንያ ውስጥ በተካሄደው በሁለተኛው የአብያተ ክርስቲያናት ጠቅላላ ጉባኤ ላይ ይህን በመሰለ ሁኔታ ተገልጿል፤ «በመንፈስ ቅዱስ ከአብ በተገኘው ጌታና ሕይወት ሰጪ እናምናለን»፡፡ በዚህም ምስክርነት ቤተ ክርስቲያን አብ «የመለኮት ሁሉ ምንጭና መሠረት» መሆኑን አምና ተቀብላለች፡፡ ሆኖም የመንፈስ ቅዱስ ዘላለማዊ መሠረት ከወልድ መነሻ ጋር አይዛመድም ማለት አይደለም፡፡ «መንፈስ ቅዱስ፣ የሥላሴ ሦስተኛ አካል፣ ከአብና ከወልድ ጋር በባሕርይም በህላዌው እኩል የሆነ እግዚአብሔር ነው፡፡ ስለዚህም ነው የአብ ብቻ መንፈስ ነው የማይባለው ... የአብም የወልድም መንፈስ እንጂ፡፡» ከቁስጥንጥንያው ጉባኤ በመነሣት የቤተ ክርስቲያን ጸሎተ ሃይማኖት እንዳረጋገጠው «ከአብና ከወልድ ጋር ይከብራልም፡፡»"
     },
     {
       "type": "heading",
-      "text": "IV. The Dogma of the Trinity"
+      "text": "IV. The Dogma of the Trinity",
+      "textAm": "IV. የቅድስት ሥላሴ ቀኖና"
     },
     {
       "type": "paragraph",
-      "text": "To articulate the dogma of the Trinity, the Church developed precise terminology using philosophical notions such as substance, person, and relation. In doing so, the Church did not subject faith to human wisdom but gave these terms new meaning to express an ineffable mystery beyond all human understanding. [CCC 251]"
+      "text": "To articulate the dogma of the Trinity, the Church developed precise terminology using philosophical notions such as substance, person, and relation. In doing so, the Church did not subject faith to human wisdom but gave these terms new meaning to express an ineffable mystery beyond all human understanding. [CCC 251]",
+      "textAm": "የቅድስት ሥላሴን ቀኖና በግልጽ ለማስቀመጥ ቤተ ክርስቲያን ፍልስፍናዊ መሠረት ባላቸው ፅንሰ ሃሳቦች፣ ለምሳሌ እንደ «ሕላዌ» ፣ «አካል» ወይም «ባሕርይ»፣ «ዝምድና» በመሳሰሉት በመታገዝ የራሷን ስነ ቃላት ማፍለቅ ግድ ሆነባት ይህንንም ስታደርግ እምነቷን ለሰው ልጅ ጥበብ ተገዥ አላደረገችም፡፡ ይልቁንም ከዚህ ወዲያ በምንም አኳኋን መግለጽ የማይቻለውንና «ፍጹም ከሰዎች ግንዛቤ በላይ» የሆነውን ምስጢር ለማስገንዘብ ይጠቅሙ ዘንድ ለእነዚህ ቃላት አዲስና ከዚህ ቀደም ያልነበረ ትርጉም ሰጥታቸዋለች፡፡ [CCC 251]"
     },
     {
       "type": "paragraph",
-      "text": "The Church uses the term substance (or essence or nature) to designate the one divine being; the term person (or hypostasis) to designate the Father, Son, and Holy Spirit as really distinct from one another; and the term relation to designate that their distinction lies in their relationships to one another. [CCC 252]"
+      "text": "The Church uses the term substance (or essence or nature) to designate the one divine being; the term person (or hypostasis) to designate the Father, Son, and Holy Spirit as really distinct from one another; and the term relation to designate that their distinction lies in their relationships to one another. [CCC 252]",
+      "textAm": "ቤተ ክርስቲያን (ሀ) «ምንነት» (አንዳንድ ጊዜ «ሕላዌ» ወይም «ባሕርይ») በሚለው ቃል የመለኮትን አንድነት (ለ) «አካል» ወይም «ባሕርይ» በሚለው ቃል በአብ፣ በወልድና በመንፈስ ቅዱስ መካከል ያለውን ትክክለኛ ልዩነት ለመግለጽ፣ (ሐ) «ግንኙነት» በሚለው ቃል ደግሞ ልዩነታቸው አንዱ ከሌላኛው ጋር በሚኖረው ዝምድና ውስጥ የመገኘቱን እውነት ለማሳየት ተጠቅማለች፡፡ [CCC 252]"
     },
     {
       "type": "callout",
       "title": "CCC 253: The Trinity Is One",
-      "text": "We confess not three gods but one God in three persons, the consubstantial Trinity. Each divine Person is God whole and entire, sharing fully in the one divine nature."
+      "titleAm": "ትምህርተ ክርስቶስ 253፦ ሥላሴ አንድ ነው",
+      "text": "The Trinity is One. We do not confess three Gods, but one God in three persons, the \"consubstantial Trinity\". The divine persons do not share the one divinity among themselves but each of them is God whole and entire: \"The Father is that which the Son is, the Son that which the Father is, the Father and the Son that which the Holy Spirit is, i.e. by nature one God.\" In the words of the Fourth Lateran Council (1215), \"Each of the persons is that supreme reality, viz., the divine substance, essence or nature.\"",
+      "textAm": "ቅድስት ሥላሴ አንድ ነው። ሦስት አማልክት አሉ ብለን አናምንም፤ ሦስት አካላት ያሉት አንድ አምላክ፣ «የሥላሴ አንድነት» እንጂ። መለኮታውያን አካላት አንድ መለኮታዊነትን የሚጋሩ ሳይሆን እያንዳንዳቸው በምሉዕነትና በሁለንተናዊነት አምላክ ናቸው። «አብ ወልድ የሆነውን ነው፣ ወልድም አብ የሆነውን ነው፣ አብና ወልድም መንፈስ ቅዱስ የሆነውን ናቸው ማለትም በባሕርይ አንድ አምላክ ናቸው።» 4ኛው ላቴራን ጉባኤ (1215) እንደ ገለጸው «እያንዳንዱ አካል፣ መለኮታዊ ባሕርይ፣ ሕላዌ ወይም ምንነት ያለው አምላክ ነው።»"
     },
     {
       "type": "callout",
       "title": "CCC 254: Real Distinction of Persons",
-      "text": "The divine persons are really distinct from one another—not merely names or modes—but distinct in their relations of origin: the Father generates, the Son is begotten, the Spirit proceeds."
+      "titleAm": "ትምህርተ ክርስቶስ 254፦ የአካላት እውነተኛ ልዩነት",
+      "text": "The divine persons are really distinct from one another. \"God is one but not solitary.\" \"Father\", \"Son\", \"Holy Spirit\" are not simply names designating modalities of the divine being, for they are really distinct from one another: \"He is not the Father who is the Son, nor is the Son he who is the Father, nor is the Holy Spirit he who is the Father or the Son.\" They are distinct from one another in their relations of origin: \"It is the Father who generates, the Son who is begotten, and the Holy Spirit who proceeds.\" The divine Unity is Triune.",
+      "textAm": "በእርግጥም አንዱ መለኮታዊ አካል ከሌላው ይለያል፡፡ «እግዚአብሔር አንድ ነው፤ ግን ብቸኛ አይደለም፡፡» አንዱ አካል ከሌላው በግልጽ ይለያልና «አብ»፣ «ወልድ»፣ «መንፈስ ቅዱስ» ለመለኮታዊው ሕላዌ የተሰጡ ተራ ስሞች አይደሉም፡፡ «አብ ወልድ አይደለም፤ ወልድም አብ አይደለም፤ መንፈስ ቅዱስ አብም ወልድም አይደለም፡፡» ከመሠረተ ዝምድናቸው አኳያ አንዱ ከሌላው ይለያል፡፡ «አብ ወላዲ፣ ወልድ ተወላዲ ሲሆን፣ መንፈስ ቅዱስ ደግሞ ሠራፂ ነው፡፡» መለኮታዊ አንድነት ሦስትነት ነው፡፡"
     },
     {
       "type": "callout",
       "title": "CCC 255: Relations of Origin",
-      "text": "The real distinction among the persons resides solely in their relationships: the Father is related to the Son, the Son to the Father, and the Spirit to both, while remaining one in nature."
+      "titleAm": "ትምህርተ ክርስቶስ 255፦ የመገኛ ግንኙነቶች",
+      "text": "The divine persons are relative to one another. Because it does not divide the divine unity, the real distinction of the persons from one another resides solely in the relationships which relate them to one another: \"In the relational names of the persons the Father is related to the Son, the Son to the Father, and the Holy Spirit to both. While they are called three persons in view of their relations, we believe in one nature or substance.\" Indeed \"everything (in them) is one where there is no opposition of relationship.\" \"Because of that unity the Father is wholly in the Son and wholly in the Holy Spirit; the Son is wholly in the Father and wholly in the Holy Spirit; the Holy Spirit is wholly in the Father and wholly in the Son.\"",
+      "textAm": "መለኮታውያን አካላት እርስ በርሳቸው የተዛመዱ ናቸው። «መለኮታዊ አንድነታቸውን ስለማይከፋፍለው፣ የአካላቱ እውነተኛ ልዩነት አንዱን ከሌላው ጋር በሚያዛምደው ግንኙነት ውስጥ ብቻ ይገኛል። በአካላቱ ስሞች ግንኙነት አብ ከወልድ፣ ወልድም ከአብ፣ መንፈስ ቅዱስ ደግሞ ከሁለቱም ይዛመዳል። ምንም እንኳን ከግንኙነታቸው አኳያ ሦስት አካላት ተብለው ቢጠሩም፣ እኛ የምናምነው በአንድ ሕላዌ ወይም በአንድ ባሕርይ ነው።» በእርግጥም «በውስጣቸው ያለው ነገር ሁሉ አንድና ግንኙነታዊ ተቃርኖ የሌለው ነው።» «ስለዚህም በአንድነታቸው አብ በምሉዕነቱ በወልድና በመንፈስ ቅዱስ ውስጥ፣ ወልድም በምሉዕነቱ በአብና በመንፈስ ቅዱስ ውስጥ፣ መንፈስ ቅዱስም በምሉዕነቱ በአብና በወልድ ውስጥ ይገኛል።»"
     },
     {
       "type": "heading",
-      "text": "V. The Divine Works and Missions"
+      "text": "V. The Divine Works and Missions",
+      "textAm": "V. መለኮታዊ ሥራዎችና የቅድስት ሥላሴ ተልእኮዎች"
     },
     {
       "type": "paragraph",
-      "text": "God is love—Father, Son, and Holy Spirit—who freely wills to communicate the glory of his blessed life. This plan of love was conceived by the Father before the foundation of the world in his beloved Son, destined that we might be adopted as sons and conformed to the image of Christ through the Spirit. [CCC 257]"
+      "text": "\"O blessed light, O Trinity and first Unity!\" God is eternal blessedness, undying life, unfading light. God is love: Father, Son and Holy Spirit. God freely wills to communicate the glory of his blessed life. Such is the \"plan of his loving kindness\", conceived by the Father before the foundation of the world, in his beloved Son: \"He destined us in love to be his sons\" and \"to be conformed to the image of his Son\", through \"the spirit of sonship\". This plan is a \"grace [which] was given to us in Christ Jesus before the ages began\", stemming immediately from Trinitarian love. It unfolds in the work of creation, the whole history of salvation after the fall, and the missions of the Son and the Spirit, which are continued in the mission of the Church. [CCC 257]",
+      "textAm": "«የተባረከ ብርሃን ሆይ፣ ቅድስት ሥላሴና የመጀመሪያው አንድነት ሆይ!» እግዚአብሔር ዘላለማዊ ብፅዕና ነው፤ የማይሞት ሕይወትና የማይጠፋ ብርሃን ነው፡፡ እግዚአብሔር ፍቅር ነው፡፡ አብ፣ ወልድ፣ መንፈስ ቅዱስ፡፡ እግዚአብሔር በበጐ ፈቃዱ የቅዱስ ሕይወቱን ክብር ሊያስተላልፍልን ወደደ፡፡ ከዓለም መፈጠር በፊት፣ አብ በሚወደው ልጁ አማካይነት ያሰበው «የፍቅሩ ዕቅድ» ይህ ነው፡፡ «በልጅነት መንፈስ» «በልጁ አምሳል ሆነን» በፍቅር ልጆቹ እንድንሆን መርጦናል፡፡ ይህ ዕቅድ ከቅድስት ሥላሴ ፍቅር መንጭቶ ከዘመናት በፊት በኢየሱስ ክርስቶስ የተሰጠንን ጸጋ ነው፡፡ እቅዱ ከአዳም ኃጢአት በኋላ የሆነውን መላውን የድኅነት ታሪክ፣ ኋላ ላይ በቤተ ክርስቲያን ተልእኮ ቀጣይነት ያገኘውን የወልድና የመንፈስ ቅዱስን ተልእኮ በፍጥረት ሥራ ይገልጻል፡፡ [CCC 257]"
     },
     {
       "type": "paragraph",
-      "text": "The entire divine economy is the common work of the three divine persons. Since the Trinity has one nature, it has one operation: the Father, Son, and Holy Spirit are not three principles of creation but one. Yet each Person performs this common work according to his unique personal property. [CCC 258]"
+      "text": "The whole divine economy is the common work of the three divine persons. For as the Trinity has only one and the same nature, so too does it have only one and the same operation: \"The Father, the Son and the Holy Spirit are not three principles of creation but one principle.\" However, each divine person performs the common work according to his unique personal property. Thus the Church confesses, following the New Testament, \"one God and Father from whom all things are, and one Lord Jesus Christ, through whom all things are, and one Holy Spirit in whom all things are\". It is above all the divine missions of the Son's Incarnation and the gift of the Holy Spirit that show forth the properties of the divine persons. [CCC 258]",
+      "textAm": "አጠቃላይ መለኮታዊው አስተዳደር የሦስቱ መለኮታዊ አካላት የጋራ ሥራ ነው። ምክንያቱም ቅድስት ሥላሴ አንድና ተመሳሳይ ባሕርይ ስላለው ተግባሩም አንድና ተመሳሳይ ነው። «አብ፣ ወልድና መንፈስ ቅዱስ አንድ የፍጥረት መሠረት እንጂ ሦስት አይደሉም።» ይሁን እንጂ እያንዳንዱ መለኮታዊ አካል የጋራ ሥራውን እንደ ራሱ ልዩ ባሕርይ ያከናውናል። ስለሆነም አዲስ ኪዳንን በመከተል ቤተ ክርስቲያን፤ «ሁሉም ነገሮች ከእርሱ የሆኑ አንድ አምላክና አብ ሁሉም ነገሮች በእርሱ አማካይነት የሆኑ አንድ ጌታ ኢየሱስ ክርስቶስ ሁሉም ነገሮች የሆኑበት አንድ መንፈስ ቅዱስ በማለት ትመሰክራለች።» ከሁሉም በላይ የሦስቱን መለኮታዊ አካላት ጠባያት የሚገልጹት የወልድ ሥጋ ለብሶ መወለድና የመንፈስ ቅዱስ ስጦታ ተልእኮዎች ናቸው። [CCC 258]"
     },
     {
       "type": "scripture",
       "reference": "1 John 4:8-9 (RSV-CE)",
-      "text": "He who does not love does not know God; for God is love. In this the love of God was made manifest among us, that God sent his only Son into the world, so that we might live through him."
+      "referenceAm": "1 ዮሐንስ 4፥8-9",
+      "text": "He who does not love does not know God; for God is love. In this the love of God was made manifest among us, that God sent his only Son into the world, so that we might live through him.",
+      "textAm": "ፍቅር የሌለው እግዚአብሔርን አያውቅም፤ እግዚአብሔር ፍቅር ነውና። እግዚአብሔር በእርሱ በኩል በሕይወት እንድንኖር አንድያ ልጁን ወደ ዓለም ልኮታልና በዚህ የእግዚአብሔር ፍቅር በእኛ ዘንድ ተገለጠ።"
     },
     {
       "type": "paragraph",
-      "text": "Because the divine economy is both common and personal, it reveals both the unity of the divine nature and what is proper to each Person. The whole Christian life is thus a communion with each of the divine persons without separating them—glorifying the Father through the Son in the Holy Spirit. [CCC 259]"
+      "text": "Being a work at once common and personal, the whole divine economy makes known both what is proper to the divine persons, and their one divine nature. Hence the whole Christian life is a communion with each of the divine persons, without in any way separating them. Everyone who glorifies the Father does so through the Son in the Holy Spirit; everyone who follows Christ does so because the Father draws him and the Spirit moves him. [CCC 259]",
+      "textAm": "ባንድ ጊዜ የጋራና የግል ሥራ በመሆኑ፣ መላው መለኮታዊ አስተዳደር ለመለኮታዊ አካላቱና ለአንድ መለኮታዊ ባሕርያቸው ተገቢውን ያሳውቃል፡፡ ስለዚህም አጠቃላይ ክርስቲያናዊ ሕይወት በማናቸውም መንገድ ሳይነጣጥላቸው ከእያንዳንዱ መለኮታዊ አካል ጋር የሚኖር ሱታፌ አለው፡፡ አብን የሚያከብር ማንኛውም ሰው ይህን የሚፈጽመው በወልድ አማካይነት በመንፈስ ቅዱስ ነው፤ ክርስቶስን የሚከተል ሰው እንዲያ የሚያደርገው አብ ስለሳበውና መንፈስ ቅዱስ ስላነሳሳው ነው፡፡ [CCC 259]"
     },
     {
       "type": "heading",
-      "text": "VI. Communion with the Blessed Trinity"
+      "text": "VI. Communion with the Blessed Trinity",
+      "textAm": "VI. ከብሩክ ቅድስት ሥላሴ ጋር ሱታፌ"
     },
     {
       "type": "paragraph",
-      "text": "The ultimate goal of the entire divine economy is the entry of God's creatures into the perfect unity of the Blessed Trinity. Even now we are called to become a dwelling place for the Most Holy Trinity, for Jesus promised that those who love him and keep his word will find their home with the Father and the Son. [CCC 260]"
+      "text": "The ultimate end of the whole divine economy is the entry of God's creatures into the perfect unity of the Blessed Trinity. But even now we are called to be a dwelling for the Most Holy Trinity: \"If a man loves me\", says the Lord, \"he will keep my word, and my Father will love him, and we will come to him, and make our home with him\":\nO my God, Trinity whom I adore, help me forget myself entirely so to establish myself in you, unmovable and peaceful as if my soul were already in eternity. May nothing be able to trouble my peace or make me leave you, O my unchanging God, but may each minute bring me more deeply into your mystery! Grant my soul peace. Make it your heaven, your beloved dwelling and the place of your rest. May I never abandon you there, but may I be there, whole and entire, completely vigilant in my faith, entirely adoring, and wholly given over to your creative action. [CCC 260]",
+      "textAm": "የአጠቃላይ መለኮታዊ ተግባር የመጨረሻው ግብ የእግዚአብሔር ፍጥረትን ሁሉ ወደ ቅድስት ሥላሴ ፍጹም አንድነት ማምጣት ነው፡፡ ነገር ግን አሁን እንኳን የቅድስት ሥላሴ ማደሪያ እንድንሆን ተጠርተናል፡፡ «የሚወደኝ ቃሌን ይጠብቃል፤ አባቴም ይወደዋል፤ እኛ ወደ እርሱ መጥተን ከእርሱ ጋር አብረን እንኖራለን» ይላል ጌታ፡፡\nየምወድህ አምላኬ ቅድስት ሥላሴ ሆይ! ያለ አንዳች መናወጥና በፍጹም ሰላም ነፍሴ ዘላለማዊ እንደሆነች ሁሉ እኔነቴን በአንተ ውስጥ እመሠርት ዘንድ ራሴን ሙሉ በሙሉ እንድረሳ እርዳኝ፤ ምንም ነገር ሰላሜን እንዳይደፈርስብኝ ከአንተ ዘንድ አታርቀኝ፡፡ የማትለወጠው አምላክ ሆይ! እያንዳንዷ ደቂቃ ይበልጥ በጥልቀት ያንተን ምስጢር የማውቅባት ትሁን! ነፍሴ ሰላም ስጣት፡፡ ተወዳጅ ማደሪያህና ማረፊያ ቦታ ገነትህ አድርጋት! በእምነቴ ሙሉ በሙሉ እንድጸና፣ ፍጹም ወዳጅህ እንድሆንና ራሴን ለጥበቃዊ ተግባርህ ፍጹም አስገዝቼ በእምነቴ አንቼ ከአንተ ጋር በአጠቃላይና በሙሉ እንድኖር እንጂ ከቶ እንዳልተውህ አድርገኝ፡፡ [CCC 260]"
     },
     {
       "type": "scripture",
       "reference": "John 14:23 (RSV-CE)",
-      "text": "If a man loves me, he will keep my word, and my Father will love him, and we will come to him and make our home with him."
+      "referenceAm": "ዮሐንስ 14፥23",
+      "text": "If a man loves me, he will keep my word, and my Father will love him, and we will come to him and make our home with him.",
+      "textAm": "የሚወደኝ ቢኖር ቃሌን ይጠብቃል፤ አባቴም ይወደዋል፤ ወደ እርሱም እንመጣለን፤ በእርሱም ዘንድ ማደሪያ እንሠራለን።"
     },
     {
       "type": "callout",
       "title": "CCC 261-263: What Faith Confesses",
-      "text": "God alone reveals himself as Father, Son, and Holy Spirit. The Son's Incarnation reveals his eternal relation to the Father; the Spirit's mission reveals his unity with Father and Son, worshipped and glorified with them."
+      "titleAm": "ትምህርተ ክርስቶስ 261-263፦ እምነት የሚመሰክረው",
+      "text": "261 The mystery of the Most Holy Trinity is the central mystery of the Christian faith and of Christian life. God alone can make it known to us by revealing himself as Father, Son and Holy Spirit.\n262 The Incarnation of God's Son reveals that God is the eternal Father and that the Son is consubstantial with the Father, which means that, in the Father and with the Father the Son is one and the same God.\n263 The mission of the Holy Spirit, sent by the Father in the name of the Son (Jn 14:26) and by the Son \"from the Father\" (Jn 15:26), reveals that, with them, the Spirit is one and the same God. \"With the Father and the Son he is worshipped and glorified\" (Nicene Creed).",
+      "textAm": "261. የቅድስት ሥላሴ ምስጢር የክርስትና እምነትና ሕይወት ዋንኛ ምስጢር ነው፡፡ እግዚአብሔር ብቻ ነው ራሱን እንደ አብ፣ ወልድና መንፈስ ቅዱስ በመግለጥ ሊያሳውቀን የሚችለው፡፡\n262. የእግዚአብሔር ልጅ ሥጋ መልበስ እግዚአብሔር ዘላለማዊ አባት መሆኑንና ወልድም ከአብ ጋር አንድ መሆኑን ያስገነዝበናል፡፡ ይህም ማለት በአብና ከአብ ጋር ወልድም ያው አንድ አምላክ ነው፡፡\n263. በወልድ ስም ከአብ (ዮሐ. 14፡ 26) እንዲሁም በወልድ «ከአብ» የሚወጣው (ዮሐ. 15፡ 26) የመንፈስ ቅዱስ ተልእኮ የሚገልጥልን መንፈስ ቅዱስም ከእርሱ ጋር ያው አንድ አምላክ መሆኑን ነው፡፡ እርሱን «ከአብና ከወልድ ጋር አብረን እናከብረዋለን፣ እናወድሰዋለንም» (የኒቂያ ጸሎተ ሃይማኖት)፡፡"
     },
     {
       "type": "callout",
       "title": "CCC 265: Baptismal Grace",
-      "text": "Through Baptism in the name of the Father, Son, and Holy Spirit, we are called to share in the life of the Blessed Trinity—here in faith, and after death in eternal light."
+      "titleAm": "ትምህርተ ክርስቶስ 265፦ የጥምቀት ጸጋ",
+      "text": "By the grace of Baptism \"in the name of the Father and of the Son and of the Holy Spirit\", we are called to share in the life of the Blessed Trinity, here on earth in the obscurity of faith, and after death in eternal light. (cf. Paul VI, CPG # 9)",
+      "textAm": "በጥምቀት በምድር ላይ ሳለን በእምነት ከስላ፣ ከሞት በኋላ ደግሞ በዘላለማዊ ብርሃን የቅድስት ሥላሴን ሕይወት በጥምቀት ጸጋ እንካፈል ዘንድ «በአብ፣ በወልድ፣ በመንፈስ ቅዱስ ስም» ተጠርተናል፡፡ (cf. Paul VI, CPG # 9)"
     },
     {
       "type": "callout",
       "title": "CCC 267: Inseparable Operation",
-      "text": "The divine persons are inseparable in what they are and in what they do, yet within their single divine operation each shows forth what is proper to him in the Trinity."
+      "titleAm": "ትምህርተ ክርስቶስ 267፦ የማይነጣጠል ተግባር",
+      "text": "Inseparable in what they are, the divine persons are also inseparable in what they do. But within the single divine operation each shows forth what is proper to him in the Trinity, especially in the divine missions of the Son's Incarnation and the gift of the Holy Spirit.",
+      "textAm": "በሕላዌያቸው መለኮታዊ አካላቱ እንደማይነጣጠሉ ሁሉ ተግባራቸውም አይነጣጠልም፡፡ ነገር ግን በአንድ መለኮታዊ ተግባር ውስጥ እያንዳንዱ በቅድስት ሥላሴ ውስጥ፣ በተለይም በወልድ ሥጋ መልበስ መለኮታዊ ተልእኮዎችና በመንፈስ ቅዱስ ስጦታ ረገድ ለእርሱ የሚገባውን የሥራ ድርሻ ያመለክታል፡፡"
     },
     {
       "type": "prayer",
       "title": "Closing Prayer: Glory Be",
-      "text": "Glory be to the Father, and to the Son, and to the Holy Spirit, as it was in the beginning, is now, and ever shall be, world without end. Amen."
+      "titleAm": "የመዝጊያ ጸሎት፦ ክብር ለአብ",
+      "text": "Glory be to the Father, and to the Son, and to the Holy Spirit, as it was in the beginning, is now, and ever shall be, world without end. Amen.",
+      "textAm": "ለአብና ለወልድ ለመንፈስ ቅዱስ ምስጋና ይሁን፤ አሁንም ዘወትርም ለዘለዓለም አሜን።"
     },
     {
       "type": "prayer",
       "title": "Trinitarian Doxology",
-      "text": "O blessed light, O Trinity and first Unity! God is eternal blessedness, undying life, unfading light. To you be all glory, honor, and worship, now and forever. Amen."
+      "titleAm": "የሥላሴ ምስጋና",
+      "text": "O blessed light, O Trinity and first Unity! God is eternal blessedness, undying life, unfading light. To you be all glory, honor, and worship, now and forever. Amen.",
+      "textAm": "ኦ! ብሩክ ብርሃን ሆይ፣ ኦ! ቅድስት ሥላሴ የመጀመሪያው አንድነት ሆይ! እግዚአብሔር ዘላለማዊ ቡራኬ፣ የማይሞት ሕይወትና የማይጠፋ ብርሃን፣ ለአንተ ክብር፣ ሞገስና አምልኮ ሁሉ አሁንም ለዘላለምም ይሁን። አሜን።"
     }
   ]
 }

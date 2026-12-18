@@ -1,1 +1,1 @@
-
+const bool amharicReadingsAvailable = false;

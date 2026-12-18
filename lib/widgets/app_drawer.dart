@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:operation_001/controllers/language_controller.dart';
+import 'package:operation_001/theme.dart';
 
 class AppNavigationDrawer extends StatelessWidget {
   final bool isDarkMode;
@@ -14,7 +15,6 @@ class AppNavigationDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
 
     return ListenableBuilder(
       listenable: LanguageController.instance,
@@ -35,18 +35,9 @@ class AppNavigationDrawer extends StatelessWidget {
                   20,
                 ),
                 decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: isDark
-                        ? [
-                      theme.colorScheme.surfaceContainerHighest,
-                      theme.colorScheme.surfaceContainer,
-                    ]
-                        : [
-                      theme.colorScheme.primary,
-                      theme.colorScheme.primary.withValues(alpha: 0.85),
-                    ],
+                  color: theme.colorScheme.surfaceContainerLow,
+                  border: Border(
+                    bottom: BorderSide(color: theme.colorScheme.outlineVariant),
                   ),
                 ),
                 child: Column(
@@ -57,14 +48,10 @@ class AppNavigationDrawer extends StatelessWidget {
                       children: [
                         CircleAvatar(
                           radius: 26,
-                          backgroundColor: isDark
-                              ? theme.colorScheme.primary.withValues(alpha: 0.2)
-                              : Colors.white.withValues(alpha: 0.2),
+                          backgroundColor: theme.colorScheme.surfaceContainerHigh,
                           child: Icon(
                             Icons.church_rounded,
-                            color: isDark
-                                ? theme.colorScheme.primary
-                                : theme.colorScheme.onPrimary,
+                            color: AppColors.of(context).goldDecorative,
                             size: 28,
                           ),
                         ),
@@ -72,9 +59,7 @@ class AppNavigationDrawer extends StatelessWidget {
                         IconButton(
                           tooltip: isAmharic ? 'ጭብጥ ቀይር' : 'Toggle Theme',
                           style: IconButton.styleFrom(
-                            backgroundColor: isDark
-                                ? Colors.white.withValues(alpha: 0.1)
-                                : Colors.white.withValues(alpha: 0.2),
+                            backgroundColor: theme.colorScheme.surfaceContainerHigh,
                           ),
                           icon: AnimatedSwitcher(
                             duration: const Duration(milliseconds: 300),
@@ -87,9 +72,7 @@ class AppNavigationDrawer extends StatelessWidget {
                                   ? Icons.wb_sunny_rounded
                                   : Icons.dark_mode_rounded,
                               key: ValueKey(isDarkMode),
-                              color: isDark
-                                  ? const Color(0xFFE5C158)
-                                  : theme.colorScheme.onPrimary,
+                              color: AppColors.of(context).goldDecorative,
                               size: 22,
                             ),
                           ),
@@ -105,9 +88,7 @@ class AppNavigationDrawer extends StatelessWidget {
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontFamily: 'Serif',
                         fontWeight: FontWeight.bold,
-                        color: isDark
-                            ? theme.colorScheme.onSurface
-                            : theme.colorScheme.onPrimary,
+                        color: theme.colorScheme.onSurface,
                       ),
                     ),
                     const SizedBox(height: 2),
@@ -116,9 +97,7 @@ class AppNavigationDrawer extends StatelessWidget {
                       style: theme.textTheme.bodySmall?.copyWith(
                         fontFamily: 'Serif',
                         fontStyle: FontStyle.italic,
-                        color: isDark
-                            ? theme.colorScheme.onSurfaceVariant
-                            : theme.colorScheme.onPrimary.withValues(alpha: 0.85),
+                        color: theme.colorScheme.onSurfaceVariant,
                       ),
                     ),
                   ],

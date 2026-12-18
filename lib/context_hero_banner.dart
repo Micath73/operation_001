@@ -5,6 +5,7 @@ import 'package:operation_001/controllers/language_controller.dart';
 import 'package:operation_001/novena_combo.dart';
 import 'package:operation_001/prayer_categories.dart';
 import 'package:operation_001/prayer_data.dart';
+import 'theme_tokens.dart';
 
 /// One time band's worth of copy + which prayers fit it.
 class _TimeBand {
@@ -68,7 +69,10 @@ const List<_TimeBand> _bands = [
     subtitleAm: 'የቀኑ የመጀመሪያ ሰዓታት ለእግዚአብሔር የተሰጡ ናቸው',
     icon: Icons.wb_twilight,
     primaryTitles: ['The Morning Offering'],
-    alternateTitles: ['The Guardian Angel Prayer', 'St. Patrick\'s Breastplate'],
+    alternateTitles: [
+      'The Guardian Angel Prayer',
+      'St. Patrick\'s Breastplate',
+    ],
   ),
   _TimeBand(
     startHour: 6,
@@ -300,7 +304,7 @@ class PrayerMoment {
   factory PrayerMoment.forTime({DateTime? now, bool isAmharic = false}) {
     final time = now ?? DateTime.now();
     final band = _bands.firstWhere(
-          (b) => b.includes(time.hour),
+      (b) => b.includes(time.hour),
       orElse: () => _bands.last,
     );
 
@@ -389,14 +393,11 @@ class _ContextHeroBannerState extends State<ContextHeroBanner>
     _timer?.cancel();
     final now = DateTime.now();
     final nextHour = DateTime(now.year, now.month, now.day, now.hour + 1);
-    _timer = Timer(
-      nextHour.difference(now) + const Duration(seconds: 1),
-          () {
-        if (!mounted) return;
-        setState(() {});
-        _scheduleRefresh();
-      },
-    );
+    _timer = Timer(nextHour.difference(now) + const Duration(seconds: 1), () {
+      if (!mounted) return;
+      setState(() {});
+      _scheduleRefresh();
+    });
   }
 
   @override
@@ -426,131 +427,129 @@ class _ContextHeroBannerState extends State<ContextHeroBanner>
         final moment = PrayerMoment.forTime(isAmharic: isAmharic);
         final suggestion = moment.suggestedPrayer;
 
+        // Foreground matches the neutral surface hero so text stays legible.
+        final fg = theme.colorScheme.onSurface;
+
         return Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  theme.colorScheme.primary,
-                  theme.colorScheme.primary.withValues(alpha: 0.75),
-                ],
-              ),
-              borderRadius: BorderRadius.circular(24),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    Icon(moment.icon, color: theme.colorScheme.onPrimary),
-                    const SizedBox(width: 8),
-                    Text(
-                      moment.greeting,
-                      style: theme.textTheme.titleLarge?.copyWith(
-                        color: theme.colorScheme.onPrimary,
-                        fontWeight: FontWeight.bold,
+          child: HeroBannerSurface(
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(moment.icon, color: fg),
+                      const SizedBox(width: 8),
+                      Text(
+                        moment.greeting,
+                        style: theme.textTheme.titleLarge?.copyWith(
+                          color: fg,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 4),
+                  Text(
+                    moment.subtitle,
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: fg.withValues(alpha: 0.9),
+                    ),
+                  ),
+                  if (suggestion != null) ...[
+                    const SizedBox(height: 16),
+                    Material(
+                      color: fg.withValues(alpha: 0.15),
+                      borderRadius: BorderRadius.circular(14),
+                      child: InkWell(
+                        borderRadius: BorderRadius.circular(14),
+                        onTap: () => widget.onSuggestionTap(suggestion),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 12,
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      isAmharic
+                                          ? 'ለእርስዎ የቀረበ'
+                                          : 'Suggested for you',
+                                      style: theme.textTheme.labelSmall
+                                          ?.copyWith(
+                                            color: fg.withValues(alpha: 0.8),
+                                          ),
+                                    ),
+                                    Text(
+                                      PrayerData.getMainTitle(
+                                        suggestion.text,
+                                        langCode,
+                                      ),
+                                      style: theme.textTheme.titleMedium
+                                          ?.copyWith(
+                                            color: fg,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Icon(
+                                Icons.arrow_forward_ios,
+                                size: 16,
+                                color: fg,
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                   ],
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  moment.subtitle,
-                  style: theme.textTheme.bodyMedium?.copyWith(
-                    color: theme.colorScheme.onPrimary.withValues(alpha: 0.9),
-                  ),
-                ),
-                if (suggestion != null) ...[
-                  const SizedBox(height: 16),
-                  Material(
-                    color: theme.colorScheme.onPrimary.withValues(alpha: 0.15),
-                    borderRadius: BorderRadius.circular(14),
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(14),
-                      onTap: () => widget.onSuggestionTap(suggestion),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 14,
-                          vertical: 12,
-                        ),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    isAmharic ? 'ለእርስዎ የቀረበ' : 'Suggested for you',
-                                    style: theme.textTheme.labelSmall?.copyWith(
-                                      color: theme.colorScheme.onPrimary
-                                          .withValues(alpha: 0.8),
-                                    ),
-                                  ),
-                                  Text(
-                                    PrayerData.getMainTitle(suggestion.text, langCode),
-                                    style: theme.textTheme.titleMedium?.copyWith(
-                                      color: theme.colorScheme.onPrimary,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ),
-                            Icon(
-                              Icons.arrow_forward_ios,
-                              size: 16,
-                              color: theme.colorScheme.onPrimary,
-                            ),
-                          ],
-                        ),
+                  if (moment.alternateSuggestions.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    Text(
+                      isAmharic ? 'አሁን ሊጸለዩ የሚችሉ' : 'Also fitting now',
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: fg.withValues(alpha: 0.75),
                       ),
                     ),
-                  ),
-                ],
-                if (moment.alternateSuggestions.isNotEmpty) ...[
-                  const SizedBox(height: 12),
-                  Text(
-                    isAmharic ? 'አሁን ሊጸለዩ የሚችሉ' : 'Also fitting now',
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: theme.colorScheme.onPrimary.withValues(alpha: 0.75),
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 8,
-                    children: [
-                      for (final alt in moment.alternateSuggestions)
-                        Material(
-                          color:
-                          theme.colorScheme.onPrimary.withValues(alpha: 0.12),
-                          borderRadius: BorderRadius.circular(999),
-                          child: InkWell(
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        for (final alt in moment.alternateSuggestions)
+                          Material(
+                            color: fg.withValues(alpha: 0.12),
                             borderRadius: BorderRadius.circular(999),
-                            onTap: () => widget.onSuggestionTap(alt),
-                            child: Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                                vertical: 7,
-                              ),
-                              child: Text(
-                                PrayerData.getMainTitle(alt.text, langCode),
-                                style: theme.textTheme.labelMedium?.copyWith(
-                                  color: theme.colorScheme.onPrimary,
+                            child: InkWell(
+                              borderRadius: BorderRadius.circular(999),
+                              onTap: () => widget.onSuggestionTap(alt),
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 12,
+                                  vertical: 7,
+                                ),
+                                child: Text(
+                                  PrayerData.getMainTitle(alt.text, langCode),
+                                  style: theme.textTheme.labelMedium?.copyWith(
+                                    color: fg,
+                                  ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
-                    ],
-                  ),
+                      ],
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         );

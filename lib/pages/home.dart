@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:operation_001/daily_prayer.dart';
+import 'package:operation_001/daily_reading_model.dart';
 import 'package:operation_001/daily_readings_screen.dart';
+import 'package:operation_001/readings_service.dart';
+import 'package:operation_001/widgets/gospel_of_the_day_card.dart';
 import 'package:operation_001/l10n/app_localizations.dart';
-import 'package:operation_001/models/roadmap_models.dart';
 import 'package:operation_001/quote.dart';
 import 'package:operation_001/quote_service.dart';
 import 'package:operation_001/dashboard_section.dart';
@@ -12,19 +14,18 @@ import 'package:operation_001/novena_detail_screen.dart' hide NovenaData;
 import 'package:operation_001/db_helper.dart';
 import 'package:operation_001/novena_data.dart';
 import 'package:operation_001/SavedQuotesScreen.dart';
+import 'package:operation_001/controllers/language_controller.dart';
 import 'package:operation_001/novena_combo.dart';
-import 'package:operation_001/screens/lesson_detail_screen.dart';
-import 'package:operation_001/widgets/roadmap_lesson_viewer_sheet.dart';
+import 'package:operation_001/lesson_navigator.dart';
 import 'package:operation_001/widgets/app_drawer.dart';
+import 'package:operation_001/widgets/app_toast.dart';
+import 'package:operation_001/theme.dart';
 
 class ActiveNovena {
   final String title;
   final String imagePath;
 
-  ActiveNovena({
-    required this.title,
-    required this.imagePath,
-  });
+  ActiveNovena({required this.title, required this.imagePath});
 }
 
 class UserHome extends StatefulWidget {
@@ -43,17 +44,29 @@ class UserHome extends StatefulWidget {
   UserHomeState createState() => UserHomeState();
 }
 
-class UserHomeState extends State<UserHome> with SingleTickerProviderStateMixin {
+class UserHomeState extends State<UserHome>
+    with SingleTickerProviderStateMixin {
   late TabController _tabController;
   Quote? todayQuote;
   bool isBookmarked = false;
   String? activeTargetPrayerTitle;
+  final ReadingsService _readingsService = ReadingsService();
+  late Future<DailyReading?> _todayGospelFuture;
 
   final List<ActiveNovena> novenaLibrary = [
-    ActiveNovena(title: "Novena to the Sacred Heart of Jesus", imagePath: "assets/SacredHeart.jpg"),
+    ActiveNovena(
+      title: "Novena to the Sacred Heart of Jesus",
+      imagePath: "assets/SacredHeart.jpg",
+    ),
     ActiveNovena(title: "Divine Mercy Chaplet", imagePath: "assets/img_3.png"),
-    ActiveNovena(title: "Novena to Our Lady of Loreto", imagePath: "assets/our lady of loreto.jpg"),
-    ActiveNovena(title: "Novena to Our Lady of Lourdes", imagePath: "assets/Our Lady of Lourdes.jpg"),
+    ActiveNovena(
+      title: "Novena to Our Lady of Loreto",
+      imagePath: "assets/Marian & Sacred Apparitions/our lady of loreto.jpg",
+    ),
+    ActiveNovena(
+      title: "Novena to Our Lady of Lourdes",
+      imagePath: "assets/Marian & Sacred Apparitions/Our Lady of Lourdes.jpg",
+    ),
     ActiveNovena(title: "Arch Angel Michael", imagePath: "assets/Michael.jpg"),
     ActiveNovena(title: "Holy Trinity", imagePath: "assets/Trinity.jpg"),
     ActiveNovena(title: "Pentecost", imagePath: "assets/Pentecost.jpg"),
@@ -69,6 +82,7 @@ class UserHomeState extends State<UserHome> with SingleTickerProviderStateMixin 
     super.initState();
     _tabController = TabController(length: 2, vsync: this);
     activeTargetPrayerTitle = widget.targetPrayerTitle;
+    _todayGospelFuture = _readingsService.getReadingForDate(DateTime.now());
     _loadInitialData();
   }
 
@@ -100,30 +114,16 @@ class UserHomeState extends State<UserHome> with SingleTickerProviderStateMixin 
       tags: const ['Prayer', "Lord's Prayer", 'Gospel'],
     );
 
-    Navigator.of(context).push(
-      PageRouteBuilder(
-        transitionDuration: const Duration(milliseconds: 200),
-        reverseTransitionDuration: const Duration(milliseconds: 150),
-        pageBuilder: (context, animation, secondaryAnimation) =>
-            LessonDetailScreen(lessonItem: selectedLesson),
-        transitionsBuilder: (context, animation, secondaryAnimation, child) {
-          return FadeTransition(
-            opacity: animation,
-            child: child,
-          );
-        },
-      ),
-    );
+    LessonNavigator.open(context, selectedLesson);
   }
 
   Future<void> _loadInitialData() async {
     final loadedQuote = await QuoteService.getTodayQuote();
     bool bookmarkedStatus = false;
 
-    if (loadedQuote != null) {
-      bookmarkedStatus =
-      await DatabaseHelper.instance.isQuoteFavorite(loadedQuote.text);
-    }
+    bookmarkedStatus = await DatabaseHelper.instance.isQuoteFavorite(
+      loadedQuote.text,
+    );
 
     if (mounted) {
       setState(() {
@@ -135,25 +135,40 @@ class UserHomeState extends State<UserHome> with SingleTickerProviderStateMixin 
   }
 
   Future<void> _handleRefresh() async {
+    setState(() {
+      _todayGospelFuture = _readingsService.getReadingForDate(DateTime.now());
+    });
     await _loadInitialData();
   }
 
+  void _openGospelReader() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (context) =>
+            const DailyReadingsScreen(initialSection: ReadingSection.gospel),
+      ),
+    );
+  }
+
   Future<void> _fetchAllNovenas() async {
-    final activeOverview =
-    await DatabaseHelper.instance.getActiveNovenasOverview();
-    final completedOverview =
-    await DatabaseHelper.instance.getCompletedNovenasOverview();
+    final activeOverview = await DatabaseHelper.instance
+        .getActiveNovenasOverview();
+    final completedOverview = await DatabaseHelper.instance
+        .getCompletedNovenasOverview();
 
     if (mounted) {
       setState(() {
         inProgressNovenas = novenaLibrary.where((item) {
-          return activeOverview
-              .any((map) => _isTitleMatch(item.title, map['title'] as String));
+          return activeOverview.any(
+            (map) => _isTitleMatch(item.title, map['title'] as String),
+          );
         }).toList();
 
         completedNovenas = novenaLibrary.where((item) {
-          return completedOverview
-              .any((map) => _isTitleMatch(item.title, map['title'] as String));
+          return completedOverview.any(
+            (map) => _isTitleMatch(item.title, map['title'] as String),
+          );
         }).toList();
 
         isLoading = false;
@@ -173,8 +188,9 @@ class UserHomeState extends State<UserHome> with SingleTickerProviderStateMixin 
     int imageIndex = 1;
 
     if (todayQuote != null && todayQuote!.text.isNotEmpty) {
-      final int charCodeSum =
-      todayQuote!.text.codeUnits.reduce((a, b) => a + b);
+      final int charCodeSum = todayQuote!.text.codeUnits.reduce(
+        (a, b) => a + b,
+      );
       imageIndex = (charCodeSum % 20) + 1;
     } else {
       final now = DateTime.now();
@@ -186,7 +202,7 @@ class UserHomeState extends State<UserHome> with SingleTickerProviderStateMixin 
   }
 
   String _getHeaderTitle(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     if (todayQuote == null) return l10n.dailyReflection;
 
     final authorLower = todayQuote!.author.toLowerCase();
@@ -208,7 +224,7 @@ class UserHomeState extends State<UserHome> with SingleTickerProviderStateMixin 
 
   Future<void> _toggleBookmark() async {
     if (todayQuote == null) return;
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
 
     final newBookmarkState = !isBookmarked;
 
@@ -226,22 +242,18 @@ class UserHomeState extends State<UserHome> with SingleTickerProviderStateMixin 
         isBookmarked = newBookmarkState;
       });
 
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            isBookmarked ? l10n.savedQuoteSuccess : l10n.removedQuoteSuccess,
-          ),
-          duration: const Duration(seconds: 2),
-          behavior: SnackBarBehavior.floating,
-        ),
-      );
+      if (isBookmarked) {
+        AppToast.success(context, l10n.savedQuoteSuccess);
+      } else {
+        AppToast.info(context, l10n.removedQuoteSuccess);
+      }
     }
   }
 
   Future<void> _openNovenaDetail(ActiveNovena novena, {int? targetDay}) async {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final bool isCompleted = completedNovenas.any(
-          (item) => _isTitleMatch(novena.title, item.title),
+      (item) => _isTitleMatch(novena.title, item.title),
     );
 
     if (isCompleted && targetDay == null) {
@@ -311,15 +323,13 @@ class UserHomeState extends State<UserHome> with SingleTickerProviderStateMixin 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 6.0),
       child: Card(
-        elevation: 2,
+        elevation: 0,
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(
-            color: theme.colorScheme.outline.withValues(alpha: 0.15),
-          ),
+          side: BorderSide(color: theme.colorScheme.outline),
         ),
-        color: theme.colorScheme.surfaceContainer,
+        color: theme.colorScheme.surface,
         child: Theme(
           data: theme.copyWith(dividerColor: Colors.transparent),
           child: ExpansionTile(
@@ -359,7 +369,8 @@ class UserHomeState extends State<UserHome> with SingleTickerProviderStateMixin 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final l10n = AppLocalizations.of(context)!;
+    final ac = AppColors.of(context);
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
       drawer: AppNavigationDrawer(
@@ -378,10 +389,7 @@ class UserHomeState extends State<UserHome> with SingleTickerProviderStateMixin 
             SliverAppBar(
               leading: Builder(
                 builder: (context) => IconButton(
-                  icon: const Icon(
-                    Icons.menu_rounded,
-                    color: Colors.white,
-                  ),
+                  icon: Icon(Icons.menu_rounded, color: ac.onImage),
                   tooltip: 'Open Drawer',
                   onPressed: () {
                     Scaffold.of(context).openDrawer();
@@ -390,10 +398,7 @@ class UserHomeState extends State<UserHome> with SingleTickerProviderStateMixin 
               ),
               actions: [
                 IconButton(
-                  icon: const Icon(
-                    Icons.bookmarks_rounded,
-                    color: Colors.white,
-                  ),
+                  icon: Icon(Icons.bookmarks_rounded, color: ac.onImage),
                   tooltip: 'View Saved Quotes',
                   onPressed: () async {
                     await Navigator.push(
@@ -408,24 +413,30 @@ class UserHomeState extends State<UserHome> with SingleTickerProviderStateMixin 
                 IconButton(
                   icon: Icon(
                     isBookmarked ? Icons.bookmark : Icons.bookmark_border,
-                    color: Colors.white,
+                    color: ac.onImage,
                   ),
                   tooltip: 'Bookmark Quote',
                   onPressed: _toggleBookmark,
                 ),
               ],
               expandedHeight: MediaQuery.of(context).size.height * 0.4,
-              backgroundColor: theme.colorScheme.primary,
+              backgroundColor: Color.alphaBlend(
+                ac.scrimColor.withValues(alpha: 0.35),
+                theme.colorScheme.primary,
+              ),
+              surfaceTintColor: Colors.transparent,
+              scrolledUnderElevation: 0,
               pinned: true,
               stretch: true,
               bottom: PreferredSize(
                 preferredSize: const Size.fromHeight(60),
                 child: TabBar(
                   controller: _tabController,
-                  labelColor: Colors.white,
-                  unselectedLabelColor: Colors.white.withValues(alpha: 0.7),
-                  indicatorColor: theme.colorScheme.secondary,
+                  labelColor: ac.onImage,
+                  unselectedLabelColor: ac.onImage.withValues(alpha: 0.7),
+                  indicatorColor: ac.goldDecorative,
                   indicatorWeight: 3,
+                  dividerColor: Colors.transparent,
                   tabs: const [
                     Tab(icon: Icon(Icons.church)),
                     Tab(icon: Icon(Icons.wb_sunny)),
@@ -437,14 +448,14 @@ class UserHomeState extends State<UserHome> with SingleTickerProviderStateMixin 
                 centerTitle: true,
                 title: Text(
                   _getHeaderTitle(context),
-                  style: TextStyle(
-                    color: Colors.white,
-                    fontWeight: FontWeight.bold,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    color: ac.onImage,
+                    fontWeight: FontWeight.w600,
                     fontSize: 19,
                     shadows: [
                       Shadow(
                         blurRadius: 6.0,
-                        color: Colors.black.withValues(alpha: 0.8),
+                        color: ac.scrimColor.withValues(alpha: 0.8),
                         offset: const Offset(0, 2),
                       ),
                     ],
@@ -457,27 +468,28 @@ class UserHomeState extends State<UserHome> with SingleTickerProviderStateMixin 
                       duration: const Duration(milliseconds: 800),
                       switchInCurve: Curves.easeIn,
                       switchOutCurve: Curves.easeOut,
-                      child: Image.asset(
-                        _getQuoteBackgroundImagePath(),
-                        key: ValueKey<String>(_getQuoteBackgroundImagePath()),
-                        fit: BoxFit.cover,
-                        width: double.infinity,
-                        height: double.infinity,
-                        errorBuilder: (context, error, stackTrace) {
-                          debugPrint('⚠️ Quote background asset missing: $error');
-                          return Container(
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                begin: Alignment.topCenter,
-                                end: Alignment.bottomCenter,
-                                colors: [
-                                  theme.colorScheme.primary,
-                                  theme.colorScheme.primaryContainer,
-                                ],
+                      child: ArtworkDim(
+                        child: Image.asset(
+                          _getQuoteBackgroundImagePath(),
+                          key: ValueKey<String>(_getQuoteBackgroundImagePath()),
+                          fit: BoxFit.cover,
+                          width: double.infinity,
+                          height: double.infinity,
+                          errorBuilder: (context, error, stackTrace) {
+                            debugPrint(
+                              '⚠️ Quote background asset missing: $error',
+                            );
+                            return Container(
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [ac.containerHigh, ac.background],
+                                ),
                               ),
-                            ),
-                          );
-                        },
+                            );
+                          },
+                        ),
                       ),
                     ),
                     Container(
@@ -486,9 +498,9 @@ class UserHomeState extends State<UserHome> with SingleTickerProviderStateMixin 
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
                           colors: [
-                            Colors.black.withValues(alpha: 0.40),
-                            Colors.black.withValues(alpha: 0.55),
-                            Colors.black.withValues(alpha: 0.75),
+                            ac.scrimColor.withValues(alpha: 0.40),
+                            ac.scrimColor.withValues(alpha: 0.55),
+                            ac.scrimColor.withValues(alpha: 0.75),
                           ],
                         ),
                       ),
@@ -497,51 +509,61 @@ class UserHomeState extends State<UserHome> with SingleTickerProviderStateMixin 
                       padding: const EdgeInsets.fromLTRB(25, 40, 25, 100),
                       child: Center(
                         child: todayQuote == null
-                            ? const CircularProgressIndicator(
-                          color: Colors.white,
-                        )
-                            : SingleChildScrollView(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                '"${todayQuote!.text}"',
-                                textAlign: TextAlign.center,
-                                style: const TextStyle(
-                                  height: 1.5,
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: 17.0,
-                                  color: Colors.white,
-                                  fontStyle: FontStyle.italic,
-                                  shadows: [
-                                    Shadow(
-                                      blurRadius: 6.0,
-                                      color: Colors.black,
-                                      offset: Offset(0, 2),
+                            ? CircularProgressIndicator(color: ac.onImage)
+                            : ListenableBuilder(
+                                listenable: LanguageController.instance,
+                                builder: (context, _) {
+                                  final isAmharic =
+                                      LanguageController.instance.isAmharic;
+                                  return SingleChildScrollView(
+                                    child: Column(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          '"${todayQuote!.getText(isAmharic)}"',
+                                          textAlign: TextAlign.center,
+                                          style: theme.textTheme.bodyLarge
+                                              ?.copyWith(
+                                                height: 1.5,
+                                                fontWeight: FontWeight.w500,
+                                                fontSize: 17.0,
+                                                color: ac.onImage,
+                                                fontStyle: isAmharic
+                                                    ? FontStyle.normal
+                                                    : FontStyle.italic,
+                                                shadows: [
+                                                  Shadow(
+                                                    blurRadius: 6.0,
+                                                    color: ac.scrimColor,
+                                                    offset: Offset(0, 2),
+                                                  ),
+                                                ],
+                                              ),
+                                        ),
+                                        const SizedBox(height: 12),
+                                        Text(
+                                          '— ${todayQuote!.getAuthor(isAmharic)}',
+                                          style: theme.textTheme.labelLarge
+                                              ?.copyWith(
+                                                fontWeight: FontWeight.w600,
+                                                fontSize: 14.0,
+                                                color: ac.goldDecorative,
+                                                shadows: [
+                                                  Shadow(
+                                                    blurRadius: 4.0,
+                                                    color: ac.scrimColor
+                                                        .withValues(alpha: 0.8),
+                                                    offset: const Offset(0, 1),
+                                                  ),
+                                                ],
+                                              ),
+                                        ),
+                                      ],
                                     ),
-                                  ],
-                                ),
+                                  );
+                                },
                               ),
-                              const SizedBox(height: 12),
-                              Text(
-                                '— ${todayQuote!.author}',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 14.0,
-                                  color: theme.colorScheme.secondary,
-                                  shadows: [
-                                    Shadow(
-                                      blurRadius: 4.0,
-                                      color: Colors.black
-                                          .withValues(alpha: 0.8),
-                                      offset: const Offset(0, 1),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
                       ),
                     ),
                   ],
@@ -573,31 +595,16 @@ class UserHomeState extends State<UserHome> with SingleTickerProviderStateMixin 
                             title: l10n.completedNovenas,
                             icon: Icons.check_circle_rounded,
                             items: completedNovenas,
-                            headerColor: Colors.green,
+                            headerColor: ac.success,
                             isInitiallyExpanded: false,
                           ),
                         ],
                         const SizedBox(height: 12),
-                        NovenaSection(
-                          onNovenaChanged: _fetchAllNovenas,
-                        ),
+                        NovenaSection(onNovenaChanged: _fetchAllNovenas),
                         const SizedBox(height: 25),
-                        MyUniversalCard(
-                          title: l10n.gospelOfTheDay,
-                          description: l10n.gospelDescription,
-                          buttonColor: theme.colorScheme.primary,
-                          onPressed: () {
-                            try {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (context) => const DailyReadingsScreen(),
-                                ),
-                              );
-                            } catch (e) {
-                              debugPrint('Error navigating to DailyReadingsScreen: $e');
-                            }
-                          },
+                        GospelOfTheDayCard(
+                          readingFuture: _todayGospelFuture,
+                          onOpen: _openGospelReader,
                         ),
                       ] else ...[
                         const SizedBox(height: 50),
@@ -612,85 +619,6 @@ class UserHomeState extends State<UserHome> with SingleTickerProviderStateMixin 
                     ],
                   );
                 },
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-class MyUniversalCard extends StatelessWidget {
-  final String title;
-  final String description;
-  final Color buttonColor;
-  final VoidCallback onPressed;
-
-  const MyUniversalCard({
-    super.key,
-    required this.title,
-    required this.description,
-    required this.buttonColor,
-    required this.onPressed,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final l10n = AppLocalizations.of(context)!;
-
-    return Card(
-      margin: const EdgeInsets.symmetric(horizontal: 16),
-      color: theme.colorScheme.surfaceContainerHigh,
-      elevation: 3,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(15),
-        side: BorderSide(
-          color: theme.colorScheme.outline.withValues(alpha: 0.15),
-          width: 1,
-        ),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          children: [
-            Text(
-              title,
-              style: TextStyle(
-                fontSize: 22,
-                fontWeight: FontWeight.bold,
-                color: theme.colorScheme.onSurface,
-              ),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              description,
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 15,
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-            const SizedBox(height: 20),
-            SizedBox(
-              width: double.infinity,
-              child: ElevatedButton(
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: buttonColor,
-                  foregroundColor: theme.colorScheme.onPrimary,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(10),
-                  ),
-                ),
-                onPressed: onPressed,
-                child: Text(
-                  l10n.read,
-                  style: TextStyle(
-                    color: theme.colorScheme.onPrimary,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
               ),
             ),
           ],

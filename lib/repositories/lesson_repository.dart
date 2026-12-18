@@ -6,14 +6,22 @@ import '../models/lesson_block.dart';
 class Lesson {
   final String id;
   final String title;
+  final String? titleAm;
   final String category;
+  final String? categoryAm;
+  final String? summary;
+  final String? summaryAm;
   final String? imagePath;
   final List<LessonBlock> blocks;
 
   const Lesson({
     required this.id,
     required this.title,
+    this.titleAm,
     required this.category,
+    this.categoryAm,
+    this.summary,
+    this.summaryAm,
     this.imagePath,
     required this.blocks,
   });
@@ -27,7 +35,11 @@ class Lesson {
     return Lesson(
       id: json['id'] as String? ?? '',
       title: json['title'] as String? ?? '',
+      titleAm: json['titleAm'] as String?,
       category: json['category'] as String? ?? '',
+      categoryAm: json['categoryAm'] as String?,
+      summary: json['summary'] as String?,
+      summaryAm: json['summaryAm'] as String?,
       imagePath: json['imagePath'] as String?,
       blocks: parsedBlocks,
     );

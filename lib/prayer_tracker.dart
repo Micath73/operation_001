@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:operation_001/theme.dart'; // Adjust import path as needed
@@ -229,31 +228,21 @@ class _ProgressTrackerCardState extends State<ProgressTrackerCard> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final isDark = theme.brightness == Brightness.dark;
+    final cs = theme.colorScheme;
+    final ac = AppColors.of(context);
 
-    final Color cardBackground = isDark
-        ? AppTheme.darkCard
-        : AppTheme.sacramentalCream;
-
-    final Color primaryAccent = isDark
-        ? AppTheme.marianBlueDark
-        : AppTheme.marianBlueLight;
-
-    final Color goldAccent = isDark
-        ? AppTheme.softGoldDark
-        : AppTheme.softGoldLight;
-
-    final Color textColor = isDark ? AppTheme.textLight : AppTheme.textDark;
+    final Color cardBackground = cs.surface;
+    final Color primaryAccent = cs.primary;
+    final Color goldAccent = ac.goldDecorative;
+    final Color textColor = cs.onSurface;
 
     return Card(
-      elevation: isDark ? 2 : 1,
+      elevation: 0,
       color: cardBackground,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
         side: BorderSide(
-          color: isDark
-              ? primaryAccent.withValues(alpha: 0.25)
-              : const Color(0xFFE0DCD3),
+          color: cs.outline,
           width: 1,
         ),
       ),
@@ -280,9 +269,7 @@ class _ProgressTrackerCardState extends State<ProgressTrackerCard> {
             Container(
               height: 48,
               width: 1,
-              color: isDark
-                  ? Colors.white.withValues(alpha: 0.12)
-                  : AppTheme.textMutedLight.withValues(alpha: 0.3),
+              color: cs.outline,
             ),
             // Current Streak Stat Tile
             Expanded(

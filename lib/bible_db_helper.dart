@@ -66,6 +66,15 @@ class BibleDatabaseHelper {
     _database = await _initBibleDB();
   }
 
+  /// Closes the active connection (used by tests so temp files can be removed).
+  Future<void> close() async {
+    if (_database != null && _database!.isOpen) {
+      await _database!.close();
+    }
+    _database = null;
+    _currentCustomDbPath = null;
+  }
+
   /// Resolves exact table name depending on bundled or custom DB format
   Future<String> _getVersesTableName(Database db) async {
     try {

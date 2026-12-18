@@ -16,7 +16,7 @@ class PrayerData {
         return 'assets/francis.jpg';
       case 'the guardian angel prayer':
       case 'ጸሎት ወደ ቅዱስ ጠባቂ መልአክ':
-        return 'assets/guardian.jpg';
+        return 'assets/ethiopian/guardian angel.png';
       case 'prayer for the hour of mercy':
       case 'hour of mercy':
       case 'the hour of mercy':
@@ -169,7 +169,7 @@ class PrayerData {
         titleAm: 'የሐዋርያት እምነት መግለጫ',
         contentEn: 'I believe in God, the Father almighty, Creator of heaven and earth, and in Jesus Christ, his only Son, our Lord, who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died and was buried; he descended into hell; on the third day he rose again from the dead; he ascended into heaven, and is seated at the right hand of God the Father almighty; from there he will come to judge the living and the dead.\n\nI believe in the Holy Spirit, the holy catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen.',
         contentAm: 'ሁሉን በሚችል ሰማይንና ምድርን በፈጠረ በእግዚአግሔር አብ አምናለሁ፡፡ የአብ አንድ ልጅ በሆነው በጌታችን ኢየሱስ ክርስቶስ አምናለሁ፡፡ እሱ በመንፈስ ቅዱስ ተጸነሰ፣ ከድንግል ማርያም ተወለደ፣ በጴንጤናዊው ጲላጦስ ዘመን ተሰቃየ፣ ተሰቀለ፣ ሞተ፣ ተቀበረ፣ ወደ ሲኦል ወረደ፣ በሶስተኛው ቀን ከሙታን ተለይቶ ተነሣ፣ ወደ ሰማይ ወጣ፣ ሁሉን በሚችል በእግዚአብሔር አብ ቀኝ ተቀመጠ፣ ያሉትንና የሞቱትን ሊፈርድ ዳግመኛ ይመጣል፣ በመንፈስ ቅዱስም አምናለሁ፣ የሁሉም በሆነችው በቅድስት ቤተክርስቲያን በቅዱሳንም አንድነት አምናለሁ፣ በኃጢአት ስርየት፣ በሙታን ትንሣኤ፣ በዘላለም ሕይወት አምናለሁ፡፡ አሜን፡፡',
-        imagePath: 'assets/ethiopian_manuscript.jpeg',
+        imagePath: 'assets/ethiopian/apostles creed.jpg',
       ),
     ],
 
@@ -184,7 +184,7 @@ class PrayerData {
         titleAm: 'ከምግብ በፊት ና በኋላ የሚደረግ ጸሎት ',
         contentEn: 'Bless us, O Lord, and these Thy gifts, which we are about to receive from Thy bounty, through Christ our Lord. Amen.',
         contentAm: 'ጌታ ሆይ እኛን ልጆችህን ባርክ፤ ይህንንም የቀረበልን ምግብ ከእኛ ጭምር ባርክ፤ ለተራቡትም ምግብ ስጣቸው፡፡ አሜን፡፡',
-        imagePath: 'assets/ethiopian_blessing.jpeg',
+        imagePath: 'assets/ethiopian/grace meal.jpg',
       ),
       PrayerStep(
         sectionHeader: 'GRACE AFTER MEALS',
@@ -193,7 +193,7 @@ class PrayerData {
         titleAm: 'ምግብ ከበሉ በኋላ',
         contentEn: 'We give Thee thanks, Almighty God, for all Thy benefits, who livest and reignest world without end. Amen. May the souls of the faithful departed, through the mercy of God, rest in peace. Amen.',
         contentAm: 'ጌታ ሆይ ስላደረግልህን መልካም ነገር ሁሉ እናመሰግንሃለን፡፡ ነፍሳችንን በሠላም ጠብቃት፣ ልባችን ለዘላለም እንዲያመሰግንህ አድርግ፡፡ አሜን፡፡',
-        imagePath: 'assets/ethiopian_blessing.jpeg',
+        imagePath: 'assets/ethiopian/grace meal.jpg',
       ),
     ],
 
@@ -208,7 +208,7 @@ class PrayerData {
         titleAm: 'የእምነት ሥራ',
         contentEn: 'O my God, I firmly believe that You are one God in three divine Persons, Father, Son, and Holy Spirit. I believe that Your divine Son became man and died for our sins, and that He will come to judge the living and the dead. I believe these and all the truths which the holy Catholic Church teaches, because You have revealed them, Who can neither deceive nor be deceived. Amen.',
         contentAm: 'አምላኬ ሆይ አንተ የገለጥኸውን ቅድስት ቤተክርስቲያን የምታምነውንና የምታስተምረውን ሁሉ አምናለሁ፡፡',
-        imagePath: 'assets/ethiopian_icon_faith.jpeg',
+        imagePath: 'assets/ethiopian/acts of faith.jpg',
       ),
       PrayerStep(
         sectionHeader: 'ACT OF FAITH - OPTION 2',
@@ -217,7 +217,7 @@ class PrayerData {
         titleAm: 'የእምነት ሥራ 2',
         contentEn: 'O Lord my God, I firmly believe in Your triune Godhead: Father, Son, and Holy Spirit. I believe that Your divine Son became man, died for our sins, rose from the dead, and will return to judge the living and the dead. I believe this and all that the Catholic Church teaches, for You have revealed it, Who can neither deceive nor be deceived by mankind. Amen.',
         contentAm: 'ጌታ አምላኬ ሆይ፣ የአንተ ሦስት አምላክነት ስሞች በአብ፣ በወልድና በመንፈስ ቅዱስ አጠንክሬ አምናለሁ፡፡ የአንተ የእግዚአብሔር ልጅ ሰው ሆኖ ለኃጢአታችን ሞቶ ከሞት እንደተነሳ እንዲሁም ተመልሶ ያሉትንና የሞቱትን ሊፈርድ ይመጣል፡፡ ይህንንና ካቶሊክ ቤተክርስቲያን የሚታስተምረውን ሁሉ አምናለሁ፡፡ ለምን ቢባል አንተ የሰው ልጆችን ማታለል የማትችልና በእነርሱ የማትታለል መሆኑን ግልጽ አድርገሃል፡፡',
-        imagePath: 'assets/ethiopian_icon_faith.jpeg',
+        imagePath: 'assets/ethiopian/acts of faith.jpg',
       ),
       PrayerStep(
         sectionHeader: 'ACT OF HOPE',
@@ -226,7 +226,7 @@ class PrayerData {
         titleAm: 'የተስፋ ሥራ',
         contentEn: 'O my God, relying on Your infinite goodness and promises, I hope to obtain pardon of my sins, the help of Your grace, and life everlasting, through the merits of Jesus Christ, my Lord and Redeemer. Amen.',
         contentAm: 'አምላኬ ሆይ ተስፋ የሰጠኸው ቃልህ እውነተኛ ነውና ስለ ኢየሱስ ክርስቶስ ትሩፋት የዘላለም ሕይወት እንደምትሰጠኝና ወደዚያውም ለመድረስ ጸጋህን እንደምታድለኝ ተሰፋ አደርጋለሁ፡፡',
-        imagePath: 'assets/ethiopian_icon_faith.jpeg',
+        imagePath: 'assets/ethiopian/acts of faith.jpg',
       ),
       PrayerStep(
         sectionHeader: 'ACT OF HOPE - OPTION 2',
@@ -235,7 +235,7 @@ class PrayerData {
         titleAm: 'የተስፋ ሥራ 2',
         contentEn: 'O my God, I rely upon Your infinite mercy and Your holy promises, hoping to obtain the forgiveness of my sins. Through the merits of the good works found in my Lord and Savior Jesus Christ, I place my hope in Your grace and in life everlasting. Amen.',
         contentAm: 'አምላኬ ሆይ በማይወሰን ርኀራኄህና ቃል በመግባትህ እመካለሁ፤ የኃጢአቶቼንም ይቅርታ እንዳማገኝ ተስፋ አደርጋለሁ፡፡ በጌታዬና በመድኃኔቴ በኢየሱስ ክርስቶስ በኩል በሚገኘው በመልካም ሥራዎች በኩል፣ ከአንተ በሚገኘው ጸጋና በዘላለም ሕይወት ተስፋ አደረጋሃለሁ፡፡',
-        imagePath: 'assets/ethiopian_icon_faith.jpeg',
+        imagePath: 'assets/ethiopian/acts of faith.jpg',
       ),
       PrayerStep(
         sectionHeader: 'ACT OF CHARITY',
@@ -244,7 +244,7 @@ class PrayerData {
         titleAm: 'የፍቅር ሥራ',
         contentEn: 'O my God, I love You above all things, with my whole heart and soul, because You are all-good and worthy of all love. Loving You, I also love my neighbor as myself for the love of You. Amen.',
         contentAm: 'አምላኬ ሆይ አለመጠን ደግ፣ አለመጠንም ተወዳጅ ነህና እወድሃለሁ፣ ስላንተ ፍቅር ሰውንም ሁሉ እወዳለሁ፡፡',
-        imagePath: 'assets/ethiopian_icon_faith.jpeg',
+        imagePath: 'assets/ethiopian/acts of faith.jpg',
       ),
       PrayerStep(
         sectionHeader: 'ACT OF CHARITY - OPTION 2',
@@ -253,7 +253,7 @@ class PrayerData {
         titleAm: 'የበጎ አድራጎት ሥራ',
         contentEn: 'O my God, I love You with my whole heart and soul above all things, for You are the fountain of all love and all goodness. For the love of You, I love my neighbors as myself. I forgive all who have offended me, and I ask pardon of those whom I have offended. Lord Jesus, grant me the grace of love that I may love You more and more. Amen.',
         contentAm: 'አምላኬ ሆይ ከልቤ እና ነፍሴ ከሁሉ ነገሮች አብልጨ አንተን እወዳለሁ፤ ምክንያቱም አንተ የፍቅር ሁሉ ምንጭ እና የሁሉ መልካም ነህ፡፡ ስለአንተ ፍቅር ባለንጀሮቼን እንደራሴ አድርጌ እወዳቸዋለሁ፡፡ የበደሉኝን ሁሉ ይቅር እላቸዋለሁ፤ የበደልኳቸውንም ይቅርታ እጠይቃቸዋለሁ፡፡ ጌታ ኢየሱስ ሆይ አንተን የበለጠ እንዳፈቅር ፍቅር ስጠኝ፡፡',
-        imagePath: 'assets/ethiopian_icon_faith.jpeg',
+        imagePath: 'assets/ethiopian/acts of faith.jpg',
       ),
     ],
 
@@ -269,7 +269,7 @@ class PrayerData {
         titleAm: 'አጫጭር የልብ ምኞቶች',
         contentEn: 'Lord, have mercy upon me.\nJesus, meek and humble of heart, make my heart like unto Thine.\nSacred Heart of Jesus, I place all my trust in Thee.\nSweet Heart of Mary, be my salvation.\nMy Lord and my God!',
         contentAm: 'ጌታ ሆይ፣ ማረኝ።\nልብህ የዋህና ትሑት የሆነው ኢየሱስ ሆይ፣ ልቤን እንደ ልብህ አድርገው።\nየኢየሱስ ቅዱስ ልብ ሆይ፣ ሙሉ ተስፋዬን በአንተ ላይ አደርጋለሁ።\nየማርያም ጣፋጭ ልብ ሆይ፣ መዳኛኝ ሁኚ።\nጌታዬና አምላኬ ሆይ!',
-        imagePath: 'assets/ethiopian_illumination.jpeg',
+        imagePath: 'assets/ethiopian/short apirations.jpg',
       ),
     ],
 
@@ -336,7 +336,7 @@ class PrayerData {
         titleAm: 'ሥራ ከመጀመር በፊት የሚደረግ ጸሎት',
         contentEn: 'Lord Jesus, I offer You all my actions of this day. Direct my thoughts, sanctify my labor, and help me to perform all my duties with love and diligence, so that whatever I do may be pleasing in Your sight and bring glory to Your holy name. Amen.',
         contentAm: 'አምላካችን ሆይ ይህ ሥራችንን በመሉ በአንተ ጀምረን ባንተ ወደ ፍጻሜ እንድናደርስ አንተን እለምንሃለሁ፡፡ ጸሎታችንም ሆነ ሥራችን ሁሉ ባንተ ተጀምሮ ባንተ እንዲያልቅ አድርግልን፡፡ ባንድ ልጅህ በጌታችን ኢየሱስ ክርስቶስ ስም እንለምንሃለን፡፡ አሜን፡፡',
-        imagePath: 'assets/ethiopian_work.jpeg',
+        imagePath: 'assets/ethiopian/prayer before work.jpg',
       ),
     ],
 
@@ -449,7 +449,7 @@ class PrayerData {
         titleAm: 'የማታ አጭር ጸሎት',
         contentEn: 'Into Your hands, Lord, I commend my spirit. Forgive me my failings today, protect me through the quiet hours of the night, and grant me peaceful rest in Your sacred embrace. Amen.',
         contentAm: 'ጌታ ሆይ፣ ነፍሴን በእጆችህ አደራ እሰጣለሁ። የዛሬውን ኃጢአቴን ይቅር በል፣ በዚህች ሌሊትም ጠብቀኝ፣ በቅዱስ እቅፍህም ሰላማዊ ዕረፍትን ስጠኝ። አሜን።',
-        imagePath: 'assets/ethiopian_night.jpeg',
+        imagePath: 'assets/ethiopian/night prayer.jpg',
       ),
     ],
 
@@ -558,7 +558,7 @@ class PrayerData {
         'Angel of God, my guardian dear, To whom God\'s love commits me here, Ever this day, be at my side, To light, to guard, to rule, and guide. Amen.',
         contentAm:
         'ጠባቂዬ የሆንህ የእግዚአብሔር መልአክ ሆይ፣ አንተ እንድትጠብቀኝ በአምላክ ቸርነት ላንተ ተሰጥቼአለሁና አዕምሮዬን አብራልኝ፣ ጠብቀኝ፣ ምራኝ፣ እርዳኝ። አሜን።',
-        imagePath: 'assets/guardian.jpg',
+        imagePath: 'assets/ethiopian/guardian angel.png',
       ),
     ],
 

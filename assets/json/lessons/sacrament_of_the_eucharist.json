@@ -1,0 +1,75 @@
+{
+  "id": "sacrament_of_the_eucharist",
+  "title": "The Sacrament of the Holy Eucharist",
+  "category": "Devotions",
+  "summary": "The Holy Eucharist is the sacrament in which Christ himself is truly present—Body, Blood, Soul, and Divinity—under the appearances of bread and wine, and in which the one sacrifice of Christ is made sacramentally present for the Church.",
+  "blocks": [
+    {
+      "type": "heading",
+      "text": "Introduction: The Source and Summit of Christian Life"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Eucharist is \"the source and summit of the Christian life\" (CCC 1324). All the other sacraments, and every ministry of the Church, are bound up with the Eucharist and oriented toward it. In this most blessed sacrament, Jesus Christ gives himself to us as food for eternal life and unites the Church with his sacrifice on the Cross."
+    },
+    {
+      "type": "scripture",
+      "reference": "John 6:51",
+      "text": "I am the living bread that came down from heaven; whoever eats this bread will live forever; and the bread that I will give is my flesh for the life of the world."
+    },
+    {
+      "type": "heading",
+      "text": "I. Institution by Christ"
+    },
+    {
+      "type": "paragraph",
+      "text": "At the Last Supper, on the night he was betrayed, Jesus took bread and wine, gave thanks, blessed them, and gave them to his disciples saying, \"This is my Body... This is my Blood.\" He commanded the Apostles, \"Do this in memory of me.\" In this act Christ instituted the Eucharist and made his priests ministers of this sacred mystery (CCC 1323, 1337-1340)."
+    },
+    {
+      "type": "scripture",
+      "reference": "Luke 22:19-20",
+      "text": "Then he took the bread, said the blessing, broke it, and gave it to them, saying, \"This is my body, which will be given for you; do this in memory of me.\" And likewise the cup after they had eaten, saying, \"This cup is the new covenant in my blood, which will be shed for you.\""
+    },
+    {
+      "type": "heading",
+      "text": "II. The Real Presence and the Holy Sacrifice"
+    },
+    {
+      "type": "paragraph",
+      "text": "The Catholic Church professes that in the Eucharist the whole Christ is truly, really, and substantially contained. By the consecration, the change of the bread and wine into the Body and Blood of Christ is called transubstantiation (CCC 1374-1376). The Eucharist is also a sacrifice: the same sacrifice of Christ on Calvary is made present on the altar in an unbloody manner."
+    },
+    {
+      "type": "paragraph",
+      "text": "Because Christ is present in the Blessed Sacrament, the Church offers him adoration, reverence, and love. Holy Communion deepens our union with Christ, forgives venial sins, preserves us from grave sin, and commits us to the poor (CCC 1391-1397)."
+    },
+    {
+      "type": "heading",
+      "text": "III. Receiving Holy Communion"
+    },
+    {
+      "type": "paragraph",
+      "text": "To receive Holy Communion worthily, one must be in the state of grace, observe the Eucharistic fast required by the Church, and approach with faith and reverence. Those conscious of grave sin must receive the Sacrament of Reconciliation before Communion (CCC 1385-1389). The Church encourages the faithful to receive Communion frequently and to adore the Lord in the Blessed Sacrament."
+    },
+    {
+      "type": "heading",
+      "text": "Prayer Before Holy Communion"
+    },
+    {
+      "type": "prayer",
+      "title": "Act of Spiritual Communion",
+      "text": "My Jesus, I believe that You are present in the Most Holy Sacrament. I love You above all things, and I desire to receive You into my soul. Since I cannot at this moment receive You sacramentally, come at least spiritually into my heart. I embrace You as if You were already there and unite myself wholly to You. Never permit me to be separated from You. Amen."
+    },
+    {
+      "type": "heading",
+      "text": "ማጠቃለያ (Summary in Amharic)"
+    },
+    {
+      "type": "paragraph",
+      "text": "ቅዱስ ቁርባን የክርስቲያን ሕይወት ምንጭና ጫፍ ነው። በዚህ ቅዱስ ምሥጢር ኢየሱስ ክርስቶስ በዳቦና በወይን መልክ በሥጋው፣ በደሙ፣ በነፍሱና በመለኮቱ በእውነት ይገኛል። በመጨረሻው እራት ጌታችን “ይህ ሥጋዬ ነው… ይህ ደሜ ነው” በማለት ቁርባንን አቋቋመ፤ “ይህን ለመታሰቢያዬ አድርጉት” ብሎም አዘዘ።"
+    },
+    {
+      "type": "paragraph",
+      "text": "ቅድስት ቤተክርስቲያን በቁርባን ውስጥ ሙሉ ክርስቶስ በእውነትና በቁም እንደሚገኝ ታምናለች። በመሠዊያው ላይ የክርስቶስ የቀራንዮ መሥዋዕት በምሥጢራዊ መንገድ ይቀርባል። ቅዱስ ቁርባንን በበቃ ሁኔታ ለመቀበል ሰው በጸጋ ሁኔታ መሆን፣ የቤተክርስቲያንን የጾም ሥርዓት መጠበቅ እና በእምነትና በአክብሮት መቅረብ ይገባዋል። ከባድ ኃጢአት ያለበት ሰው ከመቀበሉ በፊት የንስሐ ምሥጢርን መቀበል ይኖርበታል።"
+    }
+  ]
+}

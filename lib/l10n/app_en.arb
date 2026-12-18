@@ -4,7 +4,7 @@
   "home": "Home",
   "bible": "Bible",
   "mass": "Mass",
-  "journey": "Journey",
+  "devotions": "Devotions",
   "more": "More",
   "dailyReflection": "Daily Reflection",
   "theHolyGospel": "The Holy Gospel",
@@ -26,6 +26,10 @@
   "completedNovenas": "Completed Novenas",
   "gospelOfTheDay": "Gospel Of The Day",
   "gospelDescription": "Reflect your day with this Gospel verse",
+  "readFullGospel": "Read the full Gospel",
+  "openTodaysGospel": "Open today's Gospel",
+  "prayTodaysGospel": "Pray today's Gospel",
+  "amharicReadingsComingSoon": "The Amharic Bible will be included soon. For now, please use the English Bible.",
   "read": "Read",
   "prayerAndOurFatherTitle": "Prayer & The Our Father Breakdown",
   "ourLadyOfRosaryTitle": "Our Lady of the Rosary (Pompeii & Lepanto)",
@@ -45,6 +49,16 @@
   "todaysGoodNews": "Today's Good News",
   "liturgicalCalendar": "Liturgical Calendar",
   "feastsAndSeasons": "Feasts & Seasons",
+  "firstReading": "First Reading",
+  "psalm": "Psalm",
+  "secondReading": "Second Reading",
+  "gospel": "Gospel",
+  "browseOtherDays": "Browse other days",
+  "liturgicalGreen": "Green",
+  "liturgicalViolet": "Violet",
+  "liturgicalWhite": "White",
+  "liturgicalRed": "Red",
+  "liturgicalRose": "Rose",
   "introductoryRitesEn": "The Introductory Rites",
   "introductoryRitesAm": "የመግቢያ ሥርዓት",
   "introductoryRitesDesc": "From the Entrance Chant through the Collect prayer.",
@@ -96,5 +110,144 @@
       "angelus": "Angelus",
         "divineMercyChaplet": "Divine Mercy Chaplet",
         "rosary": "Rosary",
-        "holyRosary": "The Holy Rosary"
+        "holyRosary": "The Holy Rosary",
+        "noLessonsInCategory": "No lessons in this category yet.",
+        "libraryTitle": "Library",
+        "bookmarksTab": "Bookmarks",
+        "notesTab": "Notes",
+        "notesEmptyTitle": "No notes yet",
+        "notesEmptyBody": "Open any lesson and tap a paragraph to keep a reflection here.",
+        "notesSearchHint": "Search title, note or verse",
+        "notesNoResultsTitle": "No notes found",
+        "notesNoResultsBody": "Try a different word or lesson title.",
+        "notesSheetTitle": "Notes",
+        "notesSheetNewNote": "New note",
+        "notesSheetEmptyTitle": "No notes for this lesson yet",
+        "notesSheetEmptyBody": "Start a new reflection or tap a paragraph in the lesson to add one.",
+        "noteEditorCreateTitle": "Add note",
+        "noteEditorEditTitle": "Edit note",
+        "noteEditorSubtitle": "Keep a short reflection for this lesson.",
+        "noteEditorHint": "Write your note...",
+        "noteSaved": "Note saved.",
+        "noteSaveFailed": "Could not save the note.",
+        "noteDeleted": "Note deleted.",
+        "noteSavedAuto": "Saved",
+        "noteSaving": "Saving...",
+        "toastNoteSaved": "Note saved",
+        "toastNoteUpdated": "Note updated",
+        "toastNoteDeleted": "Note deleted",
+        "toastUndo": "Undo",
+        "toastCopied": "Copied",
+        "toastTextSizeReset": "Text size reset",
+        "undo": "Undo",
+        "noteDeleteTitle": "Delete note?",
+        "noteDeleteBody": "This note will be permanently removed.",
+        "openLesson": "Open lesson",
+        "blockActionNote": "Note",
+        "blockActionCopy": "Copy",
+        "copyCallout": "Copy callout",
+        "blockActionShare": "Share",
+        "blockCopied": "Copied to clipboard.",
+        "blockShareFailed": "Could not share right now.",
+        "blockNoteIndicator": "Notes on this passage",
+        "blockNotesTitle": "Notes on this passage",
+        "blockNotesSubtitle": "Tap a note to edit it.",
+        "save": "Save",
+        "done": "Done",
+        "cancel": "Cancel",
+        "delete": "Delete",
+        "versionReadyActivated": "{version} ready & activated!",
+        "@versionReadyActivated": {
+          "placeholders": {
+            "version": {
+              "type": "String"
+            }
+          }
+        },
+        "versionDownloadFailed": "Failed to download {version}",
+        "@versionDownloadFailed": {
+          "placeholders": {
+            "version": {
+              "type": "String"
+            }
+          }
+        },
+        "prayerCopied": "Prayer copied to clipboard",
+        "fullPrayerCopied": "Full prayer copied to clipboard",
+        "prayerTextCopied": "Prayer text copied to clipboard",
+        "quoteCopied": "Quote copied to clipboard!",
+        "novenaProgressReset": "\"{title}\" progress has been reset.",
+        "@novenaProgressReset": {
+          "placeholders": {
+            "title": {
+              "type": "String"
+            }
+          }
+        },
+        "couldNotOpenLink": "Could not open {name}.",
+        "@couldNotOpenLink": {
+          "placeholders": {
+            "name": {
+              "type": "String"
+            }
+          }
+        },
+        "bibleCopied": "Verses copied to clipboard",
+        "bibleSaved": "Saved to bookmarks",
+        "bibleAlreadySaved": "Already saved in bookmarks",
+        "bibleActionsCopy": "Copy",
+        "bibleActionsShare": "Share",
+        "bibleActionsSave": "Save",
+        "bibleSelectedCount": "{count, plural, =1{1 verse selected} other{{count} verses selected}}",
+        "@bibleSelectedCount": {
+          "placeholders": {
+            "count": {
+              "type": "int"
+            }
+          }
+        },
+        "notesFilterAll": "All",
+        "notesFilterLessons": "Lessons",
+        "notesFilterBible": "Bible",
+        "notesSectionLessons": "Lessons",
+        "notesSectionBible": "Bible",
+        "notesSortLabel": "Sort",
+        "notesSortNewest": "Newest",
+        "notesSortOldest": "Oldest",
+        "notesSortTitleAz": "A-Z by title",
+        "notesResultCount": "{count, plural, =0{No notes} =1{1 note} other{{count} notes}}",
+        "@notesResultCount": {
+          "placeholders": {
+            "count": {
+              "type": "int"
+            }
+          }
+        },
+        "notesEmptyLessonsTitle": "No lesson notes yet",
+        "notesEmptyLessonsBody": "Open a lesson and tap a paragraph to keep a reflection here.",
+        "notesEmptyBibleTitle": "No Bible notes yet",
+        "notesEmptyBibleBody": "Select verses in the Bible and keep a reflection here.",
+        "noteEditorTitleHint": "Title (optional)",
+        "openVerse": "Open verse",
+        "bibleActionsNote": "Note",
+        "viewAction": "View",
+        "bibleTranslationFallback": "That translation isn't downloaded. Showing Douay-Rheims.",
+        "bibleBookmarkedVerse": "Saved in bookmarks",
+        "bibleVerseHasNote": "Notes on this verse",
+        "bibleNoteEditorTitle": "Add verse note",
+        "bibleHighlightGold": "Gold",
+        "bibleHighlightSage": "Sage",
+        "bibleHighlightSky": "Sky",
+        "bibleHighlightRose": "Rose",
+        "bibleHighlightLavender": "Lavender",
+        "bibleHighlightColor": "Highlight {color}",
+        "@bibleHighlightColor": {
+          "placeholders": {
+            "color": {
+              "type": "String"
+            }
+          }
+        },
+        "bibleRemoveHighlight": "Remove highlight",
+        "bibleCloseSelection": "Close"
 }

@@ -2,18 +2,12 @@ import 'package:operation_001/l10n/app_localizations.dart';
 import 'package:operation_001/prayer_data.dart';
 
 /// Represents a single prayer/devotion entry.
-///
-///
-/// [category] is kept as a legacy/liturgical label for backward
-/// compatibility. [intentions] drives the new context-aware grouping
-/// shown on the Daily Prayer screen — a prayer can belong to more than
-/// one intention. [suggestedTimes] powers the dynamic hero banner and
-/// does NOT restrict where the prayer is displayed; it only affects
-/// which prayer gets suggested at a given hour.
 class NovenaCombo {
   final String text;
+  final String? titleAm;
   final String imagePath;
   final String category;
+  final String? categoryAm;
   final String? webUrl;
   final bool isOnline;
   final List<String> tags;
@@ -30,8 +24,10 @@ class NovenaCombo {
 
   const NovenaCombo({
     required this.text,
+    this.titleAm,
     required this.imagePath,
     required this.category,
+    this.categoryAm,
     this.webUrl,
     this.isOnline = false,
     this.tags = const [],
@@ -40,11 +36,15 @@ class NovenaCombo {
     this.suggestedTimes = const ['anytime'],
   });
 }
+
 extension LocalizedNovenaCombo on NovenaCombo {
   String localizedText({
     required bool isAmharic,
     required AppLocalizations l10n,
   }) {
+    if (isAmharic && titleAm != null && titleAm!.trim().isNotEmpty) {
+      return titleAm!;
+    }
     if (!isAmharic) return text;
 
     // 1. Check localizations first for special screens

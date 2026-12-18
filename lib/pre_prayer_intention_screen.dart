@@ -2,16 +2,17 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:operation_001/db_helper.dart';
 import 'package:operation_001/prayer_type.dart';
+import 'package:operation_001/theme.dart';
 
-/// Fixed dark "glass overlay" palette for THIS screen specifically.
+/// Dynamic theme-aware palette for pre-prayer intention modal overlays.
 class _Overlay {
-  static const bg = Color(0xFF121212);
-  static const surface = Color(0xFF1E1E1E);
-  static const card = Color(0xFF2B2B2B);
-  static const gold = Color(0xFFD4B76A);
-  static const textLight = Color(0xFFF5F5F3);
-  static const textMuted = Color(0xFFA0A0A0);
-  static const marianBlue = Color(0xFF2C5E8A);
+  static Color bg(BuildContext context) => Theme.of(context).scaffoldBackgroundColor;
+  static Color surface(BuildContext context) => Theme.of(context).colorScheme.surface;
+  static Color card(BuildContext context) => Theme.of(context).colorScheme.surfaceContainerHigh;
+  static Color gold(BuildContext context) => AppColors.of(context).goldReadable;
+  static Color textLight(BuildContext context) => Theme.of(context).colorScheme.onSurface;
+  static Color textMuted(BuildContext context) => Theme.of(context).colorScheme.onSurfaceVariant;
+  static Color marianBlue(BuildContext context) => Theme.of(context).colorScheme.primary;
 }
 
 class PrePrayerIntentionScreen extends StatefulWidget {
@@ -117,15 +118,15 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
     return showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        backgroundColor: _Overlay.surface,
+        backgroundColor: _Overlay.surface(ctx),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: Colors.white.withValues(alpha: 0.15)),
+          side: BorderSide(color: Theme.of(ctx).colorScheme.outlineVariant),
         ),
         title: Text(
           widget.isAmharic ? 'የጸሎት ጥያቄውን ይሰርዙ?' : 'Delete Intention?',
-          style: const TextStyle(
-            color: _Overlay.textLight,
+          style: TextStyle(
+            color: _Overlay.textLight(ctx),
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -133,14 +134,14 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
           widget.isAmharic
               ? 'ይህንን የጸሎት ሃሳብ እርግጠኛ ሆነው ማጥፋት ይፈልጋሉ?'
               : 'Are you sure you want to delete this prayer intention?',
-          style: const TextStyle(color: _Overlay.textMuted),
+          style: TextStyle(color: _Overlay.textMuted(ctx)),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
             child: Text(
               widget.isAmharic ? 'ተመለስ' : 'Cancel',
-              style: const TextStyle(color: _Overlay.textMuted),
+              style: TextStyle(color: _Overlay.textMuted(ctx)),
             ),
           ),
           TextButton(
@@ -228,8 +229,8 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
                                   : 'PRAYER INTENTIONS',
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: _Overlay.gold,
+                              style: TextStyle(
+                                color: _Overlay.gold(context),
                                 fontWeight: FontWeight.bold,
                                 fontSize: 20,
                                 letterSpacing: 1.1,
@@ -240,8 +241,8 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
                               widget.prayerType.label(widget.isAmharic),
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: _Overlay.textMuted,
+                              style: TextStyle(
+                                color: _Overlay.textMuted(context),
                                 fontSize: 13,
                               ),
                             ),
@@ -259,10 +260,10 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
                             vertical: 8,
                           ),
                           decoration: BoxDecoration(
-                            color: _Overlay.gold.withValues(alpha: 0.15),
+                            color: _Overlay.gold(context).withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(
-                              color: _Overlay.gold.withValues(alpha: 0.5),
+                              color: _Overlay.gold(context).withValues(alpha: 0.5),
                             ),
                           ),
                           child: Row(
@@ -270,17 +271,17 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
                             children: [
                               Text(
                                 widget.isAmharic ? 'ይለፉ' : 'Skip',
-                                style: const TextStyle(
-                                  color: _Overlay.gold,
+                                style: TextStyle(
+                                  color: _Overlay.gold(context),
                                   fontWeight: FontWeight.bold,
                                   fontSize: 13,
                                 ),
                               ),
                               const SizedBox(width: 4),
-                              const Icon(
+                              Icon(
                                 Icons.arrow_forward_ios_rounded,
                                 size: 11,
-                                color: _Overlay.gold,
+                                color: _Overlay.gold(context),
                               ),
                             ],
                           ),
@@ -289,7 +290,7 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
                     ],
                   ),
                 ),
-                Divider(color: Colors.white.withValues(alpha: 0.12), height: 1),
+                Divider(color: Theme.of(context).colorScheme.outlineVariant, height: 1),
                 Expanded(
                   child: SingleChildScrollView(
                     physics: const BouncingScrollPhysics(),
@@ -306,16 +307,16 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
                               widget.isAmharic
                                   ? 'የተመዘገቡ የጸሎት ጥያቄዎች'
                                   : 'Petitions & Intentions',
-                              style: const TextStyle(
-                                color: _Overlay.textLight,
+                              style: TextStyle(
+                                color: _Overlay.textLight(context),
                                 fontSize: 18,
                                 fontWeight: FontWeight.w600,
                               ),
                             ),
                             Text(
                               _formatDate(null),
-                              style: const TextStyle(
-                                color: _Overlay.gold,
+                              style: TextStyle(
+                                color: _Overlay.gold(context),
                                 fontSize: 12,
                                 fontWeight: FontWeight.w500,
                               ),
@@ -324,11 +325,11 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
                         ),
                         const SizedBox(height: 12),
                         _isLoading
-                            ? const Center(
+                            ? Center(
                           child: Padding(
-                            padding: EdgeInsets.symmetric(vertical: 30),
+                            padding: const EdgeInsets.symmetric(vertical: 30),
                             child: CircularProgressIndicator(
-                              color: _Overlay.gold,
+                              color: _Overlay.gold(context),
                             ),
                           ),
                         )
@@ -357,10 +358,10 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
                     vertical: 14,
                   ),
                   decoration: BoxDecoration(
-                    color: _Overlay.surface.withValues(alpha: 0.85),
+                    color: _Overlay.surface(context).withValues(alpha: 0.85),
                     border: Border(
                       top: BorderSide(
-                        color: Colors.white.withValues(alpha: 0.1),
+                        color: Theme.of(context).colorScheme.outlineVariant,
                       ),
                     ),
                   ),
@@ -368,7 +369,7 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
                     width: double.infinity,
                     child: ElevatedButton(
                       style: ElevatedButton.styleFrom(
-                        backgroundColor: _Overlay.marianBlue,
+                        backgroundColor: _Overlay.marianBlue(context),
                         foregroundColor: Colors.white,
                         padding: const EdgeInsets.symmetric(vertical: 16),
                         shape: RoundedRectangleBorder(
@@ -401,10 +402,10 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: _Overlay.card,
+        color: _Overlay.card(context),
         borderRadius: BorderRadius.circular(18),
         border: Border.all(
-          color: _Overlay.gold.withValues(alpha: 0.3),
+          color: _Overlay.gold(context).withValues(alpha: 0.3),
         ),
       ),
       child: Column(
@@ -415,8 +416,8 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
             children: [
               Text(
                 widget.isAmharic ? 'አዲስ የጸሎት ሃሳብ አክል' : 'Add Prayer Intention',
-                style: const TextStyle(
-                  color: _Overlay.gold,
+                style: TextStyle(
+                  color: _Overlay.gold(context),
                   fontSize: 15,
                   fontWeight: FontWeight.w600,
                 ),
@@ -426,7 +427,7 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
                   _isAddingNew
                       ? Icons.keyboard_arrow_up
                       : Icons.add_circle_outline,
-                  color: _Overlay.gold,
+                  color: _Overlay.gold(context),
                 ),
                 onPressed: () => setState(() => _isAddingNew = !_isAddingNew),
               ),
@@ -441,8 +442,8 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
                   widget.isAmharic
                       ? 'በዚህ ጸሎት ምን መጠየቅ ይፈልጋሉ? ለማከል እዚህ ይጫኑ...'
                       : 'Tap here to speak your mind & add a petition...',
-                  style: const TextStyle(
-                    color: _Overlay.textMuted,
+                  style: TextStyle(
+                    color: _Overlay.textMuted(context),
                     fontSize: 13,
                   ),
                 ),
@@ -452,17 +453,17 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
             const SizedBox(height: 10),
             TextField(
               controller: _titleController,
-              style: const TextStyle(color: _Overlay.textLight, fontSize: 14),
+              style: TextStyle(color: _Overlay.textLight(context), fontSize: 14),
               decoration: InputDecoration(
                 hintText: widget.isAmharic
                     ? 'ርዕስ (ለምሳሌ፦ ስለ ቤተሰብ ሰላም)'
                     : 'Title (e.g. For Family Health)',
-                hintStyle: const TextStyle(
-                  color: _Overlay.textMuted,
+                hintStyle: TextStyle(
+                  color: _Overlay.textMuted(context),
                   fontSize: 13,
                 ),
                 filled: true,
-                fillColor: Colors.black.withValues(alpha: 0.3),
+                fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 14,
                   vertical: 12,
@@ -470,18 +471,18 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide(
-                    color: Colors.white.withValues(alpha: 0.1),
+                    color: Theme.of(context).colorScheme.outlineVariant,
                   ),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide(
-                    color: Colors.white.withValues(alpha: 0.1),
+                    color: Theme.of(context).colorScheme.outlineVariant,
                   ),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(color: _Overlay.gold),
+                  borderSide: BorderSide(color: _Overlay.gold(context)),
                 ),
               ),
             ),
@@ -489,33 +490,33 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
             TextField(
               controller: _detailsController,
               maxLines: 3,
-              style: const TextStyle(color: _Overlay.textLight, fontSize: 13),
+              style: TextStyle(color: _Overlay.textLight(context), fontSize: 13),
               decoration: InputDecoration(
                 hintText: widget.isAmharic
                     ? 'ዝርዝር መግለጫ ወይም የልብዎን ሀሳብ ይጻፉ (አማራጭ)...'
                     : 'Write out your detailed prayer intention or thoughts (optional)...',
-                hintStyle: const TextStyle(
-                  color: _Overlay.textMuted,
+                hintStyle: TextStyle(
+                  color: _Overlay.textMuted(context),
                   fontSize: 12,
                 ),
                 filled: true,
-                fillColor: Colors.black.withValues(alpha: 0.3),
+                fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
                 contentPadding: const EdgeInsets.all(14),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide(
-                    color: Colors.white.withValues(alpha: 0.1),
+                    color: Theme.of(context).colorScheme.outlineVariant,
                   ),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
                   borderSide: BorderSide(
-                    color: Colors.white.withValues(alpha: 0.1),
+                    color: Theme.of(context).colorScheme.outlineVariant,
                   ),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
-                  borderSide: const BorderSide(color: _Overlay.gold),
+                  borderSide: BorderSide(color: _Overlay.gold(context)),
                 ),
               ),
             ),
@@ -524,27 +525,27 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
               alignment: Alignment.centerRight,
               child: ElevatedButton.icon(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: _Overlay.gold,
-                  foregroundColor: _Overlay.bg,
+                  backgroundColor: _Overlay.gold(context),
+                  foregroundColor: Theme.of(context).colorScheme.onSecondary,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
                 onPressed: _isSubmitting ? null : _addIntention,
                 icon: _isSubmitting
-                    ? const SizedBox(
+                    ? SizedBox(
                   width: 18,
                   height: 18,
                   child: CircularProgressIndicator(
                     strokeWidth: 2,
-                    color: _Overlay.bg,
+                    color: Theme.of(context).colorScheme.onSecondary,
                   ),
                 )
                     : const Icon(Icons.check_rounded, size: 18),
                 label: Text(
                   widget.isAmharic ? 'መዝግብ' : 'Save Petition',
-                  style: const TextStyle(
-                    color: _Overlay.bg,
+                  style: TextStyle(
+                    color: Theme.of(context).colorScheme.onSecondary,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
@@ -568,7 +569,7 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
     final details = lines.length > 1 ? lines.sublist(1).join('\n') : null;
     final String dateString = _formatDate(item['created_at']);
 
-    const answeredGreen = Color(0xFF4CAF50);
+    final answeredGreen = AppColors.of(context).success;
 
     return Dismissible(
       key: ValueKey('intention_$id'),
@@ -582,22 +583,22 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
         padding: const EdgeInsets.only(right: 20),
         margin: const EdgeInsets.only(bottom: 12),
         decoration: BoxDecoration(
-          color: Colors.redAccent.withValues(alpha: 0.85),
+          color: Theme.of(context).colorScheme.error,
           borderRadius: BorderRadius.circular(14),
         ),
-        child: const Icon(Icons.delete_outline, color: Colors.white, size: 24),
+        child: Icon(Icons.delete_outline, color: Theme.of(context).colorScheme.onError, size: 24),
       ),
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),
         decoration: BoxDecoration(
           color: isAnswered
               ? answeredGreen.withValues(alpha: 0.15)
-              : _Overlay.card,
+              : _Overlay.card(context),
           borderRadius: BorderRadius.circular(14),
           border: Border.all(
             color: isAnswered
                 ? answeredGreen.withValues(alpha: 0.6)
-                : Colors.white.withValues(alpha: 0.08),
+                : Theme.of(context).colorScheme.outlineVariant,
           ),
         ),
         child: InkWell(
@@ -633,8 +634,8 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
                             title,
                             style: TextStyle(
                               color: isAnswered
-                                  ? _Overlay.textMuted
-                                  : _Overlay.textLight,
+                                  ? _Overlay.textMuted(context)
+                                  : _Overlay.textLight(context),
                               decoration: isAnswered
                                   ? TextDecoration.lineThrough
                                   : null,
@@ -645,8 +646,8 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
                           const SizedBox(height: 2),
                           Text(
                             dateString,
-                            style: const TextStyle(
-                              color: _Overlay.textMuted,
+                            style: TextStyle(
+                              color: _Overlay.textMuted(context),
                               fontSize: 11,
                             ),
                           ),
@@ -666,7 +667,7 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
                         ),
                         child: Text(
                           widget.isAmharic ? 'ተመልሷል ✨' : 'Answered ✨',
-                          style: const TextStyle(
+                          style: TextStyle(
                             color: answeredGreen,
                             fontWeight: FontWeight.bold,
                             fontSize: 11,
@@ -674,9 +675,9 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
                         ),
                       ),
                     IconButton(
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.delete_outline,
-                        color: _Overlay.textMuted,
+                        color: _Overlay.textMuted(context),
                         size: 20,
                       ),
                       onPressed: () async {
@@ -689,13 +690,13 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
                     if (details != null)
                       Icon(
                         isExpanded ? Icons.expand_less : Icons.expand_more,
-                        color: _Overlay.textMuted,
+                        color: _Overlay.textMuted(context),
                       ),
                   ],
                 ),
                 if (isExpanded && details != null) ...[
                   Divider(
-                    color: Colors.white.withValues(alpha: 0.1),
+                    color: Theme.of(context).colorScheme.outlineVariant,
                     height: 16,
                   ),
                   Padding(
@@ -706,8 +707,8 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
                     ),
                     child: Text(
                       details,
-                      style: const TextStyle(
-                        color: _Overlay.textMuted,
+                      style: TextStyle(
+                        color: _Overlay.textMuted(context),
                         height: 1.4,
                         fontSize: 13,
                       ),
@@ -723,22 +724,22 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
   }
 
   Widget _buildEmptyState(BuildContext context) {
-    return const Center(
+    return Center(
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: 40),
+        padding: const EdgeInsets.symmetric(vertical: 40),
         child: Column(
           children: [
             Icon(
               Icons.volunteer_activism_outlined,
               size: 44,
-              color: _Overlay.textMuted,
+              color: _Overlay.textMuted(context),
             ),
-            SizedBox(height: 12),
+            const SizedBox(height: 12),
             Text(
               'No prayer intentions saved for this session.',
               textAlign: TextAlign.center,
               style: TextStyle(
-                color: _Overlay.textMuted,
+                color: _Overlay.textMuted(context),
                 fontSize: 14,
               ),
             ),

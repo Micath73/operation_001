@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:operation_001/rosary_screen.dart'; // Adjust path if needed
+import 'package:operation_001/theme.dart';
 
 class RosaryGuideSheet extends StatelessWidget {
   final VoidCallback onOpenApparitionLesson;
@@ -20,7 +20,10 @@ class RosaryGuideSheet extends StatelessWidget {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.of(context).containerHigh,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
       builder: (context) => RosaryGuideSheet(
         onOpenApparitionLesson: onOpenApparitionLesson,
         onGoToRosaryScreen: onGoToRosaryScreen,
@@ -39,7 +42,7 @@ class RosaryGuideSheet extends StatelessWidget {
       builder: (context, scrollController) {
         return Container(
           decoration: BoxDecoration(
-            color: theme.colorScheme.surface,
+            color: AppColors.of(context).containerHigh,
             borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
           ),
           child: Column(
@@ -50,7 +53,8 @@ class RosaryGuideSheet extends StatelessWidget {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: theme.colorScheme.onSurfaceVariant.withAlpha(100),
+                  color: theme.colorScheme.onSurfaceVariant
+                      .withValues(alpha: 0.35),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -168,11 +172,13 @@ class RosaryGuideSheet extends StatelessWidget {
                     // Button 1: Open Rosary Mysteries
                     Card(
                       elevation: 0,
-                      color: theme.colorScheme.primaryContainer.withAlpha(120),
+                      color: theme.colorScheme.primaryContainer
+                          .withValues(alpha: 0.5),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                         side: BorderSide(
-                          color: theme.colorScheme.primary.withAlpha(60),
+                          color: theme.colorScheme.primary
+                              .withValues(alpha: 0.3),
                         ),
                       ),
                       child: ListTile(
@@ -199,11 +205,13 @@ class RosaryGuideSheet extends StatelessWidget {
                     // Button 2: Our Lady of the Rosary Apparition Lesson
                     Card(
                       elevation: 0,
-                      color: theme.colorScheme.secondaryContainer.withAlpha(120),
+                      color: theme.colorScheme.secondaryContainer
+                          .withValues(alpha: 0.5),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                         side: BorderSide(
-                          color: theme.colorScheme.secondary.withAlpha(60),
+                          color: theme.colorScheme.secondary
+                              .withValues(alpha: 0.3),
                         ),
                       ),
                       child: ListTile(
@@ -246,8 +254,9 @@ class RosaryGuideSheet extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(12),
+        color: theme.colorScheme.surface,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: theme.colorScheme.outline, width: 1),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -294,8 +303,8 @@ class RosaryGuideSheet extends StatelessWidget {
             backgroundColor: theme.colorScheme.primary,
             child: Text(
               number,
-              style: const TextStyle(
-                color: Colors.white,
+              style: TextStyle(
+                color: theme.colorScheme.onPrimary,
                 fontSize: 12,
                 fontWeight: FontWeight.bold,
               ),

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:operation_001/prayer_data.dart';
 import 'package:operation_001/prayer_model.dart';
+import 'package:operation_001/theme.dart';
 
 import 'novena_combo.dart';
 
@@ -75,13 +76,12 @@ class _PrayerDetailScreenState extends State<PrayerDetailScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final isDark = theme.brightness == Brightness.dark;
+    final cs = theme.colorScheme;
+    final ac = AppColors.of(context);
 
-    final deepGold =
-    isDark ? const Color(0xFFE5C158) : theme.colorScheme.primary;
-    final vellumSheetBg =
-    isDark ? const Color(0xFF1C1A18) : const Color(0xFFF3EFE0);
-    final textBodyColor =
-    isDark ? const Color(0xFFECE6DA) : const Color(0xFF2C2523);
+    final deepGold = ac.goldReadable;
+    final vellumSheetBg = theme.scaffoldBackgroundColor;
+    final textBodyColor = cs.onSurface;
 
     return Scaffold(
       backgroundColor: vellumSheetBg,
@@ -92,8 +92,8 @@ class _PrayerDetailScreenState extends State<PrayerDetailScreen> {
             expandedHeight: 300,
             pinned: true,
             stretch: true,
-            backgroundColor: vellumSheetBg,
-            iconTheme: IconThemeData(color: deepGold),
+            backgroundColor: cs.primary,
+            iconTheme: const IconThemeData(color: Colors.white),
             flexibleSpace: FlexibleSpaceBar(
               titlePadding:
               const EdgeInsets.only(left: 56, right: 16, bottom: 16),

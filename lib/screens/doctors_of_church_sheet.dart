@@ -1,24 +1,28 @@
 import 'package:flutter/material.dart';
+import 'package:operation_001/lesson_navigator.dart';
 import 'package:operation_001/novena_combo.dart';
 import 'package:operation_001/repositories/saints_repository.dart';
-import 'package:operation_001/screens/lesson_detail_screen.dart';
 import 'package:operation_001/screens/saint_detail_screen.dart';
 import 'package:operation_001/screens/saints_directory_screen.dart';
+import 'package:operation_001/theme.dart';
 
 class DoctorsOfChurchSheet extends StatelessWidget {
   final VoidCallback? onOpenSaintsHub;
 
   const DoctorsOfChurchSheet({
-    Key? key,
+    super.key,
     this.onOpenSaintsHub,
-  }) : super(key: key);
+  });
 
   static void show(BuildContext context, {VoidCallback? onOpenSaintsHub}) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.of(context).containerHigh,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
       builder: (context) => DoctorsOfChurchSheet(onOpenSaintsHub: onOpenSaintsHub),
     );
   }
@@ -78,7 +82,7 @@ class DoctorsOfChurchSheet extends StatelessWidget {
       'Pope who reformed Church administration, codified liturgical worship, revitalized missionary work across Europe, and standardized Gregorian Chant.',
       lesson: NovenaCombo(
         text: 'St. Gregory the Great',
-        imagePath: 'assets/saints/gregory_the_great.jpg',
+        imagePath: 'assets/saints/placeholder.jpg',
         category: 'Doctors of the Church',
         tags: const ['Doctor', 'Pope', 'Liturgy', 'Gregory'],
         jsonAsset: 'assets/saints/09_september.json',
@@ -89,10 +93,11 @@ class DoctorsOfChurchSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final cs = theme.colorScheme;
 
     return Container(
       decoration: BoxDecoration(
-        color: theme.scaffoldBackgroundColor,
+        color: AppColors.of(context).containerHigh,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -107,7 +112,7 @@ class DoctorsOfChurchSheet extends StatelessWidget {
               height: 4,
               margin: const EdgeInsets.only(bottom: 16),
               decoration: BoxDecoration(
-                color: Colors.grey.shade400,
+                color: cs.onSurfaceVariant.withValues(alpha: 0.35),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -116,7 +121,7 @@ class DoctorsOfChurchSheet extends StatelessWidget {
           // Header
           Row(
             children: [
-              const Icon(Icons.menu_book_rounded, color: Color(0xFF1E3A8A)),
+              Icon(Icons.menu_book_rounded, color: cs.primary),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -132,7 +137,7 @@ class DoctorsOfChurchSheet extends StatelessWidget {
           Text(
             'Saintly theologians and teachers whose writings have profoundly shaped Christian doctrine across the ages (37 recognized total).',
             style: theme.textTheme.bodyMedium?.copyWith(
-              color: Colors.grey.shade700,
+              color: cs.onSurfaceVariant,
             ),
           ),
           const SizedBox(height: 16),
@@ -142,17 +147,15 @@ class DoctorsOfChurchSheet extends StatelessWidget {
             child: ListView.separated(
               shrinkWrap: true,
               itemCount: _doctors.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 12),
+              separatorBuilder: (_, _) => const SizedBox(height: 12),
               itemBuilder: (context, index) {
                 final doctor = _doctors[index];
                 return Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: theme.colorScheme.surfaceContainerHighest.withOpacity(0.4),
+                    color: cs.surface,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color: theme.colorScheme.outline.withOpacity(0.2),
-                    ),
+                    border: Border.all(color: cs.outline, width: 1),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -165,14 +168,14 @@ class DoctorsOfChurchSheet extends StatelessWidget {
                               doctor.name,
                               style: theme.textTheme.titleMedium?.copyWith(
                                 fontWeight: FontWeight.bold,
-                                color: const Color(0xFF1E3A8A),
+                                color: cs.primary,
                               ),
                             ),
                           ),
                           Text(
                             doctor.dates,
                             style: theme.textTheme.bodySmall?.copyWith(
-                              color: Colors.grey.shade600,
+                              color: cs.onSurfaceVariant,
                               fontWeight: FontWeight.w500,
                             ),
                           ),
@@ -182,7 +185,7 @@ class DoctorsOfChurchSheet extends StatelessWidget {
                       Text(
                         doctor.title,
                         style: theme.textTheme.labelMedium?.copyWith(
-                          color: const Color(0xFFB45309),
+                          color: AppColors.of(context).goldReadable,
                           fontWeight: FontWeight.w600,
                         ),
                       ),
@@ -260,20 +263,7 @@ class DoctorsOfChurchSheet extends StatelessWidget {
           ),
         );
       } else {
-        Navigator.of(context).push(
-          PageRouteBuilder(
-            transitionDuration: const Duration(milliseconds: 250),
-            reverseTransitionDuration: const Duration(milliseconds: 200),
-            pageBuilder: (context, animation, secondaryAnimation) =>
-                LessonDetailScreen(lessonItem: doctor.lesson),
-            transitionsBuilder: (context, animation, secondaryAnimation, child) {
-              return FadeTransition(
-                opacity: animation,
-                child: child,
-              );
-            },
-          ),
-        );
+        LessonNavigator.open(context, doctor.lesson);
       }
     }
   }

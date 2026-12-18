@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:operation_001/theme.dart';
 
 class MassEtiquetteSheet extends StatelessWidget {
   final VoidCallback? onGoToOrderOfMass;
@@ -13,7 +14,10 @@ class MassEtiquetteSheet extends StatelessWidget {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.of(context).containerHigh,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
       builder: (context) => MassEtiquetteSheet(
         onGoToOrderOfMass: onGoToOrderOfMass,
       ),
@@ -48,7 +52,7 @@ class MassEtiquetteSheet extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
+        color: AppColors.of(context).containerHigh,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
       ),
       child: Column(
@@ -59,7 +63,7 @@ class MassEtiquetteSheet extends StatelessWidget {
             width: 40,
             height: 4,
             decoration: BoxDecoration(
-              color: Colors.grey[400],
+              color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.35),
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -68,7 +72,7 @@ class MassEtiquetteSheet extends StatelessWidget {
             child: Row(
               children: [
                 CircleAvatar(
-                  backgroundColor: primaryColor.withOpacity(0.15),
+                  backgroundColor: primaryColor.withValues(alpha: 0.15),
                   child: Icon(Icons.church_rounded, color: primaryColor),
                 ),
                 const SizedBox(width: 12),
@@ -84,7 +88,9 @@ class MassEtiquetteSheet extends StatelessWidget {
                       ),
                       Text(
                         'Phase 1 • Essential Reverence & Postures',
-                        style: theme.textTheme.bodySmall?.copyWith(color: Colors.grey),
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
                       ),
                     ],
                   ),
@@ -112,7 +118,9 @@ class MassEtiquetteSheet extends StatelessWidget {
                   const SizedBox(height: 6),
                   Text(
                     'In Catholic liturgy, body posture reflects internal prayer. Here is the quick rules of thumb when attending Mass:',
-                    style: theme.textTheme.bodyMedium?.copyWith(color: Colors.grey[700]),
+                    style: theme.textTheme.bodyMedium?.copyWith(
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
                   ),
                   const SizedBox(height: 16),
 
@@ -121,10 +129,12 @@ class MassEtiquetteSheet extends StatelessWidget {
                     return Card(
                       elevation: 0,
                       margin: const EdgeInsets.only(bottom: 12),
-                      color: primaryColor.withOpacity(0.06),
+                      color: primaryColor.withValues(alpha: 0.06),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(16),
-                        side: BorderSide(color: primaryColor.withOpacity(0.15)),
+                        side: BorderSide(
+                          color: primaryColor.withValues(alpha: 0.15),
+                        ),
                       ),
                       child: Padding(
                         padding: const EdgeInsets.all(14),
@@ -133,7 +143,8 @@ class MassEtiquetteSheet extends StatelessWidget {
                           children: [
                             CircleAvatar(
                               radius: 20,
-                              backgroundColor: primaryColor.withOpacity(0.15),
+                              backgroundColor:
+                                  primaryColor.withValues(alpha: 0.15),
                               child: Icon(item['icon'] as IconData, size: 20, color: primaryColor),
                             ),
                             const SizedBox(width: 14),
@@ -159,7 +170,7 @@ class MassEtiquetteSheet extends StatelessWidget {
                                   Text(
                                     item['meaning'] as String,
                                     style: theme.textTheme.bodySmall?.copyWith(
-                                      color: Colors.grey[700],
+                                      color: theme.colorScheme.onSurfaceVariant,
                                     ),
                                   ),
                                 ],

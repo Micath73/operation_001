@@ -5,6 +5,11 @@ import 'prayer_type.dart';
 
 class DatabaseHelper {
   static final DatabaseHelper instance = DatabaseHelper._init();
+
+  /// Test hook: when set, the helper opens this file name instead of the app's
+  /// `prayers.db`, so parallel test isolates never share one sqlite file.
+  static String? databaseFileNameOverride;
+
   static Database? _database;
 
   DatabaseHelper._init();
@@ -17,11 +22,11 @@ class DatabaseHelper {
 
   Future<Database> _initDB(String filePath) async {
     final dbPath = await getDatabasesPath();
-    final path = join(dbPath, filePath);
+    final path = join(dbPath, databaseFileNameOverride ?? filePath);
 
     return await openDatabase(
       path,
-      version: 6, // Current DB version
+      version: 9, // Current DB version
       onCreate: _createDB,
       onUpgrade: _onUpgrade,
     );
@@ -50,6 +55,8 @@ class DatabaseHelper {
     await _createReadingsTable(db);
     await _createNovenaProgressTable(db);
     await _createFavoriteQuotesTable(db);
+    await _createLessonNotesTable(db);
+    await _createBibleHighlightsTable(db);
     await _createIndexes(db);
   }
 
@@ -71,6 +78,41 @@ class DatabaseHelper {
     if (oldVersion < 6) {
       await _createFavoriteQuotesTable(db);
     }
+    if (oldVersion < 7) {
+      await _createLessonNotesTable(db);
+    }
+    // Version 7 introduced lesson_notes; version 8 enriches them with an
+    // optional title, a source discriminator and Bible reference fields.
+    // Only the v7 -> v8 path needs the ALTERs: a v<7 database just received
+    // the current table shape from _createLessonNotesTable above.
+    if (oldVersion >= 7 && oldVersion < 8) {
+      await _upgradeLessonNotesToV8(db);
+    }
+    // Version 9 adds verse highlights in a brand-new table only; existing
+    // notes, bookmarks and prayer data are left untouched.
+    if (oldVersion < 9) {
+      await _createBibleHighlightsTable(db);
+    }
+  }
+
+  Future<void> _upgradeLessonNotesToV8(Database db) async {
+    const columns = <String, String>{
+      'title': 'TEXT',
+      'source_type': "TEXT NOT NULL DEFAULT 'lesson'",
+      'bible_book_id': 'TEXT',
+      'bible_book_name': 'TEXT',
+      'bible_chapter': 'INTEGER',
+      'verse_start': 'INTEGER',
+      'verse_end': 'INTEGER',
+      'bible_translation': 'TEXT',
+      'reference_label': 'TEXT',
+    };
+    for (final entry in columns.entries) {
+      await db.execute(
+        'ALTER TABLE lesson_notes ADD COLUMN ${entry.key} ${entry.value}',
+      );
+    }
+    await _createLessonNotesIndexes(db);
   }
 
   Future<void> _createIndexes(Database db) async {
@@ -84,6 +126,21 @@ class DatabaseHelper {
     await db.execute('''
       CREATE INDEX IF NOT EXISTS idx_prayer_logs_completed_at 
       ON prayer_logs(completed_at)
+    ''');
+
+  }
+
+  Future<void> _createLessonNotesIndexes(Database db) async {
+    // Accelerates per-lesson note lookups and note ordering
+    await db.execute('''
+      CREATE INDEX IF NOT EXISTS idx_lesson_notes_lesson
+      ON lesson_notes(lesson_id, updated_at)
+    ''');
+
+    // Accelerates Bible-reference lookups from the Notes tab.
+    await db.execute('''
+      CREATE INDEX IF NOT EXISTS idx_lesson_notes_bible
+      ON lesson_notes(bible_book_id, bible_chapter, verse_start)
     ''');
   }
 
@@ -130,6 +187,185 @@ class DatabaseHelper {
     ''');
   }
 
+  Future<void> _createLessonNotesTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE lesson_notes (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        lesson_id TEXT NOT NULL,
+        lesson_title TEXT NOT NULL,
+        lesson_title_am TEXT,
+        block_index INTEGER,
+        quoted_text TEXT,
+        body TEXT NOT NULL,
+        created_at TEXT NOT NULL,
+        updated_at TEXT NOT NULL,
+        title TEXT,
+        source_type TEXT NOT NULL DEFAULT 'lesson',
+        bible_book_id TEXT,
+        bible_book_name TEXT,
+        bible_chapter INTEGER,
+        verse_start INTEGER,
+        verse_end INTEGER,
+        bible_translation TEXT,
+        reference_label TEXT
+      )
+    ''');
+    await _createLessonNotesIndexes(db);
+  }
+
+  Future<void> _createBibleHighlightsTable(Database db) async {
+    await db.execute('''
+      CREATE TABLE IF NOT EXISTS bible_highlights (
+        book_id TEXT NOT NULL,
+        chapter INTEGER NOT NULL,
+        verse INTEGER NOT NULL,
+        color_key TEXT NOT NULL,
+        updated_at INTEGER NOT NULL,
+        PRIMARY KEY (book_id, chapter, verse)
+      )
+    ''');
+  }
+
+  // --- BIBLE VERSE HIGHLIGHTS ---
+  // Highlights are keyed by book/chapter/verse (not translation) so they stay
+  // attached to the same verse across Bible versions.
+
+  Future<Map<int, String>> getBibleHighlights(
+    String bookId,
+    int chapter,
+  ) async {
+    final db = await instance.database;
+    final rows = await db.query(
+      'bible_highlights',
+      columns: ['verse', 'color_key'],
+      where: 'book_id = ? AND chapter = ?',
+      whereArgs: [bookId, chapter],
+    );
+    return <int, String>{
+      for (final row in rows)
+        if (row['verse'] is int && row['color_key'] is String)
+          row['verse'] as int: row['color_key'] as String,
+    };
+  }
+
+  Future<void> setBibleHighlights({
+    required String bookId,
+    required int chapter,
+    required Iterable<int> verses,
+    required String colorKey,
+  }) async {
+    final db = await instance.database;
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final batch = db.batch();
+    for (final verse in verses) {
+      batch.insert(
+        'bible_highlights',
+        {
+          'book_id': bookId,
+          'chapter': chapter,
+          'verse': verse,
+          'color_key': colorKey,
+          'updated_at': now,
+        },
+        conflictAlgorithm: ConflictAlgorithm.replace,
+      );
+    }
+    await batch.commit(noResult: true);
+  }
+
+  Future<void> removeBibleHighlights({
+    required String bookId,
+    required int chapter,
+    required Iterable<int> verses,
+  }) async {
+    final db = await instance.database;
+    final batch = db.batch();
+    for (final verse in verses) {
+      batch.delete(
+        'bible_highlights',
+        where: 'book_id = ? AND chapter = ? AND verse = ?',
+        whereArgs: [bookId, chapter, verse],
+      );
+    }
+    await batch.commit(noResult: true);
+  }
+
+  // --- LESSON NOTES METHODS ---
+
+  Future<List<Map<String, dynamic>>> getLessonNotes() async {
+    final db = await instance.database;
+    return await db.query('lesson_notes', orderBy: 'updated_at DESC, id DESC');
+  }
+
+  /// All notes attached to [lessonId], newest first.
+  Future<List<Map<String, dynamic>>> getLessonNotesByLesson(
+    String lessonId,
+  ) async {
+    final db = await instance.database;
+    return await db.query(
+      'lesson_notes',
+      where: 'lesson_id = ?',
+      whereArgs: [lessonId],
+      orderBy: 'updated_at DESC, id DESC',
+    );
+  }
+
+  /// Notes whose saved Bible range overlaps [chapter]/[verse].
+  ///
+  /// When [verse] is null the whole chapter is matched. A note without an
+  /// explicit verse range is treated as covering the whole chapter.
+  Future<List<Map<String, dynamic>>> getLessonNotesByBibleReference({
+    required String bookId,
+    required int chapter,
+    int? verse,
+  }) async {
+    final db = await instance.database;
+    final where = StringBuffer(
+      "source_type = 'bible' AND bible_book_id = ? AND bible_chapter = ?",
+    );
+    final args = <Object?>[bookId, chapter];
+    if (verse != null) {
+      where.write(
+        ' AND (verse_start IS NULL OR verse_start <= ?)'
+        ' AND (verse_end IS NULL OR verse_end >= ?)',
+      );
+      args
+        ..add(verse)
+        ..add(verse);
+    }
+    return await db.query(
+      'lesson_notes',
+      where: where.toString(),
+      whereArgs: args,
+      orderBy: 'updated_at DESC, id DESC',
+    );
+  }
+
+  Future<int> insertLessonNote(Map<String, dynamic> row) async {
+    final db = await instance.database;
+    return await db.insert('lesson_notes', row);
+  }
+
+  Future<int> updateLessonNote(int id, Map<String, dynamic> values) async {
+    final db = await instance.database;
+    return await db.update(
+      'lesson_notes',
+      values,
+      where: 'id = ?',
+      whereArgs: [id],
+    );
+  }
+
+  Future<int> deleteLessonNote(int id) async {
+    final db = await instance.database;
+    return await db.delete('lesson_notes', where: 'id = ?', whereArgs: [id]);
+  }
+
+  Future<void> deleteAllLessonNotes() async {
+    final db = await instance.database;
+    await db.delete('lesson_notes');
+  }
+
   // --- FAVORITE QUOTES METHODS ---
 
   Future<int> insertFavoriteQuote(String text, String author) async {
@@ -154,13 +390,17 @@ class DatabaseHelper {
   }
 
   Future<bool> isQuoteFavorite(String text) async {
-    final db = await instance.database;
-    final result = await db.query(
-      'favorite_quotes',
-      where: 'text = ?',
-      whereArgs: [text],
-    );
-    return result.isNotEmpty;
+    try {
+      final db = await instance.database;
+      final result = await db.query(
+        'favorite_quotes',
+        where: 'text = ?',
+        whereArgs: [text],
+      );
+      return result.isNotEmpty;
+    } catch (_) {
+      return false;
+    }
   }
 
   Future<List<Map<String, dynamic>>> getFavoriteQuotes() async {
@@ -238,55 +478,65 @@ class DatabaseHelper {
 
   /// Fetches titles of novenas that have at least one completed day
   Future<List<String>> getActiveNovenaTitles() async {
-    final db = await instance.database;
-    final result = await db.rawQuery(
-      'SELECT DISTINCT novena_title FROM novena_progress WHERE is_completed = 1',
-    );
-    return result.map((row) => row['novena_title'] as String).toList();
+    try {
+      final db = await instance.database;
+      final result = await db.rawQuery(
+        'SELECT DISTINCT novena_title FROM novena_progress WHERE is_completed = 1',
+      );
+      return result.map((row) => row['novena_title'] as String).toList();
+    } catch (_) {
+      return [];
+    }
   }
 
   /// Fetches all IN-PROGRESS novenas in 1 single database query
   Future<List<Map<String, dynamic>>> getActiveNovenasOverview() async {
-    final db = await instance.database;
+    try {
+      final db = await instance.database;
+      final result = await db.rawQuery('''
+        SELECT 
+          novena_title as title,
+          SUM(CASE WHEN is_completed = 1 THEN 1 ELSE 0 END) as completedDays
+        FROM novena_progress
+        GROUP BY novena_title
+        HAVING completedDays > 0 AND completedDays < 9
+      ''');
 
-    final result = await db.rawQuery('''
-      SELECT 
-        novena_title as title,
-        SUM(CASE WHEN is_completed = 1 THEN 1 ELSE 0 END) as completedDays
-      FROM novena_progress
-      GROUP BY novena_title
-      HAVING completedDays > 0 AND completedDays < 9
-    ''');
-
-    return result.map((row) {
-      return {
-        'title': row['title'] as String,
-        'completedDays': row['completedDays'] as int,
-        'totalDays': 9,
-      };
-    }).toList();
+      return result.map((row) {
+        return {
+          'title': row['title'] as String,
+          'completedDays': row['completedDays'] as int,
+          'totalDays': 9,
+        };
+      }).toList();
+    } catch (_) {
+      return [];
+    }
   }
 
   /// Fetches all FULLY completed 9-day novenas
   Future<List<Map<String, dynamic>>> getCompletedNovenasOverview() async {
-    final db = await instance.database;
+    try {
+      final db = await instance.database;
+      final result = await db.rawQuery('''
+        SELECT 
+          novena_title as title,
+          SUM(CASE WHEN is_completed = 1 THEN 1 ELSE 0 END) as completedDays
+        FROM novena_progress
+        GROUP BY novena_title
+        HAVING completedDays >= 9
+      ''');
 
-    final result = await db.rawQuery('''
-      SELECT 
-        novena_title as title,
-        SUM(CASE WHEN is_completed = 1 THEN 1 ELSE 0 END) as completedDays
-      FROM novena_progress
-      GROUP BY novena_title
-      HAVING completedDays >= 9
-    ''');
-
-    return result.map((row) {
-      return {
-        'title': row['title'] as String,
-        'completedDays': row['completedDays'] as int,
-        'totalDays': 9,
-      };
-    }).toList();
+      return result.map((row) {
+        return {
+          'title': row['title'] as String,
+          'completedDays': row['completedDays'] as int,
+          'totalDays': 9,
+        };
+      }).toList();
+    } catch (_) {
+      return [];
+    }
   }
 
   /// Reset novena progress and purge its prayer logs completely

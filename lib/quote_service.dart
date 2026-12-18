@@ -4,56 +4,59 @@ import 'package:flutter/services.dart';
 import 'package:operation_001/quote.dart';
 
 class QuoteService {
+  static Future<List<Quote>> getAllQuotes() async {
+    try {
+      return await _loadQuotes();
+    } catch (e, stack) {
+      debugPrint("QuoteService JSON Error loading quotes: $e");
+      debugPrint(stack.toString());
+      return const <Quote>[];
+    }
+  }
+
   static Future<Quote> getTodayQuote() async {
     try {
-      final String response =
-      await rootBundle.loadString('assets/json/quotes.json');
-      final List<dynamic> data = jsonDecode(response);
+      final quotes = await _loadQuotes();
 
-      if (data.isEmpty) {
+      if (quotes.isEmpty) {
         return _fallbackQuote();
       }
 
-      // Calculate current day number of the year (1..365/366)
       final now = DateTime.now();
       final startOfYear = DateTime(now.year, 1, 1);
       final dayOfYear = now.difference(startOfYear).inDays + 1;
+      final index = dayOfYear % quotes.length;
 
-      // Wrap around using modulo arithmetic
-      final index = dayOfYear % data.length;
-      final rawItem = data[index];
-
-      if (rawItem is Map<String, dynamic>) {
-        // Safe extraction supporting multiple common JSON key variations
-        final String text = (rawItem['text'] ??
-            rawItem['quote'] ??
-            rawItem['content'] ??
-            'Be not afraid, for I am with you always.')
-            .toString();
-
-        final String author = (rawItem['author'] ??
-            rawItem['verse'] ??
-            rawItem['reference'] ??
-            'Isaiah 41:10')
-            .toString();
-
-        if (text.isNotEmpty) {
-          return Quote(text: text, author: author);
-        }
-      }
-
-      return _fallbackQuote();
+      return quotes[index];
     } catch (e, stack) {
-      debugPrint("⚠️ QuoteService JSON Error on today's quote: $e");
+      debugPrint("QuoteService JSON Error on today's quote: $e");
       debugPrint(stack.toString());
       return _fallbackQuote();
     }
+  }
+
+  static Future<List<Quote>> _loadQuotes() async {
+    final String response =
+        await rootBundle.loadString('assets/json/quotes.json');
+    final dynamic decoded = jsonDecode(response);
+
+    if (decoded is! List) {
+      return const <Quote>[];
+    }
+
+    return decoded
+        .whereType<Map<String, dynamic>>()
+        .map((item) => Quote.fromMap(item))
+        .where((quote) => quote.text.isNotEmpty)
+        .toList();
   }
 
   static Quote _fallbackQuote() {
     return Quote(
       text: 'Be not afraid, for I am with you always.',
       author: 'Isaiah 41:10',
+      textAm: 'አትፍራ፤ እኔ ከአንተ ጋር ነኝና፤',
+      authorAm: 'ኢሳይያስ 41:10',
     );
   }
 }

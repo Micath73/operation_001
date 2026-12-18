@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:operation_001/theme.dart';
 import 'package:operation_001/models/saint_model.dart';
 import 'package:operation_001/repositories/saints_repository.dart';
 import 'package:operation_001/screens/saints_directory_screen.dart';
@@ -14,6 +15,10 @@ class SaintDetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final ac = AppColors.of(context);
+    final headerForeground = theme.brightness == Brightness.dark
+        ? theme.colorScheme.onSurface
+        : theme.colorScheme.onPrimary;
     final screenSize = MediaQuery.of(context).size;
 
     // Fetch other saints sharing this saint's exact feast date
@@ -35,20 +40,20 @@ class SaintDetailScreen extends StatelessWidget {
             expandedHeight: screenSize.height * 0.45,
             pinned: true,
             stretch: true,
-            backgroundColor: theme.colorScheme.surface,
+            backgroundColor: theme.colorScheme.primary,
             foregroundColor: Colors.white,
             elevation: 0,
             flexibleSpace: FlexibleSpaceBar(
               title: Text(
                 saint.name,
-                style: const TextStyle(
+                style: TextStyle(
                   color: Colors.white,
                   fontWeight: FontWeight.bold,
                   shadows: [
                     Shadow(
-                      offset: Offset(0, 1),
+                      offset: const Offset(0, 1),
                       blurRadius: 4.0,
-                      color: Colors.black87,
+                      color: ac.scrim(0.55),
                     ),
                   ],
                 ),
@@ -67,18 +72,21 @@ class SaintDetailScreen extends StatelessWidget {
                         alignment: Alignment.topCenter,
                         errorBuilder: (context, secondError, secondStackTrace) {
                           return Container(
-                            decoration: const BoxDecoration(
+                            decoration: BoxDecoration(
                               gradient: LinearGradient(
                                 begin: Alignment.topLeft,
                                 end: Alignment.bottomRight,
-                                colors: [Color(0xFF1E293B), Color(0xFF0F172A)],
+                                colors: [
+                                  theme.colorScheme.surfaceContainerHighest,
+                                  theme.colorScheme.surfaceContainerLow,
+                                ],
                               ),
                             ),
-                            child: const Center(
+                            child: Center(
                               child: Icon(
                                 Icons.church_rounded,
                                 size: 64,
-                                color: Color(0xFFC9A24B),
+                                color: ac.goldDecorative,
                               ),
                             ),
                           );
@@ -93,9 +101,9 @@ class SaintDetailScreen extends StatelessWidget {
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
                         colors: [
-                          Colors.black.withOpacity(0.5),
-                          Colors.transparent,
-                          Colors.black.withOpacity(0.85),
+                          ac.scrim(0.5),
+                          ac.scrim(0.0),
+                          ac.scrim(0.85),
                         ],
                         stops: const [0.0, 0.4, 1.0],
                       ),
@@ -169,10 +177,10 @@ class SaintDetailScreen extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: theme.colorScheme.primaryContainer.withOpacity(0.3),
+                        color: theme.colorScheme.primaryContainer.withValues(alpha: 0.3),
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                          color: theme.colorScheme.primary.withOpacity(0.3),
+                          color: theme.colorScheme.primary.withValues(alpha: 0.3),
                         ),
                       ),
                       child: Row(
@@ -259,7 +267,7 @@ class SaintDetailScreen extends StatelessWidget {
                       child: ListView.separated(
                         scrollDirection: Axis.horizontal,
                         itemCount: sameDaySaints.length,
-                        separatorBuilder: (_, __) => const SizedBox(width: 12),
+                        separatorBuilder: (_, _) => const SizedBox(width: 12),
                         itemBuilder: (context, index) {
                           final otherSaint = sameDaySaints[index];
                           return ActionChip(

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:operation_001/theme.dart';
 
 class LiturgicalSeasonSheet extends StatelessWidget {
   final VoidCallback onOpenLentLesson;
@@ -19,7 +20,10 @@ class LiturgicalSeasonSheet extends StatelessWidget {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.of(context).containerHigh,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
       builder: (sheetContext) => LiturgicalSeasonSheet(
         onOpenLentLesson: () {
           Navigator.of(sheetContext).pop();
@@ -39,8 +43,8 @@ class LiturgicalSeasonSheet extends StatelessWidget {
 
     return Container(
       decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+        color: AppColors.of(context).containerHigh,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       child: SingleChildScrollView(
@@ -50,10 +54,10 @@ class LiturgicalSeasonSheet extends StatelessWidget {
           children: [
             Center(
               child: Container(
-                width: 36,
+                width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
+                  color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.35),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),

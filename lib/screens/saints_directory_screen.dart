@@ -51,9 +51,6 @@ class _SaintsDirectoryScreenState extends State<SaintsDirectoryScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Saints Directory'),
-        backgroundColor: theme.colorScheme.surface,
-        foregroundColor: theme.colorScheme.onSurface,
-        elevation: 0,
       ),
       body: Column(
         children: [
@@ -123,9 +120,10 @@ class _SaintsDirectoryScreenState extends State<SaintsDirectoryScreen> {
 
                 return Card(
                   elevation: 0,
-                  color: theme.colorScheme.surfaceContainerLow,
+                  color: theme.colorScheme.surface,
                   shape: RoundedRectangleBorder(
                     borderRadius: BorderRadius.circular(16),
+                    side: BorderSide(color: theme.colorScheme.outline),
                   ),
                   child: ListTile(
                     contentPadding: const EdgeInsets.all(12),

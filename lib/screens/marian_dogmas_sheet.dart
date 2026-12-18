@@ -1,16 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:operation_001/lesson_navigator.dart';
 import 'package:operation_001/novena_combo.dart';
-import 'package:operation_001/screens/lesson_detail_screen.dart';
+import 'package:operation_001/theme.dart';
 
 class MarianDogmasSheet extends StatelessWidget {
-  const MarianDogmasSheet({Key? key}) : super(key: key);
+  const MarianDogmasSheet({super.key});
 
   static void show(BuildContext context) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.of(context).containerHigh,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
       builder: (context) => const MarianDogmasSheet(),
     );
   }
@@ -69,10 +73,11 @@ class MarianDogmasSheet extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final cs = theme.colorScheme;
 
     return Container(
       decoration: BoxDecoration(
-        color: theme.scaffoldBackgroundColor,
+        color: AppColors.of(context).containerHigh,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
@@ -87,7 +92,7 @@ class MarianDogmasSheet extends StatelessWidget {
               height: 4,
               margin: const EdgeInsets.only(bottom: 16),
               decoration: BoxDecoration(
-                color: Colors.grey.shade400,
+                color: cs.onSurfaceVariant.withValues(alpha: 0.35),
                 borderRadius: BorderRadius.circular(2),
               ),
             ),
@@ -96,7 +101,7 @@ class MarianDogmasSheet extends StatelessWidget {
           // Header
           Row(
             children: [
-              const Icon(Icons.auto_awesome, color: Color(0xFF1E3A8A)),
+              Icon(Icons.auto_awesome, color: cs.primary),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(
@@ -112,7 +117,7 @@ class MarianDogmasSheet extends StatelessWidget {
           Text(
             'Core solemn truths defined by the Catholic Church regarding the Blessed Virgin Mary.',
             style: theme.textTheme.bodyMedium?.copyWith(
-              color: Colors.grey.shade700,
+              color: cs.onSurfaceVariant,
             ),
           ),
           const SizedBox(height: 16),
@@ -122,17 +127,15 @@ class MarianDogmasSheet extends StatelessWidget {
             child: ListView.separated(
               shrinkWrap: true,
               itemCount: _dogmas.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 12),
+              separatorBuilder: (_, _) => const SizedBox(height: 12),
               itemBuilder: (context, index) {
                 final dogma = _dogmas[index];
                 return Container(
                   padding: const EdgeInsets.all(14),
                   decoration: BoxDecoration(
-                    color: theme.colorScheme.surfaceContainerHighest.withOpacity(0.4),
+                    color: cs.surface,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color: theme.colorScheme.outline.withOpacity(0.2),
-                    ),
+                    border: Border.all(color: cs.outline, width: 1),
                   ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -141,7 +144,7 @@ class MarianDogmasSheet extends StatelessWidget {
                         dogma.title,
                         style: theme.textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.bold,
-                          color: const Color(0xFF1E3A8A),
+                          color: cs.primary,
                         ),
                       ),
                       const SizedBox(height: 6),
@@ -156,25 +159,7 @@ class MarianDogmasSheet extends StatelessWidget {
                         alignment: Alignment.centerRight,
                         child: ElevatedButton.icon(
                           onPressed: () {
-                            Navigator.of(context).push(
-                              PageRouteBuilder(
-                                transitionDuration:
-                                const Duration(milliseconds: 250),
-                                reverseTransitionDuration:
-                                const Duration(milliseconds: 200),
-                                pageBuilder: (context, animation,
-                                    secondaryAnimation) =>
-                                    LessonDetailScreen(
-                                        lessonItem: dogma.lesson),
-                                transitionsBuilder: (context, animation,
-                                    secondaryAnimation, child) {
-                                  return FadeTransition(
-                                    opacity: animation,
-                                    child: child,
-                                  );
-                                },
-                              ),
-                            );
+                            LessonNavigator.open(context, dogma.lesson);
                           },
                           icon: const Icon(Icons.menu_book, size: 16),
                           label: const Text('Dive Deeper'),

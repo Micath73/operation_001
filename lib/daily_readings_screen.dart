@@ -1,16 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:operation_001/controllers/language_controller.dart';
+import 'package:operation_001/core/constants.dart';
 import 'package:operation_001/daily_reading_model.dart';
+import 'package:operation_001/l10n/app_localizations.dart';
 import 'package:operation_001/readings_service.dart';
+import 'package:operation_001/theme_tokens.dart';
+import 'package:operation_001/utils/liturgical_color.dart';
+import 'package:operation_001/widgets/amharic_readings_coming_soon_note.dart';
+
+/// Sections of the daily readings that the reader can be asked to focus.
+enum ReadingSection { firstReading, psalm, secondReading, gospel }
 
 class DailyReadingsScreen extends StatefulWidget {
   final bool scrollToGospel;
   final bool openCalendarOnLaunch;
+  final ReadingSection? initialSection;
 
   const DailyReadingsScreen({
     super.key,
     this.scrollToGospel = false,
     this.openCalendarOnLaunch = false,
+    this.initialSection,
   });
 
   @override
@@ -19,19 +29,37 @@ class DailyReadingsScreen extends StatefulWidget {
 
 class _DailyReadingsScreenState extends State<DailyReadingsScreen> {
   final ReadingsService _readingsService = ReadingsService();
-  final GlobalKey _gospelKey = GlobalKey();
+  final GlobalKey _contentScrollKey = GlobalKey();
+  final Map<ReadingSection, GlobalKey> _sectionKeys = {
+    ReadingSection.firstReading: GlobalKey(),
+    ReadingSection.psalm: GlobalKey(),
+    ReadingSection.secondReading: GlobalKey(),
+    ReadingSection.gospel: GlobalKey(),
+  };
 
   DateTime _selectedDate = DateTime.now();
   late Future<DailyReading?> _readingFuture;
   late ScrollController _scrollController;
+  late ScrollController _contentScrollController;
 
   final double _itemWidth = 68.0;
   bool _launchIntentsHandled = false;
+
+  ReadingSection? _selectedSection;
+  ReadingSection? _pendingInitialSection;
+  bool _initialSectionScheduled = false;
+  bool _suppressSelectionSync = false;
+  double _chipHeaderExtent = 56.0;
 
   @override
   void initState() {
     super.initState();
     _scrollController = ScrollController();
+    _contentScrollController = ScrollController()
+      ..addListener(_handleContentScroll);
+    _pendingInitialSection =
+        widget.initialSection ??
+        (widget.scrollToGospel ? ReadingSection.gospel : null);
     _loadReading();
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -42,6 +70,9 @@ class _DailyReadingsScreenState extends State<DailyReadingsScreen> {
 
   @override
   void dispose() {
+    _contentScrollController
+      ..removeListener(_handleContentScroll)
+      ..dispose();
     _scrollController.dispose();
     super.dispose();
   }
@@ -62,19 +93,205 @@ class _DailyReadingsScreenState extends State<DailyReadingsScreen> {
     }
   }
 
-  void _scrollToGospel() {
+  void _handleContentScroll() {
+    if (!mounted || _suppressSelectionSync) return;
+    if (!_contentScrollController.hasClients) return;
+
+    final scrollContext = _contentScrollKey.currentContext;
+    if (scrollContext == null) return;
+    final viewportBox = scrollContext.findRenderObject() as RenderBox?;
+    if (viewportBox == null) return;
+
+    final threshold =
+        viewportBox.localToGlobal(Offset.zero).dy + _chipHeaderExtent + 12;
+    final position = _contentScrollController.position;
+    ReadingSection? active;
+
+    if (position.pixels >= position.maxScrollExtent - 1) {
+      for (final section in ReadingSection.values.reversed) {
+        if (_sectionKeys[section]!.currentContext != null) {
+          active = section;
+          break;
+        }
+      }
+    } else {
+      for (final section in ReadingSection.values) {
+        final ctx = _sectionKeys[section]!.currentContext;
+        if (ctx == null) continue;
+        final box = ctx.findRenderObject() as RenderBox?;
+        if (box == null) continue;
+        if (box.localToGlobal(Offset.zero).dy <= threshold) {
+          active = section;
+        }
+      }
+    }
+
+    if (active != null && active != _selectedSection) {
+      setState(() => _selectedSection = active);
+    }
+  }
+
+  Future<void> _scrollToSection(ReadingSection section) async {
+    if (_selectedSection != section) {
+      setState(() => _selectedSection = section);
+    }
+
+    if (!_contentScrollController.hasClients) return;
+    final ctx = _sectionKeys[section]!.currentContext;
+    if (ctx == null) return;
+    final box = ctx.findRenderObject() as RenderBox?;
+    if (box == null) return;
+    final scrollContext = _contentScrollKey.currentContext;
+    final viewportBox = scrollContext?.findRenderObject() as RenderBox?;
+    if (viewportBox == null) return;
+
+    final position = _contentScrollController.position;
+    final delta =
+        box.localToGlobal(Offset.zero).dy -
+        viewportBox.localToGlobal(Offset.zero).dy -
+        _chipHeaderExtent -
+        8;
+    final target = (position.pixels + delta)
+        .clamp(0.0, position.maxScrollExtent)
+        .toDouble();
+
+    _suppressSelectionSync = true;
+    try {
+      await _contentScrollController.animateTo(
+        target,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeInOutCubic,
+      );
+    } finally {
+      _suppressSelectionSync = false;
+    }
+  }
+
+  ReadingSection _resolveSection(ReadingSection target) {
+    if (_sectionKeys[target]!.currentContext != null) return target;
+    for (final section in ReadingSection.values) {
+      if (_sectionKeys[section]!.currentContext != null) return section;
+    }
+    return target;
+  }
+
+  void _scheduleInitialSectionIfNeeded() {
+    if (_initialSectionScheduled) return;
+    final target = _pendingInitialSection;
+    if (target == null) return;
+    _initialSectionScheduled = true;
+
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
-      final ctx = _gospelKey.currentContext;
-      if (ctx != null) {
-        Scrollable.ensureVisible(
-          ctx,
-          duration: const Duration(milliseconds: 500),
-          curve: Curves.easeInOutCubic,
-          alignment: 0.05,
-        );
-      }
+      _scrollToSection(_resolveSection(target));
     });
+  }
+
+  List<ReadingSection> _sectionsFor(DailyReading reading, String langCode) {
+    final sections = <ReadingSection>[];
+    if (reading.getFirstReadingText(langCode).trim().isNotEmpty) {
+      sections.add(ReadingSection.firstReading);
+    }
+    if (reading.getPsalmText(langCode).trim().isNotEmpty) {
+      sections.add(ReadingSection.psalm);
+    }
+    final secondText = reading.getSecondReadingText(langCode);
+    if (secondText != null && secondText.trim().isNotEmpty) {
+      sections.add(ReadingSection.secondReading);
+    }
+    if (reading.getGospelText(langCode).trim().isNotEmpty) {
+      sections.add(ReadingSection.gospel);
+    }
+    if (sections.isEmpty) sections.add(ReadingSection.firstReading);
+    return sections;
+  }
+
+  double _chipHeaderExtentFor(BuildContext context) {
+    final labelHeight = MediaQuery.textScalerOf(context).scale(12) * 1.5;
+    return (labelHeight + 36).clamp(56.0, 160.0).toDouble();
+  }
+
+  String _sectionLabel(ReadingSection section, AppLocalizations l10n) {
+    switch (section) {
+      case ReadingSection.firstReading:
+        return l10n.firstReading;
+      case ReadingSection.psalm:
+        return l10n.psalm;
+      case ReadingSection.secondReading:
+        return l10n.secondReading;
+      case ReadingSection.gospel:
+        return l10n.gospel;
+    }
+  }
+
+  Widget _buildSectionChips(
+    BuildContext context,
+    List<ReadingSection> sections,
+    ReadingSection selected,
+    AppLocalizations l10n,
+  ) {
+    final colorScheme = Theme.of(context).colorScheme;
+
+    return Container(
+      color: colorScheme.surface,
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      child: SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        physics: const BouncingScrollPhysics(),
+        child: Row(
+          children: [
+            for (var i = 0; i < sections.length; i++) ...[
+              if (i > 0) const SizedBox(width: 8),
+              _buildSectionChip(
+                context,
+                section: sections[i],
+                label: _sectionLabel(sections[i], l10n),
+                selected: sections[i] == selected,
+              ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSectionChip(
+    BuildContext context, {
+    required ReadingSection section,
+    required String label,
+    required bool selected,
+  }) {
+    final app = context.app;
+    final colorScheme = Theme.of(context).colorScheme;
+    final foreground = selected ? colorScheme.onPrimary : app.goldReadable;
+    final background = selected ? colorScheme.primary : colorScheme.surface;
+    final borderColor = selected ? colorScheme.primary : app.goldDecorative;
+    final borderRadius = BorderRadius.circular(16);
+
+    return Material(
+      color: background,
+      shape: RoundedRectangleBorder(
+        borderRadius: borderRadius,
+        side: BorderSide(color: borderColor),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: InkWell(
+        onTap: () => _scrollToSection(section),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+          child: Text(
+            label,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: foreground,
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   void _scrollToDateIndex(int index) {
@@ -110,29 +327,12 @@ class _DailyReadingsScreenState extends State<DailyReadingsScreen> {
     if (picked != null && picked != _selectedDate) {
       setState(() {
         _selectedDate = picked;
+        _selectedSection = ReadingSection.firstReading;
       });
+      if (_contentScrollController.hasClients) {
+        _contentScrollController.jumpTo(0);
+      }
       _loadReading();
-    }
-  }
-
-  Color _getLiturgicalColor(String colorName, bool isDark) {
-    switch (colorName.toLowerCase()) {
-      case 'purple':
-      case 'violet':
-        return isDark ? Colors.purpleAccent.shade200 : Colors.deepPurple;
-      case 'red':
-        return isDark ? Colors.redAccent.shade200 : Colors.red.shade800;
-      case 'white':
-      case 'gold':
-        return isDark ? Colors.amberAccent.shade200 : Colors.amber.shade800;
-      case 'rose':
-      case 'pink':
-        return isDark ? Colors.pinkAccent.shade100 : Colors.pink.shade400;
-      case 'green':
-      default:
-        return isDark
-            ? Colors.lightGreenAccent.shade400
-            : const Color(0xFF1B5E20);
     }
   }
 
@@ -140,7 +340,6 @@ class _DailyReadingsScreenState extends State<DailyReadingsScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
-    final isDark = theme.brightness == Brightness.dark;
 
     return ListenableBuilder(
       listenable: LanguageController.instance,
@@ -151,7 +350,9 @@ class _DailyReadingsScreenState extends State<DailyReadingsScreen> {
         return Scaffold(
           backgroundColor: colorScheme.surface,
           appBar: AppBar(
-            title: Text(isAmharic ? "ዕለታዊ የቅዱስ መስዋዕት ንባቦች" : "Daily Mass Readings"),
+            title: Text(
+              isAmharic ? "ዕለታዊ የቅዱስ መስዋዕት ንባቦች" : "Daily Mass Readings",
+            ),
             actions: [
               IconButton(
                 icon: const Icon(Icons.calendar_month_rounded),
@@ -180,47 +381,123 @@ class _DailyReadingsScreenState extends State<DailyReadingsScreen> {
                     }
 
                     final reading = snapshot.data!;
-                    final accentColor = _getLiturgicalColor(
-                      reading.liturgicalColor,
-                      isDark,
+                    final l10n = AppLocalizations.of(context);
+                    final liturgicalColor = liturgicalColorForDate(
+                      _selectedDate,
                     );
+                    final accentColor = liturgicalColorTints[liturgicalColor]!
+                        .resolve(theme.brightness);
+                    final sections = _sectionsFor(reading, langCode);
+                    final selected =
+                        _selectedSection != null &&
+                            sections.contains(_selectedSection)
+                        ? _selectedSection!
+                        : sections.first;
+                    _chipHeaderExtent = _chipHeaderExtentFor(context);
+                    _scheduleInitialSectionIfNeeded();
 
-                    // Trigger scroll to Gospel once data loads if intent requested it
-                    if (widget.scrollToGospel) {
-                      _scrollToGospel();
-                    }
-
-                    return SingleChildScrollView(
+                    return CustomScrollView(
+                      key: _contentScrollKey,
+                      controller: _contentScrollController,
                       physics: const BouncingScrollPhysics(),
-                      padding: const EdgeInsets.all(16.0),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          _buildLiturgicalHeader(reading, accentColor, theme, langCode),
-                          const SizedBox(height: 16),
-                          _buildReadingCard(
-                            title: reading.getFirstReadingTitle(langCode),
-                            text: reading.getFirstReadingText(langCode),
-                            accentColor: accentColor,
-                            theme: theme,
-                          ),
-                          _buildPsalmCard(reading, accentColor, theme, langCode),
-                          if (reading.secondReadingTitle != null &&
-                              reading.secondReadingText != null) ...[
-                            _buildReadingCard(
-                              title: reading.getSecondReadingTitle(langCode) ?? '',
-                              text: reading.getSecondReadingText(langCode) ?? '',
-                              accentColor: accentColor,
-                              theme: theme,
+                      slivers: [
+                        SliverPadding(
+                          padding: const EdgeInsets.fromLTRB(16, 16, 16, 0),
+                          sliver: SliverToBoxAdapter(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                _buildLiturgicalHeader(
+                                  reading,
+                                  accentColor,
+                                  theme,
+                                  langCode,
+                                  liturgicalColorName(liturgicalColor, l10n),
+                                ),
+                                if (isAmharic && !amharicReadingsAvailable) ...[
+                                  const SizedBox(height: 12),
+                                  const AmharicReadingsComingSoonNote(),
+                                ],
+                              ],
                             ),
-                          ],
-                          // Keyed Gospel Card for Auto-Scroll Intent
-                          KeyedSubtree(
-                            key: _gospelKey,
-                            child: _buildGospelCard(reading, accentColor, theme, langCode, isAmharic),
                           ),
-                        ],
-                      ),
+                        ),
+                        SliverPersistentHeader(
+                          pinned: true,
+                          delegate: _SectionChipsHeaderDelegate(
+                            extent: _chipHeaderExtent,
+                            child: _buildSectionChips(
+                              context,
+                              sections,
+                              selected,
+                              l10n,
+                            ),
+                          ),
+                        ),
+                        SliverPadding(
+                          padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
+                          sliver: SliverToBoxAdapter(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.stretch,
+                              children: [
+                                KeyedSubtree(
+                                  key:
+                                      _sectionKeys[ReadingSection.firstReading],
+                                  child: _buildReadingCard(
+                                    title: reading.getFirstReadingTitle(
+                                      langCode,
+                                    ),
+                                    text: reading.getFirstReadingText(langCode),
+                                    accentColor: accentColor,
+                                    theme: theme,
+                                  ),
+                                ),
+                                KeyedSubtree(
+                                  key: _sectionKeys[ReadingSection.psalm],
+                                  child: _buildPsalmCard(
+                                    reading,
+                                    accentColor,
+                                    theme,
+                                    langCode,
+                                  ),
+                                ),
+                                if (sections.contains(
+                                  ReadingSection.secondReading,
+                                ))
+                                  KeyedSubtree(
+                                    key:
+                                        _sectionKeys[ReadingSection
+                                            .secondReading],
+                                    child: _buildReadingCard(
+                                      title:
+                                          reading.getSecondReadingTitle(
+                                            langCode,
+                                          ) ??
+                                          '',
+                                      text:
+                                          reading.getSecondReadingText(
+                                            langCode,
+                                          ) ??
+                                          '',
+                                      accentColor: accentColor,
+                                      theme: theme,
+                                    ),
+                                  ),
+                                KeyedSubtree(
+                                  key: _sectionKeys[ReadingSection.gospel],
+                                  child: _buildGospelCard(
+                                    reading,
+                                    accentColor,
+                                    theme,
+                                    langCode,
+                                    isAmharic,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ],
                     );
                   },
                 ),
@@ -245,8 +522,8 @@ class _DailyReadingsScreenState extends State<DailyReadingsScreen> {
           final date = DateTime.now().add(Duration(days: index - 7));
           final isSelected =
               date.day == _selectedDate.day &&
-                  date.month == _selectedDate.month &&
-                  date.year == _selectedDate.year;
+              date.month == _selectedDate.month &&
+              date.year == _selectedDate.year;
 
           return SizedBox(
             width: _itemWidth,
@@ -257,7 +534,14 @@ class _DailyReadingsScreenState extends State<DailyReadingsScreen> {
                 child: InkWell(
                   borderRadius: BorderRadius.circular(12),
                   onTap: () {
-                    setState(() => _selectedDate = date);
+                    if (date == _selectedDate) return;
+                    setState(() {
+                      _selectedDate = date;
+                      _selectedSection = ReadingSection.firstReading;
+                    });
+                    if (_contentScrollController.hasClients) {
+                      _contentScrollController.jumpTo(0);
+                    }
                     _scrollToDateIndex(index);
                     _loadReading();
                   },
@@ -267,8 +551,8 @@ class _DailyReadingsScreenState extends State<DailyReadingsScreen> {
                       color: isSelected
                           ? colorScheme.primary
                           : colorScheme.surfaceContainerHighest.withValues(
-                        alpha: 0.3,
-                      ),
+                              alpha: 0.3,
+                            ),
                       borderRadius: BorderRadius.circular(12),
                       border: Border.all(
                         color: isSelected
@@ -314,16 +598,20 @@ class _DailyReadingsScreenState extends State<DailyReadingsScreen> {
   }
 
   Widget _buildLiturgicalHeader(
-      DailyReading reading,
-      Color accentColor,
-      ThemeData theme,
-      String langCode,
-      ) {
+    DailyReading reading,
+    Color accentColor,
+    ThemeData theme,
+    String langCode,
+    String colorName,
+  ) {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: accentColor.withValues(alpha: 0.12),
+        color: Color.alphaBlend(
+          accentColor.withValues(alpha: 0.12),
+          theme.colorScheme.surface,
+        ),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: accentColor.withValues(alpha: 0.4)),
       ),
@@ -335,7 +623,7 @@ class _DailyReadingsScreenState extends State<DailyReadingsScreen> {
               CircleAvatar(backgroundColor: accentColor, radius: 5),
               const SizedBox(width: 8),
               Text(
-                reading.liturgicalColor.toUpperCase(),
+                colorName.toUpperCase(),
                 style: TextStyle(
                   color: accentColor,
                   fontWeight: FontWeight.bold,
@@ -366,9 +654,7 @@ class _DailyReadingsScreenState extends State<DailyReadingsScreen> {
       margin: const EdgeInsets.only(bottom: 16.0),
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest.withValues(
-          alpha: 0.5,
-        ),
+        color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: theme.colorScheme.outline.withValues(alpha: 0.2),
@@ -387,29 +673,24 @@ class _DailyReadingsScreenState extends State<DailyReadingsScreen> {
             ),
           ),
           const Divider(height: 20),
-          Text(
-            text,
-            style: theme.textTheme.bodyMedium?.copyWith(height: 1.6),
-          ),
+          Text(text, style: theme.textTheme.bodyMedium?.copyWith(height: 1.6)),
         ],
       ),
     );
   }
 
   Widget _buildPsalmCard(
-      DailyReading reading,
-      Color accentColor,
-      ThemeData theme,
-      String langCode,
-      ) {
+    DailyReading reading,
+    Color accentColor,
+    ThemeData theme,
+    String langCode,
+  ) {
     final isAmharic = langCode == 'am';
     return Container(
       margin: const EdgeInsets.only(bottom: 16.0),
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest.withValues(
-          alpha: 0.5,
-        ),
+        color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(
           color: theme.colorScheme.outline.withValues(alpha: 0.2),
@@ -447,20 +728,18 @@ class _DailyReadingsScreenState extends State<DailyReadingsScreen> {
   }
 
   Widget _buildGospelCard(
-      DailyReading reading,
-      Color accentColor,
-      ThemeData theme,
-      String langCode,
-      bool isAmharic,
-      ) {
+    DailyReading reading,
+    Color accentColor,
+    ThemeData theme,
+    String langCode,
+    bool isAmharic,
+  ) {
     final gospelAccl = reading.getGospelAcclamation(langCode);
     return Container(
       margin: const EdgeInsets.only(bottom: 16.0),
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest.withValues(
-          alpha: 0.5,
-        ),
+        color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.5),
         borderRadius: BorderRadius.circular(12),
         border: Border.all(color: theme.colorScheme.secondary, width: 1.5),
       ),
@@ -550,5 +829,32 @@ class _DailyReadingsScreenState extends State<DailyReadingsScreen> {
     }
     const daysEn = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     return daysEn[weekday - 1];
+  }
+}
+
+class _SectionChipsHeaderDelegate extends SliverPersistentHeaderDelegate {
+  _SectionChipsHeaderDelegate({required this.extent, required this.child});
+
+  final double extent;
+  final Widget child;
+
+  @override
+  double get minExtent => extent;
+
+  @override
+  double get maxExtent => extent;
+
+  @override
+  Widget build(
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) {
+    return SizedBox(height: extent, child: child);
+  }
+
+  @override
+  bool shouldRebuild(covariant _SectionChipsHeaderDelegate oldDelegate) {
+    return oldDelegate.extent != extent || oldDelegate.child != child;
   }
 }

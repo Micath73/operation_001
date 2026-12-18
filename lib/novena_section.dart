@@ -1,65 +1,45 @@
 import 'package:flutter/material.dart';
 import 'package:operation_001/controllers/language_controller.dart';
 import 'package:operation_001/controllers/saint_of_the_day_controller.dart';
+import 'package:operation_001/l10n/app_localizations.dart';
+import 'package:operation_001/lesson_navigator.dart';
+import 'package:operation_001/models/lesson_block.dart';
 import 'package:operation_001/novena_combo.dart';
 import 'package:operation_001/novena_detail_screen.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:operation_001/screens/lesson_detail_screen.dart';
 import 'package:operation_001/screens/saints_directory_screen.dart';
+import 'package:operation_001/theme_tokens.dart';
+import 'package:operation_001/widgets/app_toast.dart';
+import 'package:operation_001/widgets/arch_window_frame.dart';
+import 'package:operation_001/widgets/folio_lesson_card.dart';
+// import 'package:operation_001/widgets/manuscript_folio_card.dart'; // Uncomment to switch card style
+// import 'package:operation_001/widgets/open_book_spread_card.dart'; // Uncomment to switch card style
+// import 'package:operation_001/widgets/prayer_booklet_card.dart'; // Uncomment to switch card style (BookletLessonCard)
 import 'package:operation_001/widgets/saint_of_the_day_card.dart';
 
-const List<String> _kEthiopicFallbacks = ['Noto Sans Ethiopic', 'Abyssinica SIL', 'Kefa'];
+const List<String> _kEthiopicFallbacks = [
+  'Noto Sans Ethiopic',
+  'Abyssinica SIL',
+  'Kefa',
+];
 
 class NovenaSection extends StatefulWidget {
   final VoidCallback? onNovenaChanged;
 
   const NovenaSection({super.key, this.onNovenaChanged});
 
-  @override
-  State<NovenaSection> createState() => _NovenaSectionState();
-}
-
-class _NovenaSectionState extends State<NovenaSection> {
-  String selectedCategory = 'All';
-
-  @override
-  void initState() {
-    super.initState();
-    SaintOfTheDayController.instance.initialize();
-  }
-
-  static const List<String> categories = [
-    'All',
-    'Catechism',
-    'Dogma',
-    'Saints',
-    'Apparitions',
-    'Liturgical',
-    'Devotions',
-    'Online Resources',
-  ];
-
-  static const Map<String, String> categoryAmharicMap = {
-    'All': 'ሁሉም',
-    'Catechism': 'ቀኖና ትምህርት',
-    'Dogma': 'ዶግማ',
-    'Saints': 'ቅዱሳን',
-    'Apparitions': 'ተአምራት',
-    'Liturgical': 'ሥርዓተ ጸሎት',
-    'Devotions': 'ዕለታዊ ጸሎቶች',
-    'Online Resources': 'የድረ-ገጽ ምንጮች',
-  };
-
-  static const List<NovenaCombo> spiritualLessons = [
+  static final List<NovenaCombo> spiritualLessons = [
     NovenaCombo(
       text: 'The Trinity: One God in Three Persons',
-      imagePath: 'assets/Holy Trinity.jpg',
+      titleAm: 'ቅድስት ሥላሴ፦ በሦስት አካላት አንድ አምላክ',
+      imagePath: 'assets/Catechism/ethio_holy.jpg',
       category: 'Catechism',
       tags: ['Trinity', 'God', 'Creed'],
       jsonAsset: 'assets/json/lessons/trinity_one_god_three_persons.json',
     ),
     NovenaCombo(
       text: 'The Incarnation and Redemption',
+      titleAm: 'ሥጋ መልበስና ቤዛነት',
       imagePath: 'assets/Catechism/The Incarnation and Redemption.jpg',
       category: 'Catechism',
       tags: ['Jesus', 'Salvation', 'Incarnation'],
@@ -67,6 +47,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'The Apostles’ Creed: Summary of Faith',
+      titleAm: 'የሐዋርያት ጸሎተ ሃይማኖት፦ የእምነት ማጠቃለያ',
       imagePath: 'assets/Catechism/the apostles creed.jpg',
       category: 'Catechism',
       tags: ['Creed', 'Faith', 'Doctrine'],
@@ -74,6 +55,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'The Ten Commandments: God’s Moral Law',
+      titleAm: 'አሥርቱ ትእዛዛት፦ የእግዚአብሔር የሥነ ምግባር ሕግ',
       imagePath: 'assets/Catechism/the ten commandments.jpg',
       category: 'Catechism',
       tags: ['Commandments', 'Morality', 'Law'],
@@ -81,6 +63,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'The Beatitudes: Path to True Happiness',
+      titleAm: 'ብፅዕናዎች፦ ወደ እውነተኛ ደስታ የሚወስድ መንገድ',
       imagePath: 'assets/Catechism/the beatitudes.jpg',
       category: 'Catechism',
       tags: ['Beatitudes', 'Jesus', 'Virtue'],
@@ -88,6 +71,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Moral Conscience & Free Will',
+      titleAm: 'የሥነ ምግባር ኅሊናና ነጻ ፈቃድ',
       imagePath: 'assets/Catechism/Moral Conscience & Free Will.jpg',
       category: 'Catechism',
       tags: ['Conscience', 'Morality', 'Truth'],
@@ -95,13 +79,15 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'The Four Last Things: Death & Judgment',
-      imagePath: 'assets/Catechism/the four last things org.jpeg',
+      titleAm: 'አራቱ የመጨረሻ ነገሮች፦ ሞትና ፍርድ',
+      imagePath: 'assets/Catechism/the four last things org.jpg',
       category: 'Catechism',
       jsonAsset: 'assets/json/lessons/four_last_things_death_and_judgment.json',
       tags: ['Eschatology', 'Heaven', 'Hell'],
     ),
     NovenaCombo(
       text: 'The Virtues: Theological & Cardinal',
+      titleAm: 'ምግባራት፦ መለኮታዊና ዋነኛ',
       imagePath: 'assets/Catechism/The Virtues Theological  Cardinal.jpg',
       category: 'Catechism',
       jsonAsset: 'assets/json/lessons/virtues_theological_and_cardinal.json',
@@ -109,6 +95,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'The Precepts of the Church',
+      titleAm: 'የቤተ ክርስቲያን ትእዛዛት',
       imagePath: 'assets/Catechism/The Precepts of the Church.jpg',
       category: 'Catechism',
       jsonAsset: 'assets/json/lessons/precepts_of_the_church.json',
@@ -116,6 +103,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Prayer & The Our Father Breakdown',
+      titleAm: 'ጸሎትና የአባታችን ሆይ ማብራሪያ',
       imagePath: 'assets/Catechism/Prayer and The our father breakdown.jpg',
       category: 'Catechism',
       jsonAsset: 'assets/json/lessons/prayer_and_our_father_breakdown.json',
@@ -123,6 +111,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'The Divinity of Christ',
+      titleAm: 'የክርስቶስ አምላክነት',
       imagePath: 'assets/Dogma/The Divinity of Christ.webp',
       category: 'Dogma',
       tags: ['Jesus', 'Divinity', 'Christology'],
@@ -130,6 +119,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'The Real Presence in the Eucharist',
+      titleAm: 'በቅዱስ ቁርባን ውስጥ እውነተኛ መገኘት',
       imagePath: 'assets/Dogma/The Real Presence in the Eucharist.jpg',
       category: 'Dogma',
       tags: ['Eucharist', 'Real Presence', 'Sacrament'],
@@ -137,6 +127,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Divine Motherhood of Mary (Theotokos)',
+      titleAm: 'የማርያም እመ አምላክነት (ቴዎቶኮስ)',
       imagePath: 'assets/Dogma/Theotokos.jpg',
       category: 'Dogma',
       tags: ['Mary', 'Theotokos', 'Marian Dogma'],
@@ -144,6 +135,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'The Perpetual Virginity of Mary',
+      titleAm: 'የማርያም ዘላለማዊ ድንግልና',
       imagePath: 'assets/Dogma/Perpetual Virginity of Mary.jpg',
       category: 'Dogma',
       tags: ['Mary', 'Virginity', 'Marian Dogma'],
@@ -151,6 +143,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'The Immaculate Conception of Mary',
+      titleAm: 'የማርያም ንጽሕት ጽንሰት',
       imagePath: 'assets/Dogma/The Immaculate Conception of Mary.jpg',
       category: 'Dogma',
       tags: ['Mary', 'Immaculate Conception', 'Grace'],
@@ -158,6 +151,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'The Assumption of Mary into Heaven',
+      titleAm: 'የማርያም ወደ ሰማይ ዕርገት',
       imagePath: 'assets/Dogma/The Assumption of Mary into Heaven.jpg',
       category: 'Dogma',
       tags: ['Mary', 'Assumption', 'Heaven'],
@@ -165,13 +159,16 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Papal Infallibility & Church Authority',
+      titleAm: 'የርእሰ ሊቃነ ጳጳሳት የማይሳሳትነትና የቤተ ክርስቲያን ሥልጣን',
       imagePath: 'assets/Dogma/Papal Infallibility & Church Authority.jpg',
       category: 'Dogma',
       tags: ['Pope', 'Magisterium', 'Authority'],
-      jsonAsset: 'assets/json/lessons/papal_infallibility_and_church_authority.json',
+      jsonAsset:
+          'assets/json/lessons/papal_infallibility_and_church_authority.json',
     ),
     NovenaCombo(
       text: 'Original Sin and Human Nature',
+      titleAm: 'የመጀመሪያው ኃጢአትና የሰው ተፈጥሮ',
       imagePath: 'assets/Dogma/Original Sin and Human Nature.jpg',
       category: 'Dogma',
       tags: ['Sin', 'Grace', 'Humanity'],
@@ -179,6 +176,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Salvation through Jesus Christ',
+      titleAm: 'በኢየሱስ ክርስቶስ የሚገኝ ድኅነት',
       imagePath: 'assets/Dogma/Salvation through Jesus Christ.jpg',
       category: 'Dogma',
       tags: ['Salvation', 'Cross', 'Grace'],
@@ -186,20 +184,25 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'The Resurrection of the Body',
-      imagePath: 'assets/He is Risen.jpg',
+      titleAm: 'የሥጋ ትንሣኤ',
+      imagePath: 'assets/Dogma/The resurrection of the body (2).jpg',
       category: 'Dogma',
       tags: ['Resurrection', 'Eschatology', 'Hope'],
       jsonAsset: 'assets/json/lessons/resurrection_of_the_body.json',
     ),
     NovenaCombo(
       text: 'Sacred Heart Apparition to St. Margaret Mary',
-      imagePath: 'assets/Marian & Sacred Apparitions/Sacred Heart Apparition to St. Margaret Mary.jpg',
+      titleAm: 'የቅዱስ ልብ መገለጥ ለቅድስት ማርጋሬት ማርያም',
+      imagePath:
+          'assets/Marian & Sacred Apparitions/Sacred Heart Apparition to St. Margaret Mary.jpg',
       category: 'Apparitions',
       tags: ['Sacred Heart', 'Jesus', 'Revelation'],
-      jsonAsset: 'assets/json/lessons/sacred_heart_apparition_to_st_margaret_mary.json',
+      jsonAsset:
+          'assets/json/lessons/sacred_heart_apparition_to_st_margaret_mary.json',
     ),
     NovenaCombo(
       text: 'Our Lady of Guadalupe (Mexico, 1531)',
+      titleAm: 'የጓዳሉፔ እመቤታችን (ሜክሲኮ፣ 1531)',
       imagePath: 'assets/Marian & Sacred Apparitions/Our Lady of Guadalupe.jpg',
       category: 'Apparitions',
       tags: ['Guadalupe', 'Mary', 'Apparition'],
@@ -207,13 +210,17 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Our Lady of the Miraculous Medal (France, 1830)',
-      imagePath: 'assets/Marian & Sacred Apparitions/our lady of miracles medal.jpg',
+      titleAm: 'የተአምራዊ ሜዳሊያ እመቤታችን (ፈረንሳይ፣ 1830)',
+      imagePath:
+          'assets/Marian & Sacred Apparitions/our lady of miracles medal.jpg',
       category: 'Apparitions',
       tags: ['Miraculous Medal', 'Mary', 'Medal'],
-      jsonAsset: 'assets/json/lessons/our_lady_of_the_miraculous_medal_france_1830.json',
+      jsonAsset:
+          'assets/json/lessons/our_lady_of_the_miraculous_medal_france_1830.json',
     ),
     NovenaCombo(
       text: 'Our Lady of Lourdes (France, 1858)',
+      titleAm: 'የሉርድ እመቤታችን (ፈረንሳይ፣ 1858)',
       imagePath: 'assets/Marian & Sacred Apparitions/Our Lady of Lourdes.jpg',
       category: 'Apparitions',
       tags: ['Lourdes', 'Mary', 'Healing'],
@@ -221,13 +228,17 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Our Lady, Undoer of Knots (Germany, 1700)',
-      imagePath: 'assets/Marian & Sacred Apparitions/Our Lady, Undoer of Knots.jpg',
+      titleAm: 'ቋጠሮ ፈቺዋ እመቤታችን (ጀርመን፣ 1700)',
+      imagePath:
+          'assets/Marian & Sacred Apparitions/Our Lady, Undoer of Knots.jpg',
       category: 'Apparitions',
       tags: ['Undoer of Knots', 'Mary', 'Devotion'],
-      jsonAsset: 'assets/json/lessons/our_lady_undoer_of_knots_germany_1700.json',
+      jsonAsset:
+          'assets/json/lessons/our_lady_undoer_of_knots_germany_1700.json',
     ),
     NovenaCombo(
       text: 'Our Lady of Fátima (Portugal, 1917)',
+      titleAm: 'የፋጢማ እመቤታችን (ፖርቱጋል፣ 1917)',
       imagePath: 'assets/Marian & Sacred Apparitions/our lady of fatima.jpg',
       category: 'Apparitions',
       tags: ['Fatima', 'Rosary', 'Apparition'],
@@ -235,13 +246,17 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Divine Mercy Apparition to St. Faustina',
-      imagePath: 'assets/Marian & Sacred Apparitions/Divine Mercy Apparition to St. Faustina.jpg',
+      titleAm: 'የመለኮታዊ ምሕረት መገለጥ ለቅድስት ፎስቲና',
+      imagePath:
+          'assets/Marian & Sacred Apparitions/Divine Mercy Apparition to St. Faustina.jpg',
       category: 'Apparitions',
       tags: ['Divine Mercy', 'Jesus', 'St Faustina'],
-      jsonAsset: 'assets/json/lessons/divine_mercy_apparition_to_st_faustina.json',
+      jsonAsset:
+          'assets/json/lessons/divine_mercy_apparition_to_st_faustina.json',
     ),
     NovenaCombo(
       text: 'Our Lady of Loreto (Italy, Holy House)',
+      titleAm: 'የሎሬቶ እመቤታችን (ጣሊያን፣ ቅዱስ ቤት)',
       imagePath: 'assets/Marian & Sacred Apparitions/our lady of loreto.jpg',
       category: 'Apparitions',
       tags: ['Loreto', 'Mary', 'Holy House'],
@@ -249,20 +264,25 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Our Lady of Mount Carmel & the Scapular (England, 1251)',
+      titleAm: 'የቀርሜሎስ ተራራ እመቤታችንና ስካፑላር (እንግሊዝ፣ 1251)',
       imagePath: 'assets/Marian & Sacred Apparitions/our lady of scapular.jpg',
       category: 'Apparitions',
       tags: ['Mount Carmel', 'Scapular', 'Mary', 'Apparition'],
-      jsonAsset: 'assets/json/lessons/our_lady_of_mount_carmel_scapular_england_1251.json',
+      jsonAsset:
+          'assets/json/lessons/our_lady_of_mount_carmel_scapular_england_1251.json',
     ),
     NovenaCombo(
       text: 'Our Lady of the Rosary (Pompei & Lepanto)',
+      titleAm: 'የቅዱስ መቁጠሪያ እመቤታችን (ፖምፔይና ሌፓንቶ)',
       imagePath: 'assets/Marian & Sacred Apparitions/our lady of rosary.jpg',
       category: 'Apparitions',
       tags: ['Rosary', 'Mary', 'Victories'],
-      jsonAsset: 'assets/json/lessons/our_lady_of_the_rosary_pompeii_and_lepanto.json',
+      jsonAsset:
+          'assets/json/lessons/our_lady_of_the_rosary_pompeii_and_lepanto.json',
     ),
     NovenaCombo(
       text: 'Our Lady, Help of Christians (Don Bosco Devotion)',
+      titleAm: 'የክርስቲያኖች ረዳት እመቤታችን (የዶን ቦስኮ ጸሎት)',
       imagePath: 'assets/Marian & Sacred Apparitions/our lady of help.jpg',
       category: 'Apparitions',
       tags: ['Help of Christians', 'Mary', 'Protection'],
@@ -270,6 +290,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Advent: Preparation & Hope',
+      titleAm: 'አድቬንት፦ ዝግጅትና ተስፋ',
       imagePath: 'assets/Liturgical Year/advent.jpg',
       category: 'Liturgical',
       jsonAsset: 'assets/json/lessons/advent_preparation_and_hope.json',
@@ -277,6 +298,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Christmas: The Word Made Flesh',
+      titleAm: 'ገና፦ ቃል ሥጋ ሆነ',
       imagePath: 'assets/Liturgical Year/christmas.jpg',
       category: 'Liturgical',
       jsonAsset: 'assets/json/lessons/christmas_the_word_made_flesh.json',
@@ -284,6 +306,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Epiphany & Baptism of the Lord',
+      titleAm: 'ኤጲፋንያና የጌታ ጥምቀት',
       imagePath: 'assets/Liturgical Year/Baptism.jpg',
       category: 'Liturgical',
       jsonAsset: 'assets/json/lessons/epiphany_and_baptism_of_the_lord.json',
@@ -291,6 +314,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Lent: Conversion & Fasting',
+      titleAm: 'ዐቢይ ጾም፦ ልብ መመለስና ጾም',
       imagePath: 'assets/Liturgical Year/Lent.jpg',
       category: 'Liturgical',
       jsonAsset: 'assets/json/lessons/lent_conversion_and_fasting.json',
@@ -298,6 +322,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Ash Wednesday',
+      titleAm: 'የዐመድ ረቡዕ',
       imagePath: 'assets/Liturgical Year/Ash Wednesday.jpg',
       category: 'Liturgical',
       jsonAsset: 'assets/json/lessons/ash_wednesday.json',
@@ -305,6 +330,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Holy Thursday & Good Friday: Lord\'s Passion',
+      titleAm: 'ጸሎተ ሐሙስና ስቅለት፦ የጌታ ሕማማት',
       imagePath: 'assets/Liturgical Year/Good Friday.jpg',
       category: 'Liturgical',
       jsonAsset: 'assets/json/lessons/holy_thursday_and_good_friday.json',
@@ -312,6 +338,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Easter Season: He Is Risen!',
+      titleAm: 'የትንሣኤ ወቅት፦ ተነሥቷል!',
       imagePath: 'assets/Liturgical Year/He is Risen.jpg',
       category: 'Liturgical',
       jsonAsset: 'assets/json/lessons/easter_season_he_is_risen.json',
@@ -319,13 +346,17 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Pentecost: Descent of the Holy Spirit',
-      imagePath: 'assets/Liturgical Year/Pentecost Descent of the Holy Spirit.jpg',
+      titleAm: 'ጰንጠቆስጤ፦ የመንፈስ ቅዱስ መውረድ',
+      imagePath:
+          'assets/Liturgical Year/Pentecost Descent of the Holy Spirit.jpg',
       category: 'Liturgical',
-      jsonAsset: 'assets/json/lessons/pentecost_descent_of_the_holy_spirit.json',
+      jsonAsset:
+          'assets/json/lessons/pentecost_descent_of_the_holy_spirit.json',
       tags: ['Pentecost', 'Holy Spirit', 'Church'],
     ),
     NovenaCombo(
       text: 'Ordinary Time: Daily Discipleship',
+      titleAm: 'የዘወትር ወቅት፦ ዕለታዊ ደቀ መዝሙርነት',
       imagePath: 'assets/Liturgical Year/discipleship.jpg',
       category: 'Liturgical',
       jsonAsset: 'assets/json/lessons/ordinary_time_daily_discipleship.json',
@@ -333,6 +364,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Solemnity of Christ the King',
+      titleAm: 'የክርስቶስ ንጉሥ በዓል',
       imagePath: 'assets/Liturgical Year/christ the king.jpg',
       category: 'Liturgical',
       jsonAsset: 'assets/json/lessons/solemnity_of_christ_the_king.json',
@@ -340,6 +372,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'The Holy Mass Explained',
+      titleAm: 'የቅዱስ ቅዳሴ ማብራሪያ',
       imagePath: 'assets/Devotions & Sacraments/holy mass.jpg',
       category: 'Devotions',
       jsonAsset: 'assets/json/lessons/holy_mass_explained.json',
@@ -347,6 +380,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Sacrament of Reconciliation',
+      titleAm: 'ምስጢረ ንስሐ',
       imagePath: 'assets/Devotions & Sacraments/reconcillation.jpg',
       category: 'Devotions',
       jsonAsset: 'assets/json/lessons/sacrament_of_reconciliation.json',
@@ -354,6 +388,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Sacrament of Marriage',
+      titleAm: 'ምስጢረ ተክሊል',
       imagePath: 'assets/Devotions & Sacraments/The Sacrament Of Marriage.jpg',
       category: 'Devotions',
       jsonAsset: 'assets/json/lessons/sacrament_of_marriage.json',
@@ -361,6 +396,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Sacraments of Baptism & Confirmation',
+      titleAm: 'ምስጢረ ጥምቀትና ምስጢረ ሜሮን',
       imagePath: 'assets/Devotions & Sacraments/baptism and confirmation.jpg',
       category: 'Devotions',
       jsonAsset: 'assets/json/lessons/baptism_and_confirmation.json',
@@ -368,6 +404,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Anointing of the Sick & Holy Orders',
+      titleAm: 'የሕሙማን ቅባትና ምስጢረ ክህነት',
       imagePath: 'assets/Devotions & Sacraments/holy order.jpg',
       category: 'Devotions',
       jsonAsset: 'assets/json/lessons/anointing_and_holy_orders.json',
@@ -375,6 +412,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Eucharistic Adoration & Holy Hour',
+      titleAm: 'የቅዱስ ቁርባን ስግደትና ቅዱስ ሰዓት',
       imagePath: 'assets/Devotions & Sacraments/Adoration.jpg',
       category: 'Devotions',
       jsonAsset: 'assets/json/lessons/eucharistic_adoration.json',
@@ -382,6 +420,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Stations of the Cross',
+      titleAm: 'የመስቀል መንገድ',
       imagePath: 'assets/Devotions & Sacraments/stations o the cross.jpg',
       category: 'Devotions',
       jsonAsset: 'assets/json/lessons/stations_of_the_cross.json',
@@ -389,6 +428,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Scapulars',
+      titleAm: 'ስካፑላሮች',
       imagePath: 'assets/Devotions & Sacraments/scapular.jpg',
       category: 'Devotions',
       jsonAsset: 'assets/json/lessons/scapulars.json',
@@ -404,7 +444,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Papal Encyclicals & Vatican Documents',
-      imagePath: 'assets/Apostles Creed.jpg',
+      imagePath: 'assets/ethiopian/apostles creed.jpg',
       category: 'Online Resources',
       isOnline: true,
       webUrl: 'https://www.vatican.va/content/vatican/en.html',
@@ -412,7 +452,8 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'USCCB Daily Mass Readings & Bible',
-      imagePath: 'assets/United_States_Conference_of_Catholic_Bishops.svg (1).webp',
+      imagePath:
+          'assets/United_States_Conference_of_Catholic_Bishops.svg (1).webp',
       category: 'Online Resources',
       isOnline: true,
       webUrl: 'https://www.usccb.org/bible/readings',
@@ -436,7 +477,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Word on Fire Daily Articles & Reflections',
-      imagePath: 'assets/Word Fire.jpg',
+      imagePath: 'assets/bible reading.jpg',
       category: 'Online Resources',
       isOnline: true,
       webUrl: 'https://www.wordonfire.org',
@@ -444,7 +485,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'New Advent Patristics & Catholic Encyclopedia',
-      imagePath: 'assets/New Advent.jpg',
+      imagePath: 'assets/church interior.jpeg',
       category: 'Online Resources',
       isOnline: true,
       webUrl: 'https://www.newadvent.org',
@@ -452,15 +493,16 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Catholic Social Teaching Guidelines (USCCB)',
-      imagePath: 'assets/Social Teaching.jpg',
+      imagePath: 'assets/holy family.jpg',
       category: 'Online Resources',
       isOnline: true,
-      webUrl: 'https://www.usccb.org/beliefs-and-teachings/what-we-believe/catholic-social-teaching',
+      webUrl:
+          'https://www.usccb.org/beliefs-and-teachings/what-we-believe/catholic-social-teaching',
       tags: ['Social Teaching', 'Justice', 'USCCB'],
     ),
     NovenaCombo(
       text: 'Liturgy of the Hours (Universalis / Divine Office)',
-      imagePath: 'assets/Divine Office.jpg',
+      imagePath: 'assets/morning offering.jpg',
       category: 'Online Resources',
       isOnline: true,
       webUrl: 'https://universalis.com',
@@ -468,7 +510,7 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Vatican News & Global Catholic Updates',
-      imagePath: 'assets/Vatican News.jpg',
+      imagePath: 'assets/vatican png.jpg',
       category: 'Online Resources',
       isOnline: true,
       webUrl: 'https://www.vaticannews.va/en.html',
@@ -509,16 +551,60 @@ class _NovenaSectionState extends State<NovenaSection> {
     ),
     NovenaCombo(
       text: 'Novena to Our Lady of Loreto',
-      imagePath: 'assets/our lady of loreto.jpg',
+      imagePath: 'assets/Marian & Sacred Apparitions/our lady of loreto.jpg',
       category: 'Novena',
     ),
     NovenaCombo(
       text: 'Novena to Our Lady of Lourdes',
-      imagePath: 'assets/Our Lady of Lourdes.jpg',
+      imagePath: 'assets/Marian & Sacred Apparitions/Our Lady of Lourdes.jpg',
       category: 'Novena',
     ),
-
   ];
+
+  @override
+  State<NovenaSection> createState() => _NovenaSectionState();
+}
+
+class _NovenaSectionState extends State<NovenaSection> {
+  String selectedCategory = 'All';
+  final ScrollController _lessonsScrollController = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    SaintOfTheDayController.instance.initialize();
+  }
+
+  @override
+  void dispose() {
+    _lessonsScrollController.dispose();
+    super.dispose();
+  }
+
+  static const List<String> categories = [
+    'All',
+    'Catechism',
+    'Dogma',
+    'Saints',
+    'Apparitions',
+    'Liturgical',
+    'Devotions',
+    'Online Resources',
+  ];
+
+  static const Map<String, String> categoryAmharicMap = {
+    'All': 'ሁሉም',
+    'Catechism': 'ቀኖና ትምህርት',
+    'Dogma': 'ዶግማ',
+    'Saints': 'ቅዱሳን',
+    'Apparitions': 'ተአምራት',
+    'Liturgical': 'ሥርዓተ ጸሎት',
+    'Devotions': 'ዕለታዊ ጸሎቶች',
+    'Online Resources': 'የድረ-ገጽ ምንጮች',
+  };
+
+  List<NovenaCombo> get spiritualLessons => NovenaSection.spiritualLessons;
+  List<NovenaCombo> get novenaTitles => NovenaSection.novenaTitles;
 
   List<NovenaCombo> get filteredLessons {
     if (selectedCategory == 'All') return spiritualLessons;
@@ -533,11 +619,15 @@ class _NovenaSectionState extends State<NovenaSection> {
       final uri = Uri.tryParse(url);
       if (uri == null) return;
 
-      final launched = await launchUrl(uri, mode: LaunchMode.externalApplication);
+      final launched = await launchUrl(
+        uri,
+        mode: LaunchMode.externalApplication,
+      );
       if (!launched && context.mounted) {
-        final isAmharic = LanguageController.instance.isAmharic;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(isAmharic ? '${item.text} መክፈት አልተቻለም።' : 'Could not open ${item.text}.')),
+        final l10n = AppLocalizations.of(context);
+        AppToast.error(
+          context,
+          l10n.couldNotOpenLink(item.text),
         );
       }
       return;
@@ -552,12 +642,7 @@ class _NovenaSectionState extends State<NovenaSection> {
   }
 
   Future<void> _openLessonDetail(BuildContext context, NovenaCombo item) async {
-    await Navigator.push(
-      context,
-      MaterialPageRoute(
-        builder: (context) => LessonDetailScreen(lessonItem: item),
-      ),
-    );
+    await LessonNavigator.open(context, item);
   }
 
   Future<void> _openNovenaDetail(BuildContext context, NovenaCombo item) async {
@@ -576,6 +661,13 @@ class _NovenaSectionState extends State<NovenaSection> {
     widget.onNovenaChanged?.call();
   }
 
+  double _novenaRowHeight(BuildContext context, {required bool isAmharic}) {
+    final textScaler = MediaQuery.textScalerOf(context);
+    final titleLineHeight = isAmharic ? 1.5 : 1.3;
+    final twoLinesTitleHeight = 2 * textScaler.scale(12.0 * titleLineHeight);
+    return 162.0 + 8.0 + twoLinesTitleHeight + 14.0;
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -586,6 +678,13 @@ class _NovenaSectionState extends State<NovenaSection> {
       listenable: LanguageController.instance,
       builder: (context, child) {
         final isAmharic = LanguageController.instance.isAmharic;
+        final l10n = AppLocalizations.of(context);
+        final lessonsRowH = folioRowHeight(context, isAmharic: isAmharic);
+        final novenaRowH = _novenaRowHeight(context, isAmharic: isAmharic);
+        final novenaTitleH = 2 *
+            MediaQuery.textScalerOf(context).scale(
+              12.0 * (isAmharic ? 1.5 : 1.3),
+            );
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -601,24 +700,31 @@ class _NovenaSectionState extends State<NovenaSection> {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20),
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(
-                          isAmharic ? 'መንፈሳዊ ትምህርቶች' : 'Spiritual Lessons',
-                          style: TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.bold,
-                            color: theme.colorScheme.onSurface,
-                            fontFamilyFallback: isAmharic ? _kEthiopicFallbacks : null,
+                        Expanded(
+                          child: Text(
+                            isAmharic ? 'መንፈሳዊ ትምህርቶች' : 'Spiritual Lessons',
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: 22,
+                              fontWeight: FontWeight.bold,
+                              color: theme.colorScheme.onSurface,
+                              fontFamilyFallback: isAmharic
+                                  ? _kEthiopicFallbacks
+                                  : null,
+                            ),
                           ),
                         ),
+                        const SizedBox(width: 8),
                         TextButton.icon(
                           onPressed: () {
                             if (selectedCategory == 'Saints') {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) => const SaintsDirectoryScreen(),
+                                  builder: (context) =>
+                                      const SaintsDirectoryScreen(),
                                 ),
                               );
                               return;
@@ -627,10 +733,13 @@ class _NovenaSectionState extends State<NovenaSection> {
                               context,
                               MaterialPageRoute(
                                 builder: (context) => SeeAllGridPage(
-                                  title: isAmharic ? 'መንፈሳዊ ትምህርቶች' : 'Spiritual Lessons',
+                                  title: isAmharic
+                                      ? 'መንፈሳዊ ትምህርቶች'
+                                      : 'Spiritual Lessons',
                                   items: filteredLessons,
                                   cardHeight: 220,
-                                  onItemTap: (item) => _handleItemTap(context, item),
+                                  onItemTap: (item) =>
+                                      _handleItemTap(context, item),
                                 ),
                               ),
                             );
@@ -647,7 +756,9 @@ class _NovenaSectionState extends State<NovenaSection> {
                             style: TextStyle(
                               fontWeight: FontWeight.bold,
                               color: theme.colorScheme.primary,
-                              fontFamilyFallback: isAmharic ? _kEthiopicFallbacks : null,
+                              fontFamilyFallback: isAmharic
+                                  ? _kEthiopicFallbacks
+                                  : null,
                             ),
                           ),
                         ),
@@ -667,7 +778,9 @@ class _NovenaSectionState extends State<NovenaSection> {
                       itemBuilder: (context, index) {
                         final cat = categories[index];
                         final isSelected = selectedCategory == cat;
-                        final labelText = isAmharic ? (categoryAmharicMap[cat] ?? cat) : cat;
+                        final labelText = isAmharic
+                            ? (categoryAmharicMap[cat] ?? cat)
+                            : cat;
 
                         return Padding(
                           padding: const EdgeInsets.only(right: 8),
@@ -675,29 +788,46 @@ class _NovenaSectionState extends State<NovenaSection> {
                             label: Text(
                               labelText,
                               style: TextStyle(
-                                fontFamilyFallback: isAmharic ? _kEthiopicFallbacks : null,
+                                fontFamilyFallback: isAmharic
+                                    ? _kEthiopicFallbacks
+                                    : null,
                               ),
                             ),
                             selected: isSelected,
-                            selectedColor: theme.colorScheme.primaryContainer,
-                            backgroundColor: theme.colorScheme.surfaceContainerLow,
+                            selectedColor:
+                                theme.colorScheme.surfaceContainerHigh,
+                            backgroundColor:
+                                theme.colorScheme.surfaceContainerLow,
                             side: BorderSide(
                               color: isSelected
-                                  ? theme.colorScheme.primary
+                                  ? theme.colorScheme.primary.withValues(
+                                      alpha: 0.55,
+                                    )
                                   : theme.colorScheme.outlineVariant,
                             ),
                             labelStyle: TextStyle(
                               color: isSelected
-                                  ? theme.colorScheme.onPrimaryContainer
+                                  ? theme.colorScheme.primary
                                   : theme.colorScheme.onSurfaceVariant,
-                              fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                              fontFamilyFallback: isAmharic ? _kEthiopicFallbacks : null,
+                              fontWeight: isSelected
+                                  ? FontWeight.bold
+                                  : FontWeight.normal,
+                              fontFamilyFallback: isAmharic
+                                  ? _kEthiopicFallbacks
+                                  : null,
                             ),
                             onSelected: (selected) {
-                              if (selected) {
+                              if (selected && selectedCategory != cat) {
                                 setState(() {
                                   selectedCategory = cat;
                                 });
+                                if (_lessonsScrollController.hasClients) {
+                                  _lessonsScrollController.animateTo(
+                                    0,
+                                    duration: const Duration(milliseconds: 250),
+                                    curve: Curves.easeOut,
+                                  );
+                                }
                               }
                             },
                           ),
@@ -716,14 +846,17 @@ class _NovenaSectionState extends State<NovenaSection> {
                           Navigator.push(
                             context,
                             MaterialPageRoute(
-                              builder: (context) => const SaintsDirectoryScreen(),
+                              builder: (context) =>
+                                  const SaintsDirectoryScreen(),
                             ),
                           );
                         },
                         child: ListenableBuilder(
                           listenable: SaintOfTheDayController.instance,
                           builder: (context, child) {
-                            final todaySaint = SaintOfTheDayController.instance.primaryTodaySaint;
+                            final todaySaint = SaintOfTheDayController
+                                .instance
+                                .primaryTodaySaint;
                             return SaintOfDayCard(saint: todaySaint);
                           },
                         ),
@@ -731,118 +864,131 @@ class _NovenaSectionState extends State<NovenaSection> {
                     )
                   else
                     SizedBox(
-                      height: 280,
+                      height: lessonsRowH,
                       child: displayedLessons.isEmpty
                           ? Center(
-                        child: Text(
-                          isAmharic ? 'በዚህ ምድብ ውስጥ ምንም ትምህርቶች የሉም።' : 'No lessons in this category yet.',
-                          style: TextStyle(
-                            color: theme.colorScheme.outline,
-                            fontFamilyFallback: isAmharic ? _kEthiopicFallbacks : null,
-                          ),
-                        ),
-                      )
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 20,
+                                ),
+                                child: Text(
+                                  l10n.noLessonsInCategory,
+                                  textAlign: TextAlign.center,
+                                  style: TextStyle(
+                                    color: theme.colorScheme.outline,
+                                    fontStyle: FontStyle.italic,
+                                    fontFamilyFallback: isAmharic
+                                        ? _kEthiopicFallbacks
+                                        : null,
+                                  ),
+                                ),
+                              ),
+                            )
                           : ListView.builder(
-                        scrollDirection: Axis.horizontal,
-                        padding: const EdgeInsets.symmetric(horizontal: 15),
-                        itemCount: displayedLessons.length,
-                        itemBuilder: (context, index) {
-                          final pray = displayedLessons[index];
-                          return Padding(
-                            padding: const EdgeInsets.only(right: 15),
-                            child: InkWell(
-                              borderRadius: BorderRadius.circular(20),
-                              onTap: () => _handleItemTap(context, pray),
-                              child: Column(
-                                children: [
-                                  Container(
-                                    width: 180,
-                                    height: 220,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(20),
-                                      boxShadow: [
-                                        BoxShadow(
-                                          color: theme.colorScheme.shadow.withValues(alpha: 0.12),
-                                          blurRadius: 10,
-                                          offset: const Offset(0, 5),
-                                        ),
-                                      ],
+                              controller: _lessonsScrollController,
+                              scrollDirection: Axis.horizontal,
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: FolioCardSpec.rowHorizontalPadding,
+                              ),
+                              itemCount: displayedLessons.length + 1,
+                              itemBuilder: (context, index) {
+                                if (index == displayedLessons.length) {
+                                  return Padding(
+                                    padding: const EdgeInsets.only(
+                                      right: FolioCardSpec.cardSpacing,
                                     ),
-                                    child: Stack(
-                                      children: [
-                                        ClipRRect(
-                                          borderRadius: BorderRadius.circular(20),
-                                          child: Image.asset(
-                                            pray.imagePath,
-                                            fit: BoxFit.cover,
-                                            width: double.infinity,
-                                            height: double.infinity,
-                                            errorBuilder: (context, error, stackTrace) => Container(
-                                              color: theme.colorScheme.surfaceContainerHighest,
-                                              child: Icon(
-                                                Icons.image_not_supported_rounded,
-                                                color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
-                                              ),
+                                    child: FolioSeeAllCard(
+                                      seeAllText: isAmharic
+                                          ? 'ሁሉንም ይመልከቱ'
+                                          : 'See All',
+                                      onTap: () {
+                                        Navigator.push(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (context) => SeeAllGridPage(
+                                              title: isAmharic
+                                                  ? 'መንፈሳዊ ትምህርቶች'
+                                                  : 'Spiritual Lessons',
+                                              items: filteredLessons,
+                                              cardHeight: 220,
+                                              onItemTap: (item) =>
+                                                  _handleItemTap(context, item),
                                             ),
                                           ),
-                                        ),
-                                        if (pray.isOnline) const _OnlineIndicatorBadge(),
-                                      ],
+                                        );
+                                      },
+                                    ),
+                                  );
+                                }
+
+                                final pray = displayedLessons[index];
+                                final categoryLabel = isAmharic
+                                    ? (_NovenaSectionState
+                                              .categoryAmharicMap[pray
+                                              .category] ??
+                                          pray.category)
+                                    : pray.category;
+
+                                return Padding(
+                                  padding: const EdgeInsets.only(
+                                    right: FolioCardSpec.cardSpacing,
+                                  ),
+                                  child: RepaintBoundary(
+                                    child: FolioLessonCard(
+                                      onTap: () =>
+                                          _handleItemTap(context, pray),
+                                      isAmharic: isAmharic,
+                                      isOnline: pray.isOnline,
+                                      ethiopicFallbacks: _kEthiopicFallbacks,
+                                      category: localized(categoryLabel, pray.categoryAm),
+                                      title: localized(pray.text, pray.titleAm),
+                                      imagePath: pray.imagePath,
                                     ),
                                   ),
-                                  const SizedBox(height: 10),
-                                  SizedBox(
-                                    width: 180,
-                                    child: Text(
-                                      pray.text,
-                                      textAlign: TextAlign.center,
-                                      maxLines: 2,
-                                      overflow: TextOverflow.ellipsis,
-                                      style: TextStyle(
-                                        fontSize: 13,
-                                        fontWeight: FontWeight.w600,
-                                        color: theme.colorScheme.onSurface,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
+                                );
+                              },
                             ),
-                          );
-                        },
-                      ),
                     ),
                 ],
               ),
             ),
 
-            const SizedBox(height: 25),
+            const SizedBox(height: 26),
 
             // NOVENA SECTION
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20),
               child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  Text(
-                    isAmharic ? 'የኖቬና ጸሎቶች' : 'Novena',
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      fontSize: 20,
-                      color: theme.colorScheme.onSurface,
-                      fontFamilyFallback: isAmharic ? _kEthiopicFallbacks : null,
+                  Expanded(
+                    child: Text(
+                      isAmharic ? 'የኖቬና ጸሎቶች' : 'Novena',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 22,
+                        fontWeight: FontWeight.bold,
+                        color: theme.colorScheme.onSurface,
+                        fontFamilyFallback: isAmharic
+                            ? _kEthiopicFallbacks
+                            : null,
+                      ),
                     ),
                   ),
+                  const SizedBox(width: 8),
                   TextButton.icon(
                     onPressed: () {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
                           builder: (context) => SeeAllGridPage(
-                            title: isAmharic ? 'የካቶሊክ ኖቬና ጸሎቶች' : 'Catholic Novenas',
+                            title: isAmharic
+                                ? 'የካቶሊክ ኖቬና ጸሎቶች'
+                                : 'Catholic Novenas',
                             items: novenaTitles,
                             cardHeight: 140,
-                            onItemTap: (item) => _openNovenaDetail(context, item),
+                            onItemTap: (item) =>
+                                _openNovenaDetail(context, item),
                           ),
                         ),
                       );
@@ -857,7 +1003,9 @@ class _NovenaSectionState extends State<NovenaSection> {
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
                         color: theme.colorScheme.primary,
-                        fontFamilyFallback: isAmharic ? _kEthiopicFallbacks : null,
+                        fontFamilyFallback: isAmharic
+                            ? _kEthiopicFallbacks
+                            : null,
                       ),
                     ),
                   ),
@@ -866,7 +1014,7 @@ class _NovenaSectionState extends State<NovenaSection> {
             ),
             const SizedBox(height: 10),
             SizedBox(
-              height: 180,
+              height: novenaRowH,
               child: ListView.builder(
                 scrollDirection: Axis.horizontal,
                 padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -874,53 +1022,54 @@ class _NovenaSectionState extends State<NovenaSection> {
                 itemBuilder: (context, index) {
                   final item = previewNovenas[index];
                   return Padding(
-                    padding: const EdgeInsets.only(right: 12),
-                    child: InkWell(
-                      borderRadius: BorderRadius.circular(15),
+                    padding: const EdgeInsets.only(right: 12.0),
+                    child: ArchWindowFrame(
                       onTap: () => _handleItemTap(context, item),
-                      child: Column(
+                      image: Stack(
+                        fit: StackFit.expand,
                         children: [
-                          Container(
-                            width: 110,
-                            height: 110,
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(15),
-                            ),
-                            child: Stack(
-                              children: [
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(15),
-                                  child: Image.asset(
-                                    item.imagePath,
-                                    fit: BoxFit.cover,
-                                    width: double.infinity,
-                                    height: double.infinity,
-                                    errorBuilder: (context, error, stackTrace) => Container(
-                                      color: theme.colorScheme.surfaceContainerHighest,
-                                      child: Icon(
-                                        Icons.image_not_supported_rounded,
-                                        color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
-                                      ),
+                          Image.asset(
+                            item.imagePath,
+                            fit: BoxFit.cover,
+                            errorBuilder:
+                                (context, error, stackTrace) => Container(
+                                  color: context.cs.surfaceContainerHighest,
+                                  child: Icon(
+                                    Icons.image_not_supported_rounded,
+                                    color: context.cs.onSurface.withValues(
+                                      alpha: 0.4,
                                     ),
                                   ),
                                 ),
-                                if (item.isOnline) const _OnlineIndicatorBadge(),
-                              ],
-                            ),
                           ),
+                          if (item.isOnline) const _OnlineIndicatorBadge(),
+                        ],
+                      ),
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
                           const SizedBox(height: 8),
                           SizedBox(
-                            width: 110,
-                            child: Text(
-                              item.text,
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w500,
-                                color: theme.colorScheme.onSurface,
+                            height: novenaTitleH,
+                            child: Center(
+                              child: Text(
+                                item.text,
+                                textAlign: TextAlign.center,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style:
+                                    (context.tt.bodyMedium ?? const TextStyle())
+                                        .copyWith(
+                                          fontSize: 12,
+                                          height: isAmharic ? 1.5 : 1.3,
+                                          fontWeight: FontWeight.w600,
+                                          color: context.cs.onSurface,
+                                          fontFamilyFallback: isAmharic
+                                              ? _kEthiopicFallbacks
+                                              : null,
+                                        ),
                               ),
-                              maxLines: 2,
-                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                         ],
@@ -988,15 +1137,18 @@ class SeeAllGridPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
 
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(title),
-        backgroundColor: theme.colorScheme.surface,
-        foregroundColor: theme.colorScheme.onSurface,
-        elevation: 0,
-        scrolledUnderElevation: 2,
-      ),
-      body: GridView.builder(
+    return ListenableBuilder(
+      listenable: LanguageController.instance,
+      builder: (context, _) {
+        return Scaffold(
+          appBar: AppBar(
+            title: Text(title),
+            backgroundColor: theme.colorScheme.surface,
+            foregroundColor: theme.colorScheme.onSurface,
+            elevation: 0,
+            scrolledUnderElevation: 2,
+          ),
+          body: GridView.builder(
         padding: const EdgeInsets.all(16),
         physics: const BouncingScrollPhysics(),
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -1019,7 +1171,9 @@ class SeeAllGridPage extends StatelessWidget {
                       borderRadius: BorderRadius.circular(15),
                       boxShadow: [
                         BoxShadow(
-                          color: theme.colorScheme.shadow.withValues(alpha: 0.1),
+                          color: theme.colorScheme.shadow.withValues(
+                            alpha: 0.1,
+                          ),
                           blurRadius: 6,
                           offset: const Offset(0, 3),
                         ),
@@ -1034,13 +1188,16 @@ class SeeAllGridPage extends StatelessWidget {
                             fit: BoxFit.cover,
                             width: double.infinity,
                             height: double.infinity,
-                            errorBuilder: (context, error, stackTrace) => Container(
-                              color: theme.colorScheme.surfaceContainerHighest,
-                              child: Icon(
-                                Icons.image_not_supported_rounded,
-                                color: theme.colorScheme.onSurface.withValues(alpha: 0.4),
-                              ),
-                            ),
+                            errorBuilder: (context, error, stackTrace) =>
+                                Container(
+                                  color:
+                                      theme.colorScheme.surfaceContainerHighest,
+                                  child: Icon(
+                                    Icons.image_not_supported_rounded,
+                                    color: theme.colorScheme.onSurface
+                                        .withValues(alpha: 0.4),
+                                  ),
+                                ),
                           ),
                         ),
                         if (item.isOnline) const _OnlineIndicatorBadge(),
@@ -1050,7 +1207,7 @@ class SeeAllGridPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  item.text,
+                  localized(item.text, item.titleAm),
                   textAlign: TextAlign.center,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
@@ -1065,6 +1222,8 @@ class SeeAllGridPage extends StatelessWidget {
           );
         },
       ),
+    );
+      },
     );
   }
 }

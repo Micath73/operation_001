@@ -6,6 +6,7 @@ import 'package:operation_001/daily_readings_screen.dart';
 import 'package:operation_001/db_helper.dart';
 import 'package:operation_001/glorious.dart';
 import 'package:operation_001/joyful.dart';
+import 'package:operation_001/l10n/app_localizations.dart';
 import 'package:operation_001/luminous.dart';
 import 'package:operation_001/pre_prayer_intention_screen.dart';
 import 'package:operation_001/prayer_type.dart';
@@ -19,8 +20,7 @@ class DashboardSection extends StatefulWidget {
   State<DashboardSection> createState() => _DashboardSectionState();
 }
 
-class _DashboardSectionState extends State<DashboardSection>
-    with RouteAware {
+class _DashboardSectionState extends State<DashboardSection> with RouteAware {
   static const List<String> _days = [
     'Mon',
     'Tue',
@@ -28,7 +28,7 @@ class _DashboardSectionState extends State<DashboardSection>
     'Thu',
     'Fri',
     'Sat',
-    'Sun'
+    'Sun',
   ];
 
   late String _previewDay = _todayLabel;
@@ -154,8 +154,7 @@ class _DashboardSectionState extends State<DashboardSection>
         child: InkWell(
           onTap: onPressed,
           child: Container(
-            padding:
-            const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
+            padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 16),
             decoration: BoxDecoration(
               border: Border.all(
                 color: isCompleted
@@ -190,8 +189,11 @@ class _DashboardSectionState extends State<DashboardSection>
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(Icons.check_rounded,
-                            size: 14, color: colorScheme.secondary),
+                        Icon(
+                          Icons.check_rounded,
+                          size: 14,
+                          color: colorScheme.secondary,
+                        ),
                         const SizedBox(width: 3),
                         Text(
                           isAmharic ? 'ተጸልዮአል' : 'Prayed',
@@ -205,9 +207,10 @@ class _DashboardSectionState extends State<DashboardSection>
                     ),
                   )
                 else
-                  Icon(Icons.chevron_right_rounded,
-                      color: colorScheme.onSurfaceVariant
-                          .withValues(alpha: 0.6)),
+                  Icon(
+                    Icons.chevron_right_rounded,
+                    color: colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
+                  ),
               ],
             ),
           ),
@@ -226,6 +229,7 @@ class _DashboardSectionState extends State<DashboardSection>
       listenable: LanguageController.instance,
       builder: (context, child) {
         final isAmharic = LanguageController.instance.isAmharic;
+        final l10n = AppLocalizations.of(context);
         final todayDisplay = _getDayLabel(_todayLabel, isAmharic);
         final previewDisplay = _getDayLabel(_previewDay, isAmharic);
 
@@ -288,8 +292,9 @@ class _DashboardSectionState extends State<DashboardSection>
                                     border: Border.all(
                                       color: isSelected
                                           ? colorScheme.secondary
-                                          : colorScheme.outline
-                                          .withValues(alpha: 0.15),
+                                          : colorScheme.outline.withValues(
+                                              alpha: 0.15,
+                                            ),
                                       width: isSelected ? 1.5 : 1,
                                     ),
                                   ),
@@ -335,11 +340,11 @@ class _DashboardSectionState extends State<DashboardSection>
                     Text(
                       isPreviewingOtherDay
                           ? (isAmharic
-                          ? 'የ$previewDisplay ቅድመ እይታ — የዛሬው መቁጠሪያ አሁንም የሚጸልየው የ$todayDisplay ምስጢራትን ነው'
-                          : "Previewing $_previewDay — today's Rosary still prays $_todayLabel's Mysteries")
+                                ? 'የ$previewDisplay ቅድመ እይታ — የዛሬው መቁጠሪያ አሁንም የሚጸልየው የ$todayDisplay ምስጢራትን ነው'
+                                : "Previewing $_previewDay — today's Rosary still prays $_todayLabel's Mysteries")
                           : (isAmharic
-                          ? 'ዛሬ፦ $todayDisplay'
-                          : "Today: $_todayLabel"),
+                                ? 'ዛሬ፦ $todayDisplay'
+                                : "Today: $_todayLabel"),
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         color: isPreviewingOtherDay
@@ -351,13 +356,15 @@ class _DashboardSectionState extends State<DashboardSection>
                     ),
                     const SizedBox(height: 16),
                     _buildDailyButton(
-                      label: isAmharic
-                          ? "የዛሬውን ወንጌል ያንብቡ"
-                          : "Read today's Gospel",
+                      label: l10n.prayTodaysGospel,
                       isCompleted: isGospelCompleted,
                       onPressed: () {
                         _navigateToAndRefresh(
-                            const DailyReadingsScreen(), 'gospel');
+                          const DailyReadingsScreen(
+                            initialSection: ReadingSection.gospel,
+                          ),
+                          'gospel',
+                        );
                       },
                       theme: theme,
                       isAmharic: isAmharic,
@@ -385,7 +392,9 @@ class _DashboardSectionState extends State<DashboardSection>
                           : "Pray today's Rosary",
                       isCompleted: isRosaryCompleted,
                       onPressed: () {
-                        final rosaryTarget = _getRosaryScreenForDay(_todayLabel);
+                        final rosaryTarget = _getRosaryScreenForDay(
+                          _todayLabel,
+                        );
                         _navigateToAndRefresh(
                           PrePrayerIntentionScreen(
                             prayerType: PrayerType.rosary,

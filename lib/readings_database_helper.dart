@@ -6,8 +6,7 @@ import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
 class ReadingsDatabaseHelper {
-  static final ReadingsDatabaseHelper instance =
-  ReadingsDatabaseHelper._init();
+  static final ReadingsDatabaseHelper instance = ReadingsDatabaseHelper._init();
   static Database? _database;
 
   ReadingsDatabaseHelper._init();
@@ -24,9 +23,10 @@ class ReadingsDatabaseHelper {
 
     return await openDatabase(
       path,
-      version: 2,
+      version: 4,
       onCreate: _createDB,
       onUpgrade: _onUpgradeDB,
+      onOpen: _ensureAmColumns,
     );
   }
 
@@ -45,7 +45,17 @@ class ReadingsDatabaseHelper {
         secondReadingText TEXT,
         gospelAcclamation TEXT,
         gospelTitle TEXT NOT NULL,
-        gospelText TEXT NOT NULL
+        gospelText TEXT NOT NULL,
+        liturgicalTitleAm TEXT,
+        firstReadingTitleAm TEXT,
+        firstReadingTextAm TEXT,
+        psalmResponseAm TEXT,
+        psalmTextAm TEXT,
+        secondReadingTitleAm TEXT,
+        secondReadingTextAm TEXT,
+        gospelAcclamationAm TEXT,
+        gospelTitleAm TEXT,
+        gospelTextAm TEXT
       )
     ''');
 
@@ -54,27 +64,97 @@ class ReadingsDatabaseHelper {
       'CREATE INDEX IF NOT EXISTS idx_daily_readings_date ON daily_readings(date)',
     );
 
+    await _ensureAmColumns(db);
     await _seedInitialData(db);
   }
 
-  Future<void> _onUpgradeDB(
-      Database db,
-      int oldVersion,
-      int newVersion,
-      ) async {
+  Future<void> _onUpgradeDB(Database db, int oldVersion, int newVersion) async {
     if (oldVersion < 2) {
       // Create index for existing databases migrating from v1
       await db.execute(
         'CREATE INDEX IF NOT EXISTS idx_daily_readings_date ON daily_readings(date)',
       );
     }
+    // Always self-heal the schema, even if the database was already at the
+    // previous version but created before the *Am columns existed.
+    await _ensureAmColumns(db);
+    if (oldVersion < 3) {
+      // Re-run the seed for databases created before the seed asset was
+      // bundled. _seedInitialData is a no-op if rows already exist.
+      await _seedInitialData(db);
+    }
+  }
+
+  /// Columns added after the original schema was shipped. All are nullable so
+  /// they can be appended to existing tables without rebuilding them.
+  static const Map<String, String> _amColumns = {
+    'liturgicalTitleAm': 'TEXT',
+    'firstReadingTitleAm': 'TEXT',
+    'firstReadingTextAm': 'TEXT',
+    'psalmResponseAm': 'TEXT',
+    'psalmTextAm': 'TEXT',
+    'secondReadingTitleAm': 'TEXT',
+    'secondReadingTextAm': 'TEXT',
+    'gospelAcclamationAm': 'TEXT',
+    'gospelTitleAm': 'TEXT',
+    'gospelTextAm': 'TEXT',
+  };
+
+  /// Adds any missing *Am columns using `ALTER TABLE ... ADD COLUMN`.
+  /// Safe to call on every open; it is a no-op once the schema is current.
+  Future<void> _ensureAmColumns(Database db) async {
+    try {
+      final columns = await db.rawQuery('PRAGMA table_info(daily_readings)');
+      final existing = columns
+          .map((row) => row['name']?.toString())
+          .whereType<String>()
+          .toSet();
+
+      for (final entry in _amColumns.entries) {
+        if (existing.contains(entry.key)) continue;
+        await db.execute(
+          'ALTER TABLE daily_readings ADD COLUMN ${entry.key} ${entry.value}',
+        );
+        if (kDebugMode) {
+          debugPrint("🛠️ [SCHEMA] Added missing column ${entry.key}");
+        }
+      }
+    } catch (e) {
+      if (kDebugMode) {
+        debugPrint("⚠️ [SCHEMA] Could not verify daily_readings columns: $e");
+      }
+    }
   }
 
   Future<void> _seedInitialData(Database db) async {
     try {
-      final String jsonString = await rootBundle.loadString(
-        'assets/json/default_readings.json',
+      // Avoid re-inserting a seed that has already been applied.
+      final existingCount = Sqflite.firstIntValue(
+        await db.rawQuery('SELECT COUNT(*) FROM daily_readings'),
       );
+      if ((existingCount ?? 0) > 0) {
+        if (kDebugMode) {
+          debugPrint(
+            "ℹ️ [SEED] Readings already cached ($existingCount rows). Skipping seed.",
+          );
+        }
+        return;
+      }
+
+      final String jsonString;
+      try {
+        jsonString = await rootBundle.loadString(
+          'assets/json/default_readings.json',
+        );
+      } on FlutterError catch (e) {
+        if (kDebugMode) {
+          debugPrint(
+            "⚠️ [SEED SKIPPED] default_readings.json is not bundled: $e",
+          );
+        }
+        return;
+      }
+
       final List<dynamic> jsonList = jsonDecode(jsonString);
 
       final batch = db.batch();

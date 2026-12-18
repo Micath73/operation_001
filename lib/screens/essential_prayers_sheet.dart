@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:operation_001/novena_combo.dart';
-import 'package:operation_001/screens/lesson_detail_screen.dart';
+import 'package:operation_001/lesson_navigator.dart';
+import 'package:operation_001/theme.dart';
 
 class EssentialPrayersSheet extends StatefulWidget {
   final Function(String lessonAssetPath)? onOpenLesson;
@@ -18,7 +18,10 @@ class EssentialPrayersSheet extends StatefulWidget {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      backgroundColor: Colors.transparent,
+      backgroundColor: AppColors.of(context).containerHigh,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+      ),
       builder: (context) => EssentialPrayersSheet(onOpenLesson: onOpenLesson),
     );
   }
@@ -60,11 +63,12 @@ class _EssentialPrayersSheetState extends State<EssentialPrayersSheet> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final primaryColor = theme.colorScheme.primary;
+    final cs = theme.colorScheme;
+    final primaryColor = cs.primary;
 
     return Container(
       decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
+        color: AppColors.of(context).containerHigh,
         borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
       ),
       child: Column(
@@ -75,7 +79,7 @@ class _EssentialPrayersSheetState extends State<EssentialPrayersSheet> {
             width: 40,
             height: 4,
             decoration: BoxDecoration(
-              color: Colors.grey[400],
+              color: cs.onSurfaceVariant.withValues(alpha: 0.35),
               borderRadius: BorderRadius.circular(2),
             ),
           ),
@@ -101,7 +105,7 @@ class _EssentialPrayersSheetState extends State<EssentialPrayersSheet> {
                       Text(
                         'Phase 1 • Foundations of Prayer',
                         style: theme.textTheme.bodySmall
-                            ?.copyWith(color: Colors.grey),
+                            ?.copyWith(color: cs.onSurfaceVariant),
                       ),
                     ],
                   ),
@@ -127,7 +131,7 @@ class _EssentialPrayersSheetState extends State<EssentialPrayersSheet> {
                   Text(
                     'The ancient gesture opening every Catholic prayer, dedicating mind, heart, and strength to the Holy Trinity.',
                     style: theme.textTheme.bodyMedium
-                        ?.copyWith(color: Colors.grey[700]),
+                        ?.copyWith(color: cs.onSurfaceVariant),
                   ),
                   const SizedBox(height: 12),
                   Card(
@@ -274,10 +278,14 @@ class _EssentialPrayersSheetState extends State<EssentialPrayersSheet> {
         String? lessonButtonText,
       }) {
     final theme = Theme.of(context);
+    final cs = theme.colorScheme;
 
     return Card(
-      elevation: 1,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      elevation: 0,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: theme.colorScheme.outline),
+      ),
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -295,7 +303,7 @@ class _EssentialPrayersSheetState extends State<EssentialPrayersSheet> {
                   latinTitle,
                   style: theme.textTheme.bodySmall?.copyWith(
                     fontStyle: FontStyle.italic,
-                    color: Colors.grey[600],
+                    color: cs.onSurfaceVariant,
                   ),
                 ),
               ],
@@ -319,31 +327,7 @@ class _EssentialPrayersSheetState extends State<EssentialPrayersSheet> {
                   if (widget.onOpenLesson != null) {
                     widget.onOpenLesson!(lessonAssetPath);
                   } else {
-                    final selectedLesson = NovenaCombo(
-                      text: title,
-                      imagePath:
-                      'assets/Catechism/Prayer and The our father breakdown.jpg',
-                      category: 'Catechism',
-                      jsonAsset: lessonAssetPath,
-                      tags: const ['Prayer', "Lord's Prayer", 'Gospel'],
-                    );
-
-                    Navigator.of(context).push(
-                      PageRouteBuilder(
-                        transitionDuration: const Duration(milliseconds: 200),
-                        reverseTransitionDuration:
-                        const Duration(milliseconds: 150),
-                        pageBuilder: (context, animation, secondaryAnimation) =>
-                            LessonDetailScreen(lessonItem: selectedLesson),
-                        transitionsBuilder:
-                            (context, animation, secondaryAnimation, child) {
-                          return FadeTransition(
-                            opacity: animation,
-                            child: child,
-                          );
-                        },
-                      ),
-                    );
+                    LessonNavigator.open(context, lessonAssetPath);
                   }
                 },
               ),

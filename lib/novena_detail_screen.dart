@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:operation_001/db_helper.dart';
+import 'package:operation_001/l10n/app_localizations.dart';
 import 'package:operation_001/prayer_completion_screen.dart';
+import 'package:operation_001/widgets/app_toast.dart';
 
 // Centralized typographic voice
 const String kNovenaFontFamily = 'Serif';
@@ -431,11 +433,10 @@ class _NovenaDetailScreenState extends State<NovenaDetailScreen> {
 
     _scrollToActiveDay();
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('"${widget.title}" progress has been reset.'),
-        duration: const Duration(seconds: 2),
-      ),
+    final l10n = AppLocalizations.of(context);
+    AppToast.info(
+      context,
+      l10n.novenaProgressReset(widget.title),
     );
   }
 
@@ -568,6 +569,9 @@ class _NovenaDetailScreenState extends State<NovenaDetailScreen> {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final primaryAccent = theme.colorScheme.primary;
+    final headerForeground = theme.brightness == Brightness.dark
+        ? theme.colorScheme.onSurface
+        : theme.colorScheme.onPrimary;
 
     final storyText = NovenaData.getStoryForTitle(widget.title);
 
@@ -597,6 +601,8 @@ class _NovenaDetailScreenState extends State<NovenaDetailScreen> {
               expandedHeight: 280.0,
               pinned: true,
               elevation: 0,
+              backgroundColor: theme.colorScheme.scrim,
+              foregroundColor: headerForeground,
               leading: CircleAvatar(
                 backgroundColor: Colors.black38,
                 child: IconButton(
@@ -680,11 +686,11 @@ class _NovenaDetailScreenState extends State<NovenaDetailScreen> {
                   widget.title,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: kNovenaFontFamily,
                     fontWeight: FontWeight.bold,
                     fontSize: 16,
-                    color: Colors.white,
+                    color: headerForeground,
                   ),
                 ),
                 background: Stack(

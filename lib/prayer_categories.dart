@@ -113,7 +113,7 @@ class PrayerLibrary {
     ),
     NovenaCombo(
       text: 'The Guardian Angel Prayer',
-      imagePath: 'assets/ethiopian/guardian angel.jpeg',
+      imagePath: 'assets/ethiopian/guardian angel.png',
       category: 'Protection & Spiritual Warfare',
       intentions: ['Protection & Spiritual Warfare'],
       suggestedTimes: ['morning', 'evening'],
