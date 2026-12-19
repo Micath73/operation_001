@@ -28,7 +28,8 @@ Future<void> showLessonNotesSheet(
   bool Function(LessonNote note)? noteFilter,
   String sourceType = NoteSource.lesson,
   String? referenceLabel,
-  Future<LessonNote> Function({required String body, String? title})? createNote,
+  Future<LessonNote> Function({required String body, String? title})?
+  createNote,
 }) {
   return showModalBottomSheet<void>(
     context: context,
@@ -205,9 +206,7 @@ class _LessonNotesSheetState extends State<_LessonNotesSheet> {
       }
       return;
     }
-    if (note != null &&
-        text == _lastSavedBody &&
-        title == _lastSavedTitle) {
+    if (note != null && text == _lastSavedBody && title == _lastSavedTitle) {
       return;
     }
     try {
@@ -686,10 +685,7 @@ class _LessonNotesSheetState extends State<_LessonNotesSheet> {
                   ),
                 ),
                 AnimatedBuilder(
-                  animation: Listenable.merge([
-                    _controller,
-                    _titleController,
-                  ]),
+                  animation: Listenable.merge([_controller, _titleController]),
                   builder: (context, _) {
                     final text = _controller.text.trim();
                     final title = _titleController.text.trim();

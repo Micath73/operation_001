@@ -603,10 +603,7 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
           Positioned(
             right: 14,
             top: 4,
-            child: ornament(
-              130,
-              ring: accentRingColor.withValues(alpha: 0.28),
-            ),
+            child: ornament(130, ring: accentRingColor.withValues(alpha: 0.28)),
           ),
           Positioned(
             left: -48,
@@ -1054,7 +1051,9 @@ class _LessonDetailScreenState extends State<LessonDetailScreen> {
                               ),
                               const SizedBox(height: 16),
                               Text(
-                                isAmharic ? 'ይዘቱ በቅርቡ ይመጣል' : 'Content Coming Soon',
+                                isAmharic
+                                    ? 'ይዘቱ በቅርቡ ይመጣል'
+                                    : 'Content Coming Soon',
                                 style: theme.textTheme.titleLarge?.copyWith(
                                   fontWeight: FontWeight.bold,
                                 ),

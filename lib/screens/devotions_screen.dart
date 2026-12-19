@@ -35,16 +35,25 @@ class DevotionsScreen extends StatelessWidget {
             centerTitle: true,
           ),
           body: ListView(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 20.0),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16.0,
+              vertical: 20.0,
+            ),
             children: [
               // Header description
               Padding(
-                padding: const EdgeInsets.only(bottom: 20.0, left: 4.0, right: 4.0),
+                padding: const EdgeInsets.only(
+                  bottom: 20.0,
+                  left: 4.0,
+                  right: 4.0,
+                ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      isAmharic ? 'የእለት ተዕለት መንፈሳዊ ጉዞ' : 'Daily Spiritual Companions',
+                      isAmharic
+                          ? 'የእለት ተዕለት መንፈሳዊ ጉዞ'
+                          : 'Daily Spiritual Companions',
                       style: GoogleFonts.notoSerif(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
@@ -160,11 +169,7 @@ class DevotionsScreen extends StatelessWidget {
                         color: accentColor.withValues(alpha: 0.15),
                         borderRadius: BorderRadius.circular(14),
                       ),
-                      child: Icon(
-                        icon,
-                        color: accentColor,
-                        size: 28,
-                      ),
+                      child: Icon(icon, color: accentColor, size: 28),
                     ),
                     const SizedBox(width: 14),
                     Expanded(

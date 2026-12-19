@@ -482,9 +482,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('editing a titled note prefills the Title field', (
-    tester,
-  ) async {
+  testWidgets('editing a titled note prefills the Title field', (tester) async {
     final repository = _FakeLessonNoteRepository()
       ..seed([
         LessonNote(

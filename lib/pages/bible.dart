@@ -109,7 +109,8 @@ class _UserBibleState extends State<UserBible> {
     for (var vNum in sorted) {
       final vObj = _verses.firstWhere(
         (v) => v.verse == vNum,
-        orElse: () => BibleVerse(id: 0, bookId: 0, chapter: 0, verse: vNum, text: ''),
+        orElse: () =>
+            BibleVerse(id: 0, bookId: 0, chapter: 0, verse: vNum, text: ''),
       );
       final rawText = vObj.getText(widget.isAmharic);
       final cleanText = rawText.replaceAll('*', '');
@@ -161,8 +162,7 @@ class _UserBibleState extends State<UserBible> {
             context,
             l10n.bibleSaved,
             actionLabel: l10n.viewAction,
-            onAction: () =>
-                _openLibrary(segment: 0, highlightText: verseText),
+            onAction: () => _openLibrary(segment: 0, highlightText: verseText),
           );
         }
       }
@@ -219,9 +219,9 @@ class _UserBibleState extends State<UserBible> {
       id: 'african_bible',
       name: 'The African Bible (NAB)',
       description:
-      'Modern Catholic edition with contextual African commentaries',
+          'Modern Catholic edition with contextual African commentaries',
       downloadUrl:
-      'https://github.com/Micath73/operation_001/releases/download/v1.0.0/african_bible.db',
+          'https://github.com/Micath73/operation_001/releases/download/v1.0.0/african_bible.db',
       size: '5.2 MB',
       isModern: true,
     ),
@@ -230,7 +230,7 @@ class _UserBibleState extends State<UserBible> {
       name: 'NABRE (New American Bible)',
       description: 'Modern Catholic standard translation for mass and readings',
       downloadUrl:
-      'https://github.com/Micath73/operation_001/releases/download/v1.0.0/nabre.db',
+          'https://github.com/Micath73/operation_001/releases/download/v1.0.0/nabre.db',
       size: '5.1 MB',
       isModern: true,
     ),
@@ -239,7 +239,7 @@ class _UserBibleState extends State<UserBible> {
       name: 'RSV-CE (Revised Standard)',
       description: 'Classic modern formal equivalence Catholic edition',
       downloadUrl:
-      'https://github.com/Micath73/operation_001/releases/download/v1.0.0/rsvce.db',
+          'https://github.com/Micath73/operation_001/releases/download/v1.0.0/rsvce.db',
       size: '4.8 MB',
       isModern: true,
     ),
@@ -247,9 +247,9 @@ class _UserBibleState extends State<UserBible> {
       id: 'njb',
       name: 'New Jerusalem Bible (NJB)',
       description:
-      'Modern dynamic Catholic translation with rich literary quality',
+          'Modern dynamic Catholic translation with rich literary quality',
       downloadUrl:
-      'https://github.com/Micath73/operation_001/releases/download/v1.0.0/njb.db',
+          'https://github.com/Micath73/operation_001/releases/download/v1.0.0/njb.db',
       size: '5.4 MB',
       isModern: true,
     ),
@@ -552,9 +552,7 @@ class _UserBibleState extends State<UserBible> {
             candidate.toString().trim().toLowerCase(),
       };
       for (final quote in quotes) {
-        final reference = parseBibleReference(
-          quote['author'] as String? ?? '',
-        );
+        final reference = parseBibleReference(quote['author'] as String? ?? '');
         if (reference == null) continue;
         if (!bookNames.contains(reference.bookName.trim().toLowerCase())) {
           continue;
@@ -596,7 +594,10 @@ class _UserBibleState extends State<UserBible> {
 
   String _buildQuotedVerseText() {
     return _sortedSelectedVerses
-        .map((number) => '$number  ${_verseText(number).replaceAll('*', '').trim()}')
+        .map(
+          (number) =>
+              '$number  ${_verseText(number).replaceAll('*', '').trim()}',
+        )
         .join('\n');
   }
 
@@ -723,30 +724,29 @@ class _UserBibleState extends State<UserBible> {
       sourceType: NoteSource.bible,
       referenceLabel: reference,
       draftQuote: verseText,
-      createNote: ({required String body, String? title}) =>
-          repository.addNote(
-            lessonId: chapterLessonId,
-            lessonTitle: bookName,
-            body: body,
-            title: title,
-            sourceType: NoteSource.bible,
-            bibleBookId: bookId,
-            bibleBookName: bookName,
-            bibleChapter: _selectedChapter,
-            verseStart: verse.verse,
-            verseEnd: verse.verse,
-            bibleTranslation: _translationShortName,
-            referenceLabel: reference,
-            quotedText: verseText,
-          ),
+      createNote: ({required String body, String? title}) => repository.addNote(
+        lessonId: chapterLessonId,
+        lessonTitle: bookName,
+        body: body,
+        title: title,
+        sourceType: NoteSource.bible,
+        bibleBookId: bookId,
+        bibleBookName: bookName,
+        bibleChapter: _selectedChapter,
+        verseStart: verse.verse,
+        verseEnd: verse.verse,
+        bibleTranslation: _translationShortName,
+        referenceLabel: reference,
+        quotedText: verseText,
+      ),
     );
     if (mounted) setState(() {});
   }
 
   Future<void> _downloadAndSwitchBible(
-      BibleVersion version,
-      StateSetter setModalState,
-      ) async {
+    BibleVersion version,
+    StateSetter setModalState,
+  ) async {
     try {
       final dir = await getApplicationDocumentsDirectory();
       final savePath = p.join(dir.path, '${version.id}.db');
@@ -777,20 +777,14 @@ class _UserBibleState extends State<UserBible> {
 
       if (mounted) {
         final l10n = AppLocalizations.of(context);
-        AppToast.success(
-          context,
-          l10n.versionReadyActivated(version.name),
-        );
+        AppToast.success(context, l10n.versionReadyActivated(version.name));
       }
     } catch (e) {
       if (mounted) {
         setState(() => _downloadProgress.remove(version.id));
         setModalState(() {});
         final l10n = AppLocalizations.of(context);
-        AppToast.error(
-          context,
-          l10n.versionDownloadFailed(version.name),
-        );
+        AppToast.error(context, l10n.versionDownloadFailed(version.name));
       }
     }
   }
@@ -837,8 +831,10 @@ class _UserBibleState extends State<UserBible> {
                   Expanded(
                     child: ListView.separated(
                       itemCount: _availableVersions.length,
-                      separatorBuilder: (context, index) =>
-                          Divider(height: 1, color: theme.colorScheme.outlineVariant),
+                      separatorBuilder: (context, index) => Divider(
+                        height: 1,
+                        color: theme.colorScheme.outlineVariant,
+                      ),
                       itemBuilder: (context, index) {
                         final ver = _availableVersions[index];
                         final isDownloading = _downloadProgress.containsKey(
@@ -883,7 +879,8 @@ class _UserBibleState extends State<UserBible> {
                                     'Modern',
                                     style: TextStyle(
                                       fontSize: 10,
-                                      color: theme.colorScheme.onTertiaryContainer,
+                                      color:
+                                          theme.colorScheme.onTertiaryContainer,
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
@@ -920,31 +917,31 @@ class _UserBibleState extends State<UserBible> {
                           ),
                           trailing: isDownloading
                               ? SizedBox(
-                            width: 24,
-                            height: 24,
-                            child: CircularProgressIndicator(
-                              value: progress,
-                              strokeWidth: 3,
-                              color: theme.colorScheme.primary,
-                            ),
-                          )
+                                  width: 24,
+                                  height: 24,
+                                  child: CircularProgressIndicator(
+                                    value: progress,
+                                    strokeWidth: 3,
+                                    color: theme.colorScheme.primary,
+                                  ),
+                                )
                               : ver.isDownloaded
                               ? Icon(
-                            isSelected
-                                ? Icons.check_circle_rounded
-                                : Icons.radio_button_unchecked,
-                            color: theme.colorScheme.primary,
-                          )
+                                  isSelected
+                                      ? Icons.check_circle_rounded
+                                      : Icons.radio_button_unchecked,
+                                  color: theme.colorScheme.primary,
+                                )
                               : IconButton(
-                            icon: Icon(
-                              Icons.download_for_offline_outlined,
-                              color: theme.colorScheme.outline,
-                            ),
-                            onPressed: () => _downloadAndSwitchBible(
-                              ver,
-                              setModalState,
-                            ),
-                          ),
+                                  icon: Icon(
+                                    Icons.download_for_offline_outlined,
+                                    color: theme.colorScheme.outline,
+                                  ),
+                                  onPressed: () => _downloadAndSwitchBible(
+                                    ver,
+                                    setModalState,
+                                  ),
+                                ),
                           onTap: () async {
                             final navigator = Navigator.of(context);
                             if (ver.isDownloaded) {
@@ -1044,10 +1041,7 @@ class _UserBibleState extends State<UserBible> {
               fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
             ),
           ),
-          trailing: Icon(
-            Icons.chevron_right,
-            color: theme.colorScheme.outline,
-          ),
+          trailing: Icon(Icons.chevron_right, color: theme.colorScheme.outline),
           onTap: () async {
             final navigator = Navigator.of(context);
             final chapters = await BibleDatabaseHelper.instance
@@ -1101,7 +1095,7 @@ class _UserBibleState extends State<UserBible> {
                     final ch = chapters[index];
                     final isCurrent =
                         _selectedBook?['id'] == book['id'] &&
-                            _selectedChapter == ch;
+                        _selectedChapter == ch;
 
                     return InkWell(
                       borderRadius: BorderRadius.circular(8),
@@ -1161,106 +1155,164 @@ class _UserBibleState extends State<UserBible> {
         body: SafeArea(
           child: Column(
             children: [
-            // Header Bar
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 20.0,
-                vertical: 12.0,
-              ),
-              child: Row(
-                children: [
-                  Icon(
-                    Icons.menu_book_rounded,
-                    color: theme.colorScheme.primary,
-                    size: 28,
-                  ),
-                  const SizedBox(width: 12),
-                  // Left Title
-                  Flexible(
-                    child: Text(
-                      widget.isAmharic ? 'መጽሐፍ ቅዱስ' : 'HOLY BIBLE',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        fontFamily: 'Georgia',
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        color: theme.colorScheme.onSurface,
-                        letterSpacing: 1.2,
+              // Header Bar
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 20.0,
+                  vertical: 12.0,
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.menu_book_rounded,
+                      color: theme.colorScheme.primary,
+                      size: 28,
+                    ),
+                    const SizedBox(width: 12),
+                    // Left Title
+                    Flexible(
+                      child: Text(
+                        widget.isAmharic ? 'መጽሐፍ ቅዱስ' : 'HOLY BIBLE',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontFamily: 'Georgia',
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          color: theme.colorScheme.onSurface,
+                          letterSpacing: 1.2,
+                        ),
                       ),
                     ),
-                  ),
-                  const SizedBox(width: 8),
-                  // Right Side Version Selector Chip
-                  Flexible(
-                    child: Align(
-                      alignment: Alignment.centerRight,
-                      child: GestureDetector(
-                        onTap: _showVersionDownloadPicker,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(
-                            horizontal: 10,
-                            vertical: 6,
-                          ),
-                          constraints: const BoxConstraints(
-                            maxWidth: 155,
-                          ),
-                          decoration: BoxDecoration(
-                            color: theme.colorScheme.primary.withAlpha(20),
-                            borderRadius: BorderRadius.circular(20),
-                            border: Border.all(
-                              color: theme.colorScheme.primary.withAlpha(51),
+                    const SizedBox(width: 8),
+                    // Right Side Version Selector Chip
+                    Flexible(
+                      child: Align(
+                        alignment: Alignment.centerRight,
+                        child: GestureDetector(
+                          onTap: _showVersionDownloadPicker,
+                          child: Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 10,
+                              vertical: 6,
+                            ),
+                            constraints: const BoxConstraints(maxWidth: 155),
+                            decoration: BoxDecoration(
+                              color: theme.colorScheme.primary.withAlpha(20),
+                              borderRadius: BorderRadius.circular(20),
+                              border: Border.all(
+                                color: theme.colorScheme.primary.withAlpha(51),
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  Icons.auto_awesome,
+                                  color: theme.colorScheme.primary,
+                                  size: 14,
+                                ),
+                                const SizedBox(width: 6),
+                                Expanded(
+                                  child: Text(
+                                    _currentTranslation,
+                                    overflow: TextOverflow.ellipsis,
+                                    maxLines: 1,
+                                    softWrap: false,
+                                    style: TextStyle(
+                                      color: theme.colorScheme.primary,
+                                      fontSize: 12,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                                const SizedBox(width: 2),
+                                Icon(
+                                  Icons.arrow_drop_down,
+                                  color: theme.colorScheme.primary,
+                                  size: 16,
+                                ),
+                              ],
                             ),
                           ),
-                          child: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(
-                                Icons.auto_awesome,
-                                color: theme.colorScheme.primary,
-                                size: 14,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+
+              // Selection Header (Book & Chapter Picker)
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 16.0,
+                  vertical: 4.0,
+                ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: _showBookAndChapterPicker,
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                            vertical: 12,
+                          ),
+                          decoration: BoxDecoration(
+                            color: theme.colorScheme.surfaceContainerHigh,
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: theme.colorScheme.outlineVariant,
+                            ),
+                            boxShadow: [
+                              BoxShadow(
+                                color: theme.colorScheme.shadow.withAlpha(12),
+                                blurRadius: 6,
+                                offset: const Offset(0, 2),
                               ),
-                              const SizedBox(width: 6),
+                            ],
+                          ),
+                          child: Row(
+                            children: [
                               Expanded(
                                 child: Text(
-                                  _currentTranslation,
-                                  overflow: TextOverflow.ellipsis,
+                                  widget.isAmharic
+                                      ? (_selectedBook?['am'] ??
+                                            _selectedBook?['name'] ??
+                                            'መጽሐፍ ምረጥ')
+                                      : (_selectedBook?['name'] ??
+                                            _selectedBook?['en'] ??
+                                            'Select Book'),
                                   maxLines: 1,
-                                  softWrap: false,
+                                  overflow: TextOverflow.ellipsis,
                                   style: TextStyle(
-                                    color: theme.colorScheme.primary,
-                                    fontSize: 12,
+                                    color: theme.colorScheme.onSurface,
+                                    fontSize: 16,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
                               ),
-                              const SizedBox(width: 2),
                               Icon(
                                 Icons.arrow_drop_down,
                                 color: theme.colorScheme.primary,
-                                size: 16,
                               ),
                             ],
                           ),
                         ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-            ),
-
-            // Selection Header (Book & Chapter Picker)
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                horizontal: 16.0,
-                vertical: 4.0,
-              ),
-              child: Row(
-                children: [
-                  Expanded(
-                    child: GestureDetector(
-                      onTap: _showBookAndChapterPicker,
+                    const SizedBox(width: 10),
+                    GestureDetector(
+                      onTap: () {
+                        if (_selectedBook != null) {
+                          BibleDatabaseHelper.instance
+                              .getChaptersForBook(_selectedBook!['id'])
+                              .then(
+                                (chapters) =>
+                                    _showChapterGrid(_selectedBook!, chapters),
+                              );
+                        }
+                      },
                       child: Container(
                         padding: const EdgeInsets.symmetric(
                           horizontal: 16,
@@ -1274,428 +1326,375 @@ class _UserBibleState extends State<UserBible> {
                           ),
                           boxShadow: [
                             BoxShadow(
-                              color: theme.colorScheme.shadow.withAlpha(12),
+                              color: Colors.black.withAlpha(8),
                               blurRadius: 6,
                               offset: const Offset(0, 2),
                             ),
                           ],
                         ),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: Text(
-                                widget.isAmharic
-                                    ? (_selectedBook?['am'] ??
-                                    _selectedBook?['name'] ??
-                                    'መጽሐፍ ምረጥ')
-                                    : (_selectedBook?['name'] ??
-                                    _selectedBook?['en'] ??
-                                    'Select Book'),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                                style: TextStyle(
-                                  color: theme.colorScheme.onSurface,
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                            ),
-                            Icon(
-                              Icons.arrow_drop_down,
-                              color: theme.colorScheme.primary,
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 10),
-                  GestureDetector(
-                    onTap: () {
-                      if (_selectedBook != null) {
-                        BibleDatabaseHelper.instance
-                            .getChaptersForBook(_selectedBook!['id'])
-                            .then(
-                              (chapters) =>
-                              _showChapterGrid(_selectedBook!, chapters),
-                        );
-                      }
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 12,
-                      ),
-                      decoration: BoxDecoration(
-                        color: theme.colorScheme.surfaceContainerHigh,
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                          color: theme.colorScheme.outlineVariant,
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withAlpha(8),
-                            blurRadius: 6,
-                            offset: const Offset(0, 2),
-                          ),
-                        ],
-                      ),
-                      child: Text(
-                        widget.isAmharic
-                            ? 'ምዕራፍ $_selectedChapter'
-                            : 'Ch. $_selectedChapter',
-                        style: TextStyle(
-                          color: theme.colorScheme.primary,
-                          fontWeight: FontWeight.bold,
-                          fontSize: 16,
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 12),
-
-            // Scripture Reader
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: Stack(
-                  children: [
-                    Container(
-                      decoration: BoxDecoration(
-                        color: theme.colorScheme.surfaceContainerHigh,
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(
-                          color: theme.colorScheme.outlineVariant,
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: theme.colorScheme.shadow.withAlpha(12),
-                            blurRadius: 10,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.translucent,
-                        onTap: () {
-                          if (_selectedVerseNumbers.isNotEmpty) {
-                            setState(() => _selectedVerseNumbers.clear());
-                          }
-                        },
-                        child: NotificationListener<ScrollNotification>(
-                          onNotification: (notification) {
-                            if (notification is ScrollUpdateNotification &&
-                                _selectedVerseNumbers.isNotEmpty &&
-                                _selectedVerseNumbers.length <= 1) {
-                              setState(() => _selectedVerseNumbers.clear());
-                            }
-                            return false;
-                          },
-                          child: _isLoading
-                              ? Center(
-                                  child: CircularProgressIndicator(
-                                    color: theme.colorScheme.primary,
-                                  ),
-                                )
-                              : _verses.isEmpty
-                                  ? Center(
-                                      child: Text(
-                                        widget.isAmharic
-                                            ? 'ምንም ጥቅስ አልተገኘም።'
-                                            : 'No verses found in database.',
-                                        style: TextStyle(
-                                          color: theme.colorScheme.onSurfaceVariant,
-                                        ),
-                                      ),
-                                    )
-                                  : ListView.separated(
-                                      controller: _verseScrollController,
-                                      padding: EdgeInsets.fromLTRB(
-                                        20,
-                                        20,
-                                        20,
-                                        _selectedVerseNumbers.isNotEmpty
-                                            ? 240
-                                            : 20,
-                                      ),
-                                      physics: const BouncingScrollPhysics(),
-                                      itemCount: _verses.length,
-                                      separatorBuilder: (context, index) =>
-                                          Divider(
-                                        color: theme.colorScheme.outlineVariant
-                                            .withAlpha(128),
-                                        height: 24,
-                                      ),
-                                      itemBuilder: (context, index) {
-                                        final verse = _verses[index];
-                                        final isSelected = _selectedVerseNumbers
-                                            .contains(verse.verse);
-                                        final highlightKey =
-                                            _verseHighlights[verse.verse];
-                                        final highlightTint =
-                                            VerseHighlightPalette.tint(
-                                              context,
-                                              highlightKey,
-                                            );
-                                        final isHighlighted =
-                                            _highlightedVerseNumbers
-                                                .contains(verse.verse);
-                                        final isBookmarked =
-                                            _bookmarkedVerseNumbers
-                                                .contains(verse.verse);
-                                        final verseNotes =
-                                            _notesForVerse(verse.verse);
-                                        final l10n =
-                                            AppLocalizations.of(context);
-
-                                        return GestureDetector(
-                                          onTap: () {
-                                            setState(() {
-                                              if (_selectedVerseNumbers
-                                                  .contains(verse.verse)) {
-                                                _selectedVerseNumbers
-                                                    .remove(verse.verse);
-                                              } else {
-                                                _selectedVerseNumbers
-                                                    .add(verse.verse);
-                                              }
-                                            });
-                                          },
-                                          child: AnimatedContainer(
-                                            key: isHighlighted
-                                                ? ValueKey(
-                                                    'bible-verse-highlight-${verse.verse}')
-                                                : null,
-                                            duration: const Duration(
-                                                milliseconds: 280),
-                                            decoration: BoxDecoration(
-                                              color: isHighlighted
-                                                  ? theme.colorScheme
-                                                      .secondaryContainer
-                                                  : Colors.transparent,
-                                              borderRadius:
-                                                  BorderRadius.circular(10),
-                                              border: isSelected
-                                                  ? Border.all(
-                                                      color: theme
-                                                          .colorScheme.primary
-                                                          .withAlpha(120),
-                                                      width: 1.5,
-                                                    )
-                                                  : null,
-                                            ),
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 8,
-                                              vertical: 6,
-                                            ),
-                                            child: Row(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                Padding(
-                                                  padding: const EdgeInsets.only(
-                                                    top: 3,
-                                                  ),
-                                                  child: Row(
-                                                    mainAxisSize:
-                                                        MainAxisSize.min,
-                                                    children: [
-                                                      Text(
-                                                        '${verse.verse}',
-                                                        style: TextStyle(
-                                                          fontFamily:
-                                                              'Georgia',
-                                                          fontSize: 14,
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          color: theme
-                                                              .colorScheme
-                                                              .secondary,
-                                                        ),
-                                                      ),
-                                                      if (isBookmarked)
-                                                        Tooltip(
-                                                          message: l10n
-                                                              .bibleBookmarkedVerse,
-                                                          child: Padding(
-                                                            padding:
-                                                                const EdgeInsets
-                                                                    .only(
-                                                              left: 3,
-                                                            ),
-                                                            child: Icon(
-                                                              Icons
-                                                                  .bookmark_rounded,
-                                                              key: ValueKey(
-                                                                'bible-verse-bookmark-${verse.verse}',
-                                                              ),
-                                                              size: 13,
-                                                              color: theme
-                                                                  .colorScheme
-                                                                  .secondary
-                                                                  .withValues(
-                                                                    alpha: 0.85,
-                                                                  ),
-                                                            ),
-                                                          ),
-                                                        ),
-                                                    ],
-                                                  ),
-                                                ),
-                                                const SizedBox(width: 8),
-                                                Expanded(
-                                                  child: Container(
-                                                    key: highlightKey != null
-                                                        ? ValueKey(
-                                                            'bible-verse-tint-${verse.verse}',
-                                                          )
-                                                        : null,
-                                                    padding:
-                                                        const EdgeInsets.symmetric(
-                                                          horizontal: 3,
-                                                          vertical: 2,
-                                                        ),
-                                                    decoration: BoxDecoration(
-                                                      color: highlightKey !=
-                                                              null
-                                                          ? highlightTint
-                                                          : null,
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                            8,
-                                                          ),
-                                                    ),
-                                                    child: Text.rich(
-                                                      TextSpan(
-                                                        children:
-                                                            _buildVerseSpans(
-                                                              verse.getText(
-                                                                widget
-                                                                    .isAmharic,
-                                                              ),
-                                                              theme,
-                                                            ),
-                                                      ),
-                                                      style: TextStyle(
-                                                        fontFamily: 'Georgia',
-                                                        fontSize: 17,
-                                                        height: 1.6,
-                                                        color: theme
-                                                            .colorScheme
-                                                            .onSurface,
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-                                                if (verseNotes.isNotEmpty)
-                                                  Semantics(
-                                                    label: l10n
-                                                        .bibleVerseHasNote,
-                                                    button: true,
-                                                    child: InkWell(
-                                                      key: ValueKey(
-                                                        'bible-verse-note-${verse.verse}',
-                                                      ),
-                                                      onTap: () =>
-                                                          _openVerseNotes(
-                                                        verse,
-                                                      ),
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                        8,
-                                                      ),
-                                                      child: Padding(
-                                                        padding:
-                                                            const EdgeInsets
-                                                                .symmetric(
-                                                          horizontal: 4,
-                                                          vertical: 4,
-                                                        ),
-                                                        child: Row(
-                                                          mainAxisSize:
-                                                              MainAxisSize.min,
-                                                          children: [
-                                                            Icon(
-                                                              Icons
-                                                                  .sticky_note_2_rounded,
-                                                              size: 15,
-                                                              color: theme
-                                                                  .colorScheme
-                                                                  .primary,
-                                                            ),
-                                                            const SizedBox(
-                                                              width: 3,
-                                                            ),
-                                                            Text(
-                                                              '${verseNotes.length}',
-                                                              style: TextStyle(
-                                                                fontSize: 11,
-                                                                color: theme
-                                                                    .colorScheme
-                                                                    .primary,
-                                                                fontWeight:
-                                                                    FontWeight
-                                                                        .w600,
-                                                              ),
-                                                            ),
-                                                          ],
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ),
-                                              ],
-                                            ),
-                                          ),
-                                        );
-                                      },
-                                    ),
-                        ),
-                      ),
-                    ),
-
-                    // Floating Action Panel for Selected Verses
-                    if (_selectedVerseNumbers.isNotEmpty)
-                      Positioned(
-                        left: 12,
-                        right: 12,
-                        bottom: 12,
-                        child: SafeArea(
-                          top: false,
-                          child: Center(
-                            child: ConstrainedBox(
-                              constraints: const BoxConstraints(maxWidth: 420),
-                              child: BibleVerseActionPanel(
-                                reference: _buildSelectionReference(),
-                                translation: _currentTranslation,
-                                selectedVerses: _selectedVerseNumbers,
-                                verseHighlights: _verseHighlights,
-                                onApplyColor: _applyHighlightColor,
-                                onRemoveColor: _removeHighlightColor,
-                                onClose: () => setState(
-                                  () => _selectedVerseNumbers.clear(),
-                                ),
-                                onNote: _openVerseNoteEditor,
-                                onSave: _saveVersesToBookmarks,
-                                onCopy: _copyVerses,
-                                onShare: _shareVerses,
-                              ),
-                            ),
+                        child: Text(
+                          widget.isAmharic
+                              ? 'ምዕራፍ $_selectedChapter'
+                              : 'Ch. $_selectedChapter',
+                          style: TextStyle(
+                            color: theme.colorScheme.primary,
+                            fontWeight: FontWeight.bold,
+                            fontSize: 16,
                           ),
                         ),
                       ),
+                    ),
                   ],
                 ),
               ),
-            ),
-            const SizedBox(height: 16),
-          ],
+
+              const SizedBox(height: 12),
+
+              // Scripture Reader
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                  child: Stack(
+                    children: [
+                      Container(
+                        decoration: BoxDecoration(
+                          color: theme.colorScheme.surfaceContainerHigh,
+                          borderRadius: BorderRadius.circular(20),
+                          border: Border.all(
+                            color: theme.colorScheme.outlineVariant,
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: theme.colorScheme.shadow.withAlpha(12),
+                              blurRadius: 10,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
+                        ),
+                        child: GestureDetector(
+                          behavior: HitTestBehavior.translucent,
+                          onTap: () {
+                            if (_selectedVerseNumbers.isNotEmpty) {
+                              setState(() => _selectedVerseNumbers.clear());
+                            }
+                          },
+                          child: NotificationListener<ScrollNotification>(
+                            onNotification: (notification) {
+                              if (notification is ScrollUpdateNotification &&
+                                  _selectedVerseNumbers.isNotEmpty &&
+                                  _selectedVerseNumbers.length <= 1) {
+                                setState(() => _selectedVerseNumbers.clear());
+                              }
+                              return false;
+                            },
+                            child: _isLoading
+                                ? Center(
+                                    child: CircularProgressIndicator(
+                                      color: theme.colorScheme.primary,
+                                    ),
+                                  )
+                                : _verses.isEmpty
+                                ? Center(
+                                    child: Text(
+                                      widget.isAmharic
+                                          ? 'ምንም ጥቅስ አልተገኘም።'
+                                          : 'No verses found in database.',
+                                      style: TextStyle(
+                                        color:
+                                            theme.colorScheme.onSurfaceVariant,
+                                      ),
+                                    ),
+                                  )
+                                : ListView.separated(
+                                    controller: _verseScrollController,
+                                    padding: EdgeInsets.fromLTRB(
+                                      20,
+                                      20,
+                                      20,
+                                      _selectedVerseNumbers.isNotEmpty
+                                          ? 240
+                                          : 20,
+                                    ),
+                                    physics: const BouncingScrollPhysics(),
+                                    itemCount: _verses.length,
+                                    separatorBuilder: (context, index) =>
+                                        Divider(
+                                          color: theme
+                                              .colorScheme
+                                              .outlineVariant
+                                              .withAlpha(128),
+                                          height: 24,
+                                        ),
+                                    itemBuilder: (context, index) {
+                                      final verse = _verses[index];
+                                      final isSelected = _selectedVerseNumbers
+                                          .contains(verse.verse);
+                                      final highlightKey =
+                                          _verseHighlights[verse.verse];
+                                      final highlightTint =
+                                          VerseHighlightPalette.tint(
+                                            context,
+                                            highlightKey,
+                                          );
+                                      final isHighlighted =
+                                          _highlightedVerseNumbers.contains(
+                                            verse.verse,
+                                          );
+                                      final isBookmarked =
+                                          _bookmarkedVerseNumbers.contains(
+                                            verse.verse,
+                                          );
+                                      final verseNotes = _notesForVerse(
+                                        verse.verse,
+                                      );
+                                      final l10n = AppLocalizations.of(context);
+
+                                      return GestureDetector(
+                                        onTap: () {
+                                          setState(() {
+                                            if (_selectedVerseNumbers.contains(
+                                              verse.verse,
+                                            )) {
+                                              _selectedVerseNumbers.remove(
+                                                verse.verse,
+                                              );
+                                            } else {
+                                              _selectedVerseNumbers.add(
+                                                verse.verse,
+                                              );
+                                            }
+                                          });
+                                        },
+                                        child: AnimatedContainer(
+                                          key: isHighlighted
+                                              ? ValueKey(
+                                                  'bible-verse-highlight-${verse.verse}',
+                                                )
+                                              : null,
+                                          duration: const Duration(
+                                            milliseconds: 280,
+                                          ),
+                                          decoration: BoxDecoration(
+                                            color: isHighlighted
+                                                ? theme
+                                                      .colorScheme
+                                                      .secondaryContainer
+                                                : Colors.transparent,
+                                            borderRadius: BorderRadius.circular(
+                                              10,
+                                            ),
+                                            border: isSelected
+                                                ? Border.all(
+                                                    color: theme
+                                                        .colorScheme
+                                                        .primary
+                                                        .withAlpha(120),
+                                                    width: 1.5,
+                                                  )
+                                                : null,
+                                          ),
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 8,
+                                            vertical: 6,
+                                          ),
+                                          child: Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Padding(
+                                                padding: const EdgeInsets.only(
+                                                  top: 3,
+                                                ),
+                                                child: Row(
+                                                  mainAxisSize:
+                                                      MainAxisSize.min,
+                                                  children: [
+                                                    Text(
+                                                      '${verse.verse}',
+                                                      style: TextStyle(
+                                                        fontFamily: 'Georgia',
+                                                        fontSize: 14,
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        color: theme
+                                                            .colorScheme
+                                                            .secondary,
+                                                      ),
+                                                    ),
+                                                    if (isBookmarked)
+                                                      Tooltip(
+                                                        message: l10n
+                                                            .bibleBookmarkedVerse,
+                                                        child: Padding(
+                                                          padding:
+                                                              const EdgeInsets.only(
+                                                                left: 3,
+                                                              ),
+                                                          child: Icon(
+                                                            Icons
+                                                                .bookmark_rounded,
+                                                            key: ValueKey(
+                                                              'bible-verse-bookmark-${verse.verse}',
+                                                            ),
+                                                            size: 13,
+                                                            color: theme
+                                                                .colorScheme
+                                                                .secondary
+                                                                .withValues(
+                                                                  alpha: 0.85,
+                                                                ),
+                                                          ),
+                                                        ),
+                                                      ),
+                                                  ],
+                                                ),
+                                              ),
+                                              const SizedBox(width: 8),
+                                              Expanded(
+                                                child: Container(
+                                                  key: highlightKey != null
+                                                      ? ValueKey(
+                                                          'bible-verse-tint-${verse.verse}',
+                                                        )
+                                                      : null,
+                                                  padding:
+                                                      const EdgeInsets.symmetric(
+                                                        horizontal: 3,
+                                                        vertical: 2,
+                                                      ),
+                                                  decoration: BoxDecoration(
+                                                    color: highlightKey != null
+                                                        ? highlightTint
+                                                        : null,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                          8,
+                                                        ),
+                                                  ),
+                                                  child: Text.rich(
+                                                    TextSpan(
+                                                      children:
+                                                          _buildVerseSpans(
+                                                            verse.getText(
+                                                              widget.isAmharic,
+                                                            ),
+                                                            theme,
+                                                          ),
+                                                    ),
+                                                    style: TextStyle(
+                                                      fontFamily: 'Georgia',
+                                                      fontSize: 17,
+                                                      height: 1.6,
+                                                      color: theme
+                                                          .colorScheme
+                                                          .onSurface,
+                                                    ),
+                                                  ),
+                                                ),
+                                              ),
+                                              if (verseNotes.isNotEmpty)
+                                                Semantics(
+                                                  label: l10n.bibleVerseHasNote,
+                                                  button: true,
+                                                  child: InkWell(
+                                                    key: ValueKey(
+                                                      'bible-verse-note-${verse.verse}',
+                                                    ),
+                                                    onTap: () =>
+                                                        _openVerseNotes(verse),
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                          8,
+                                                        ),
+                                                    child: Padding(
+                                                      padding:
+                                                          const EdgeInsets.symmetric(
+                                                            horizontal: 4,
+                                                            vertical: 4,
+                                                          ),
+                                                      child: Row(
+                                                        mainAxisSize:
+                                                            MainAxisSize.min,
+                                                        children: [
+                                                          Icon(
+                                                            Icons
+                                                                .sticky_note_2_rounded,
+                                                            size: 15,
+                                                            color: theme
+                                                                .colorScheme
+                                                                .primary,
+                                                          ),
+                                                          const SizedBox(
+                                                            width: 3,
+                                                          ),
+                                                          Text(
+                                                            '${verseNotes.length}',
+                                                            style: TextStyle(
+                                                              fontSize: 11,
+                                                              color: theme
+                                                                  .colorScheme
+                                                                  .primary,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w600,
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                    ),
+                                                  ),
+                                                ),
+                                            ],
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                  ),
+                          ),
+                        ),
+                      ),
+
+                      // Floating Action Panel for Selected Verses
+                      if (_selectedVerseNumbers.isNotEmpty)
+                        Positioned(
+                          left: 12,
+                          right: 12,
+                          bottom: 12,
+                          child: SafeArea(
+                            top: false,
+                            child: Center(
+                              child: ConstrainedBox(
+                                constraints: const BoxConstraints(
+                                  maxWidth: 420,
+                                ),
+                                child: BibleVerseActionPanel(
+                                  reference: _buildSelectionReference(),
+                                  translation: _currentTranslation,
+                                  selectedVerses: _selectedVerseNumbers,
+                                  verseHighlights: _verseHighlights,
+                                  onApplyColor: _applyHighlightColor,
+                                  onRemoveColor: _removeHighlightColor,
+                                  onClose: () => setState(
+                                    () => _selectedVerseNumbers.clear(),
+                                  ),
+                                  onNote: _openVerseNoteEditor,
+                                  onSave: _saveVersesToBookmarks,
+                                  onCopy: _copyVerses,
+                                  onShare: _shareVerses,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 16),
+            ],
+          ),
         ),
       ),
-    ),
-  );
-}
+    );
+  }
 }

@@ -48,7 +48,8 @@ class AppNavigationDrawer extends StatelessWidget {
                       children: [
                         CircleAvatar(
                           radius: 26,
-                          backgroundColor: theme.colorScheme.surfaceContainerHigh,
+                          backgroundColor:
+                              theme.colorScheme.surfaceContainerHigh,
                           child: Icon(
                             Icons.church_rounded,
                             color: AppColors.of(context).goldDecorative,
@@ -59,14 +60,19 @@ class AppNavigationDrawer extends StatelessWidget {
                         IconButton(
                           tooltip: isAmharic ? 'ጭብጥ ቀይር' : 'Toggle Theme',
                           style: IconButton.styleFrom(
-                            backgroundColor: theme.colorScheme.surfaceContainerHigh,
+                            backgroundColor:
+                                theme.colorScheme.surfaceContainerHigh,
                           ),
                           icon: AnimatedSwitcher(
                             duration: const Duration(milliseconds: 300),
-                            transitionBuilder: (child, anim) => RotationTransition(
-                              turns: anim,
-                              child: ScaleTransition(scale: anim, child: child),
-                            ),
+                            transitionBuilder: (child, anim) =>
+                                RotationTransition(
+                                  turns: anim,
+                                  child: ScaleTransition(
+                                    scale: anim,
+                                    child: child,
+                                  ),
+                                ),
                             child: Icon(
                               isDarkMode
                                   ? Icons.wb_sunny_rounded
@@ -82,9 +88,7 @@ class AppNavigationDrawer extends StatelessWidget {
                     ),
                     const SizedBox(height: 16),
                     Text(
-                      isAmharic
-                          ? 'ካቶሊካዊ የጸሎት ማዕከል'
-                          : 'Catholic Devotional Hub',
+                      isAmharic ? 'ካቶሊካዊ የጸሎት ማዕከል' : 'Catholic Devotional Hub',
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontFamily: 'Serif',
                         fontWeight: FontWeight.bold,
@@ -107,7 +111,10 @@ class AppNavigationDrawer extends StatelessWidget {
               // ── DRAWER NAVIGATION MENU ──
               Expanded(
                 child: ListView(
-                  padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 8),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 8,
+                    horizontal: 8,
+                  ),
                   children: [
                     _buildSectionHeader(
                       context,
@@ -176,8 +183,9 @@ class AppNavigationDrawer extends StatelessWidget {
                         color: theme.colorScheme.surfaceContainerHigh,
                         borderRadius: BorderRadius.circular(14),
                         border: Border.all(
-                          color: theme.colorScheme.outlineVariant
-                              .withValues(alpha: 0.5),
+                          color: theme.colorScheme.outlineVariant.withValues(
+                            alpha: 0.5,
+                          ),
                         ),
                       ),
                       child: Padding(
@@ -198,9 +206,7 @@ class AppNavigationDrawer extends StatelessWidget {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    isAmharic
-                                        ? 'የመተግበሪያ ቋንቋ'
-                                        : 'App Language',
+                                    isAmharic ? 'የመተግበሪያ ቋንቋ' : 'App Language',
                                     style: TextStyle(
                                       fontWeight: FontWeight.bold,
                                       fontSize: 13,
@@ -208,9 +214,7 @@ class AppNavigationDrawer extends StatelessWidget {
                                     ),
                                   ),
                                   Text(
-                                    isAmharic
-                                        ? 'አማርኛ (ኢትዮጵያ)'
-                                        : 'English (US)',
+                                    isAmharic ? 'አማርኛ (ኢትዮጵያ)' : 'English (US)',
                                     style: TextStyle(
                                       fontSize: 11,
                                       color: theme.colorScheme.onSurfaceVariant,
@@ -223,11 +227,13 @@ class AppNavigationDrawer extends StatelessWidget {
                             Container(
                               padding: const EdgeInsets.all(2),
                               decoration: BoxDecoration(
-                                color: theme.colorScheme.surfaceContainerHighest,
+                                color:
+                                    theme.colorScheme.surfaceContainerHighest,
                                 borderRadius: BorderRadius.circular(20),
                                 border: Border.all(
-                                  color: theme.colorScheme.outline
-                                      .withValues(alpha: 0.2),
+                                  color: theme.colorScheme.outline.withValues(
+                                    alpha: 0.2,
+                                  ),
                                 ),
                               ),
                               child: Row(
@@ -343,19 +349,17 @@ class AppNavigationDrawer extends StatelessWidget {
   }
 
   Widget _buildDrawerTile(
-      BuildContext context, {
-        required IconData icon,
-        required String title,
-        Widget? trailing,
-        required VoidCallback onTap,
-      }) {
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    Widget? trailing,
+    required VoidCallback onTap,
+  }) {
     final theme = Theme.of(context);
 
     return ListTile(
       dense: true,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(12),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
       leading: Icon(icon, color: theme.colorScheme.onSurfaceVariant, size: 22),
       title: Text(
         title,

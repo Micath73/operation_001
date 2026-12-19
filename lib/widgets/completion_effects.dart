@@ -60,10 +60,16 @@ class DrawnCheckBadge extends StatelessWidget {
     return AnimatedBuilder(
       animation: progress,
       builder: (context, _) {
-        final circleT = Interval(0.0, 0.55, curve: Curves.easeOutCubic)
-            .transform(progress.value);
-        final checkT = Interval(0.55, 0.85, curve: Curves.elasticOut)
-            .transform(progress.value);
+        final circleT = Interval(
+          0.0,
+          0.55,
+          curve: Curves.easeOutCubic,
+        ).transform(progress.value);
+        final checkT = Interval(
+          0.55,
+          0.85,
+          curve: Curves.elasticOut,
+        ).transform(progress.value);
 
         return CustomPaint(
           size: Size(size, size),
@@ -124,18 +130,12 @@ class _BadgePainter extends CustomPainter {
       if (checkProgress <= 0.5) {
         final t = checkProgress / 0.5;
         path.moveTo(p1.dx, p1.dy);
-        path.lineTo(
-          p1.dx + (p2.dx - p1.dx) * t,
-          p1.dy + (p2.dy - p1.dy) * t,
-        );
+        path.lineTo(p1.dx + (p2.dx - p1.dx) * t, p1.dy + (p2.dy - p1.dy) * t);
       } else {
         final t = (checkProgress - 0.5) / 0.5;
         path.moveTo(p1.dx, p1.dy);
         path.lineTo(p2.dx, p2.dy);
-        path.lineTo(
-          p2.dx + (p3.dx - p2.dx) * t,
-          p2.dy + (p3.dy - p2.dy) * t,
-        );
+        path.lineTo(p2.dx + (p3.dx - p2.dx) * t, p2.dy + (p3.dy - p2.dy) * t);
       }
       canvas.drawPath(path, checkPaint);
     }
@@ -204,11 +204,11 @@ class _Particle {
   double alpha;
 
   _Particle(math.Random rng)
-      : x = rng.nextDouble(),
-        y = rng.nextDouble(),
-        speed = 0.05 + rng.nextDouble() * 0.1,
-        radius = 1.5 + rng.nextDouble() * 2.5,
-        alpha = 0.2 + rng.nextDouble() * 0.4;
+    : x = rng.nextDouble(),
+      y = rng.nextDouble(),
+      speed = 0.05 + rng.nextDouble() * 0.1,
+      radius = 1.5 + rng.nextDouble() * 2.5,
+      alpha = 0.2 + rng.nextDouble() * 0.4;
 }
 
 class _IncensePainter extends CustomPainter {
@@ -262,8 +262,11 @@ class CountUpText extends StatelessWidget {
     return AnimatedBuilder(
       animation: animation,
       builder: (context, _) {
-        final t = Interval(start, end, curve: Curves.easeOutCubic)
-            .transform(animation.value);
+        final t = Interval(
+          start,
+          end,
+          curve: Curves.easeOutCubic,
+        ).transform(animation.value);
         final val = (from + (to - from) * t).round();
         return Text('$val', style: style);
       },

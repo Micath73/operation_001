@@ -7,7 +7,7 @@ class NotificationService {
   static final NotificationService instance = NotificationService._internal();
 
   final FlutterLocalNotificationsPlugin _notificationsPlugin =
-  FlutterLocalNotificationsPlugin();
+      FlutterLocalNotificationsPlugin();
 
   bool _isInitialized = false;
 
@@ -18,8 +18,9 @@ class NotificationService {
 
     tz.initializeTimeZones();
 
-    const androidSettings =
-    AndroidInitializationSettings('@mipmap/ic_launcher');
+    const androidSettings = AndroidInitializationSettings(
+      '@mipmap/ic_launcher',
+    );
     const iosSettings = DarwinInitializationSettings(
       requestAlertPermission: false,
       requestBadgePermission: false,
@@ -42,16 +43,18 @@ class NotificationService {
   }
 
   Future<bool> requestPermissions() async {
-    final androidImplementation =
-    _notificationsPlugin.resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin>();
+    final androidImplementation = _notificationsPlugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >();
 
-    final bool? androidGranted =
-    await androidImplementation?.requestNotificationsPermission();
+    final bool? androidGranted = await androidImplementation
+        ?.requestNotificationsPermission();
 
-    final iosImplementation =
-    _notificationsPlugin.resolvePlatformSpecificImplementation<
-        IOSFlutterLocalNotificationsPlugin>();
+    final iosImplementation = _notificationsPlugin
+        .resolvePlatformSpecificImplementation<
+          IOSFlutterLocalNotificationsPlugin
+        >();
 
     final bool? iosGranted = await iosImplementation?.requestPermissions(
       alert: true,
@@ -77,7 +80,7 @@ class NotificationService {
       'catholic_prayer_reminders',
       'Prayer Reminders',
       channelDescription:
-      'Daily alerts for Angelus, Hour of Mercy, and Holy Rosary',
+          'Daily alerts for Angelus, Hour of Mercy, and Holy Rosary',
       importance: Importance.high,
       priority: Priority.high,
       icon: '@mipmap/ic_launcher',
@@ -101,7 +104,7 @@ class NotificationService {
       notificationDetails,
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
       uiLocalNotificationDateInterpretation:
-      UILocalNotificationDateInterpretation.absoluteTime,
+          UILocalNotificationDateInterpretation.absoluteTime,
       matchDateTimeComponents: DateTimeComponents.time, // Repeats daily!
       payload: payloadTarget,
     );
@@ -117,8 +120,14 @@ class NotificationService {
 
   tz.TZDateTime _nextInstanceOfTime(int hour, int minute) {
     final tz.TZDateTime now = tz.TZDateTime.now(tz.local);
-    tz.TZDateTime scheduledDate =
-    tz.TZDateTime(tz.local, now.year, now.month, now.day, hour, minute);
+    tz.TZDateTime scheduledDate = tz.TZDateTime(
+      tz.local,
+      now.year,
+      now.month,
+      now.day,
+      hour,
+      minute,
+    );
 
     if (scheduledDate.isBefore(now)) {
       scheduledDate = scheduledDate.add(const Duration(days: 1));
@@ -135,7 +144,8 @@ class NotificationService {
     await scheduleDailyReminder(
       id: 101,
       title: '🔔 Morning Angelus',
-      body: 'The Angel of the Lord declared unto Mary. Pause and begin your day with God.',
+      body:
+          'The Angel of the Lord declared unto Mary. Pause and begin your day with God.',
       hour: 6,
       minute: 0,
       payloadTarget: 'Angelus',
@@ -155,7 +165,8 @@ class NotificationService {
     await scheduleDailyReminder(
       id: 103,
       title: '🩸 The Hour of Mercy (3:00 PM)',
-      body: 'At this hour, Christ breathed His last on the Cross. Pray the Divine Mercy Chaplet.',
+      body:
+          'At this hour, Christ breathed His last on the Cross. Pray the Divine Mercy Chaplet.',
       hour: 15,
       minute: 0,
       payloadTarget: 'Divine Mercy Chaplet',
@@ -165,7 +176,8 @@ class NotificationService {
     await scheduleDailyReminder(
       id: 104,
       title: '📿 Evening Rosary & Rest',
-      body: 'Close your day in peace. Reflect on the Sacred Mysteries of the Rosary.',
+      body:
+          'Close your day in peace. Reflect on the Sacred Mysteries of the Rosary.',
       hour: 20,
       minute: 30,
       payloadTarget: 'Rosary',

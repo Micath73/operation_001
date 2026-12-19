@@ -39,25 +39,29 @@ class SaintModel {
   factory SaintModel.fromJson(Map<String, dynamic> json) {
     return SaintModel(
       id: json['id'] as String? ?? '',
-      name: json['name'] as String? ?? json['title'] as String? ?? 'Unknown Saint',
+      name:
+          json['name'] as String? ??
+          json['title'] as String? ??
+          'Unknown Saint',
       feastDate: json['feastDate'] as String? ?? '01-01',
       isPrimary: json['isPrimary'] as bool? ?? false,
       isSolemnity: json['isSolemnity'] as bool? ?? false,
       liturgicalRank: json['liturgicalRank'] as String? ?? 'optional-memorial',
-      imagePath: json['imagePath'] as String? ?? 'assets/saints/placeholder.jpg',
+      imagePath:
+          json['imagePath'] as String? ?? 'assets/saints/placeholder.jpg',
       shortBio: json['shortBio'] as String? ?? '',
       fullStory: json['fullStory'] as String? ?? '',
-      patronage: (json['patronage'] as List<dynamic>?)
-          ?.map((e) => e.toString())
-          .toList() ??
+      patronage:
+          (json['patronage'] as List<dynamic>?)
+              ?.map((e) => e.toString())
+              .toList() ??
           const [],
       quote: json['quote'] as String?,
       birthYear: json['birthYear'] as int?,
       deathYear: json['deathYear'] as int?,
       canonizationYear: json['canonizationYear'] as int?,
-      tags: (json['tags'] as List<dynamic>?)
-          ?.map((e) => e.toString())
-          .toList() ??
+      tags:
+          (json['tags'] as List<dynamic>?)?.map((e) => e.toString()).toList() ??
           const [],
     );
   }
@@ -85,10 +89,7 @@ class DailySaintsEntry {
   final String feastDate;
   final List<SaintModel> saints;
 
-  const DailySaintsEntry({
-    required this.feastDate,
-    required this.saints,
-  });
+  const DailySaintsEntry({required this.feastDate, required this.saints});
 
   factory DailySaintsEntry.fromJson(Map<String, dynamic> json) {
     final rawSaints = json['saints'] as List<dynamic>? ?? const [];
@@ -101,7 +102,8 @@ class DailySaintsEntry {
       final fixed = <SaintModel>[];
       var assigned = false;
       for (final s in saints) {
-        final shouldBePrimary = !assigned && (primaryCount == 0 ? s == saints.first : s.isPrimary);
+        final shouldBePrimary =
+            !assigned && (primaryCount == 0 ? s == saints.first : s.isPrimary);
         fixed.add(s.copyWith(isPrimary: shouldBePrimary));
         if (shouldBePrimary) assigned = true;
       }
@@ -112,12 +114,15 @@ class DailySaintsEntry {
     }
 
     return DailySaintsEntry(
-      feastDate: json['feastDate'] as String? ?? (saints.isNotEmpty ? saints.first.feastDate : '01-01'),
+      feastDate:
+          json['feastDate'] as String? ??
+          (saints.isNotEmpty ? saints.first.feastDate : '01-01'),
       saints: saints,
     );
   }
 
-  SaintModel get primary => saints.firstWhere((s) => s.isPrimary, orElse: () => saints.first);
+  SaintModel get primary =>
+      saints.firstWhere((s) => s.isPrimary, orElse: () => saints.first);
   List<SaintModel> get secondary => saints.where((s) => !s.isPrimary).toList();
   bool get hasMultiple => saints.length > 1;
 }

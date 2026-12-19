@@ -54,8 +54,9 @@ class _ChapletScreenState extends State<ChapletScreen> {
                 child: ClipRect(
                   child: BackdropFilter(
                     filter: ImageFilter.blur(sigmaX: 12.0, sigmaY: 12.0),
-                    child:
-                    Container(color: Colors.black.withValues(alpha: 0.55)),
+                    child: Container(
+                      color: Colors.black.withValues(alpha: 0.55),
+                    ),
                   ),
                 ),
               ),
@@ -114,8 +115,9 @@ class _ChapletScreenState extends State<ChapletScreen> {
                             Container(
                               width: 40,
                               height: 1.5,
-                              color: theme.colorScheme.secondary
-                                  .withValues(alpha: 0.7),
+                              color: theme.colorScheme.secondary.withValues(
+                                alpha: 0.7,
+                              ),
                             ),
                             const SizedBox(height: 20),
 
@@ -128,15 +130,18 @@ class _ChapletScreenState extends State<ChapletScreen> {
                                     l10n.chapletQuote,
                                     textAlign: TextAlign.center,
                                     style: theme.textTheme.bodyMedium?.copyWith(
-                                      color: Colors.white.withValues(alpha: 0.9),
+                                      color: Colors.white.withValues(
+                                        alpha: 0.9,
+                                      ),
                                       fontStyle: FontStyle.italic,
                                       fontSize: 16,
                                       height: 1.5,
                                       shadows: [
                                         Shadow(
                                           blurRadius: 6,
-                                          color: Colors.black
-                                              .withValues(alpha: 0.7),
+                                          color: Colors.black.withValues(
+                                            alpha: 0.7,
+                                          ),
                                           offset: const Offset(1, 1),
                                         ),
                                       ],
@@ -164,8 +169,9 @@ class _ChapletScreenState extends State<ChapletScreen> {
                                   backgroundColor: theme.colorScheme.primary,
                                   foregroundColor: theme.colorScheme.onPrimary,
                                   elevation: 6,
-                                  padding:
-                                  const EdgeInsets.symmetric(vertical: 14),
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 14,
+                                  ),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(30),
                                   ),
@@ -174,30 +180,33 @@ class _ChapletScreenState extends State<ChapletScreen> {
                                   Navigator.push(
                                     context,
                                     PageRouteBuilder(
-                                      transitionDuration:
-                                      const Duration(milliseconds: 550),
-                                      reverseTransitionDuration:
-                                      const Duration(milliseconds: 400),
-                                      pageBuilder: (
-                                          context,
-                                          animation,
-                                          secondaryAnimation,
-                                          ) =>
-                                      const DivineMercyChaplet(),
-                                      transitionsBuilder: (
-                                          context,
-                                          animation,
-                                          secondaryAnimation,
-                                          child,
+                                      transitionDuration: const Duration(
+                                        milliseconds: 550,
+                                      ),
+                                      reverseTransitionDuration: const Duration(
+                                        milliseconds: 400,
+                                      ),
+                                      pageBuilder:
+                                          (
+                                            context,
+                                            animation,
+                                            secondaryAnimation,
+                                          ) => const DivineMercyChaplet(),
+                                      transitionsBuilder:
+                                          (
+                                            context,
+                                            animation,
+                                            secondaryAnimation,
+                                            child,
                                           ) {
-                                        return FadeTransition(
-                                          opacity: CurvedAnimation(
-                                            parent: animation,
-                                            curve: Curves.easeInOut,
-                                          ),
-                                          child: child,
-                                        );
-                                      },
+                                            return FadeTransition(
+                                              opacity: CurvedAnimation(
+                                                parent: animation,
+                                                curve: Curves.easeInOut,
+                                              ),
+                                              child: child,
+                                            );
+                                          },
                                     ),
                                   );
                                 },

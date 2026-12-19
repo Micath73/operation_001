@@ -249,5 +249,8 @@
           }
         },
         "bibleRemoveHighlight": "Remove highlight",
-        "bibleCloseSelection": "Close"
+        "bibleCloseSelection": "Close",
+        "readAction": "Read",
+        "tabSpiritual": "Spiritual",
+        "tabPrayers": "Prayers"
 }

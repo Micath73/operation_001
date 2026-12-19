@@ -82,46 +82,49 @@ void main() {
     await old.close();
   }
 
-  test('v8 to v9 migration adds bible_highlights without losing data', () async {
-    await createV8Database();
+  test(
+    'v8 to v9 migration adds bible_highlights without losing data',
+    () async {
+      await createV8Database();
 
-    expect(await DatabaseHelper.instance.getBibleHighlights('1', 1), isEmpty);
-    final quotes = await DatabaseHelper.instance.getFavoriteQuotes();
-    expect(quotes, hasLength(1));
-    final notes = await DatabaseHelper.instance.getLessonNotes();
-    expect(notes, hasLength(1));
-    expect(notes.single['title'], 'Kept title');
-    expect(notes.single['body'], 'Kept reflection');
+      expect(await DatabaseHelper.instance.getBibleHighlights('1', 1), isEmpty);
+      final quotes = await DatabaseHelper.instance.getFavoriteQuotes();
+      expect(quotes, hasLength(1));
+      final notes = await DatabaseHelper.instance.getLessonNotes();
+      expect(notes, hasLength(1));
+      expect(notes.single['title'], 'Kept title');
+      expect(notes.single['body'], 'Kept reflection');
 
-    await DatabaseHelper.instance.setBibleHighlights(
-      bookId: '1',
-      chapter: 1,
-      verses: [2, 3],
-      colorKey: 'gold',
-    );
-    expect(await DatabaseHelper.instance.getBibleHighlights('1', 1), {
-      2: 'gold',
-      3: 'gold',
-    });
+      await DatabaseHelper.instance.setBibleHighlights(
+        bookId: '1',
+        chapter: 1,
+        verses: [2, 3],
+        colorKey: 'gold',
+      );
+      expect(await DatabaseHelper.instance.getBibleHighlights('1', 1), {
+        2: 'gold',
+        3: 'gold',
+      });
 
-    // Overwrite a single verse and remove another.
-    await DatabaseHelper.instance.setBibleHighlights(
-      bookId: '1',
-      chapter: 1,
-      verses: [2],
-      colorKey: 'sage',
-    );
-    await DatabaseHelper.instance.removeBibleHighlights(
-      bookId: '1',
-      chapter: 1,
-      verses: [3],
-    );
-    expect(await DatabaseHelper.instance.getBibleHighlights('1', 1), {
-      2: 'sage',
-    });
+      // Overwrite a single verse and remove another.
+      await DatabaseHelper.instance.setBibleHighlights(
+        bookId: '1',
+        chapter: 1,
+        verses: [2],
+        colorKey: 'sage',
+      );
+      await DatabaseHelper.instance.removeBibleHighlights(
+        bookId: '1',
+        chapter: 1,
+        verses: [3],
+      );
+      expect(await DatabaseHelper.instance.getBibleHighlights('1', 1), {
+        2: 'sage',
+      });
 
-    // Different chapters/books stay independent.
-    expect(await DatabaseHelper.instance.getBibleHighlights('1', 2), isEmpty);
-    expect(await DatabaseHelper.instance.getBibleHighlights('2', 1), isEmpty);
-  });
+      // Different chapters/books stay independent.
+      expect(await DatabaseHelper.instance.getBibleHighlights('1', 2), isEmpty);
+      expect(await DatabaseHelper.instance.getBibleHighlights('2', 1), isEmpty);
+    },
+  );
 }

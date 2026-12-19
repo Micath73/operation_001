@@ -127,7 +127,9 @@ class _SavedQuotesScreenState extends State<SavedQuotesScreen> {
       context: context,
       builder: (context) => AlertDialog(
         title: const Text('Clear All Quotes'),
-        content: const Text('Are you sure you want to remove all saved quotes?'),
+        content: const Text(
+          'Are you sure you want to remove all saved quotes?',
+        ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, false),
@@ -187,7 +189,10 @@ class _SavedQuotesScreenState extends State<SavedQuotesScreen> {
                   segments: [
                     ButtonSegment<int>(
                       value: 0,
-                      icon: const Icon(Icons.bookmark_outline_rounded, size: 18),
+                      icon: const Icon(
+                        Icons.bookmark_outline_rounded,
+                        size: 18,
+                      ),
                       label: Text(l10n.bookmarksTab),
                     ),
                     ButtonSegment<int>(
@@ -260,17 +265,14 @@ class _SavedQuotesScreenState extends State<SavedQuotesScreen> {
         final String text = _stringValue(quote['text']);
         final String authorValue = _stringValue(quote['author']);
         final String author = authorValue.isEmpty ? 'Unknown' : authorValue;
-        final displayQuote = _quoteLookup[text] ??
-            Quote.fromMap(<String, dynamic>{
-              'text': text,
-              'author': author,
-            });
+        final displayQuote =
+            _quoteLookup[text] ??
+            Quote.fromMap(<String, dynamic>{'text': text, 'author': author});
         // A saved verse keeps its reference in the author column. Stored text
         // from older builds still contains a second copy of that reference and
         // glues the verse number to the text, so it is cleaned for display
         // only (the database row is never rewritten).
-        final BibleReference? verseReference =
-            parseBibleReference(authorValue);
+        final BibleReference? verseReference = parseBibleReference(authorValue);
         final bool isVerse = verseReference != null;
         final String displayText = isVerse
             ? cleanSavedVerseText(text, authorValue)
@@ -279,8 +281,10 @@ class _SavedQuotesScreenState extends State<SavedQuotesScreen> {
             ? authorValue
             : displayQuote.getAuthor(isAmharic);
         final bool highlighted = _highlightText == text;
-        final GlobalKey cardKey =
-            _quoteKeys.putIfAbsent(text, () => GlobalKey());
+        final GlobalKey cardKey = _quoteKeys.putIfAbsent(
+          text,
+          () => GlobalKey(),
+        );
 
         return Dismissible(
           key: Key(text),
@@ -318,7 +322,9 @@ class _SavedQuotesScreenState extends State<SavedQuotesScreen> {
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
                 side: BorderSide(
-                  color: theme.colorScheme.outlineVariant.withValues(alpha: 0.5),
+                  color: theme.colorScheme.outlineVariant.withValues(
+                    alpha: 0.5,
+                  ),
                 ),
               ),
               child: Padding(
@@ -365,8 +371,8 @@ class _SavedQuotesScreenState extends State<SavedQuotesScreen> {
                                             style: theme.textTheme.bodyMedium
                                                 ?.copyWith(
                                                   fontWeight: FontWeight.bold,
-                                                  color: theme
-                                                      .colorScheme.primary,
+                                                  color:
+                                                      theme.colorScheme.primary,
                                                 ),
                                           ),
                                         ),
@@ -389,10 +395,8 @@ class _SavedQuotesScreenState extends State<SavedQuotesScreen> {
                               icon: const Icon(Icons.copy_rounded),
                               iconSize: 20,
                               tooltip: 'Copy',
-                              onPressed: () => _copyToClipboard(
-                                displayText,
-                                displayAuthor,
-                              ),
+                              onPressed: () =>
+                                  _copyToClipboard(displayText, displayAuthor),
                             ),
                             IconButton(
                               icon: const Icon(Icons.bookmark_remove_rounded),

@@ -23,17 +23,13 @@ class MassScreen extends StatelessWidget {
           bottom: TabBar(
             indicatorColor: colorScheme.secondary,
             labelColor: colorScheme.onPrimary,
-            unselectedLabelColor:
-            colorScheme.onPrimary.withValues(alpha: 0.7),
+            unselectedLabelColor: colorScheme.onPrimary.withValues(alpha: 0.7),
             tabs: const [
               Tab(
                 icon: Icon(Icons.calendar_today_rounded),
                 text: "Daily Readings",
               ),
-              Tab(
-                icon: Icon(Icons.menu_book_rounded),
-                text: "Order of Mass",
-              ),
+              Tab(icon: Icon(Icons.menu_book_rounded), text: "Order of Mass"),
             ],
           ),
         ),
@@ -108,10 +104,10 @@ class MassScreen extends StatelessWidget {
   }
 
   Widget _buildReadingSection(
-      BuildContext context, {
-        required String title,
-        required String passage,
-      }) {
+    BuildContext context, {
+    required String title,
+    required String passage,
+  }) {
     final theme = Theme.of(context);
 
     return Container(

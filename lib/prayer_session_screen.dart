@@ -31,8 +31,9 @@ class _PrayerSessionState extends State<PrayerSession> {
     final int totalSeconds = seconds.toInt();
     final int minutes = totalSeconds ~/ 60;
     final int remainingSeconds = totalSeconds % 60;
-    final String secondsStr =
-    remainingSeconds < 10 ? '0$remainingSeconds' : '$remainingSeconds';
+    final String secondsStr = remainingSeconds < 10
+        ? '0$remainingSeconds'
+        : '$remainingSeconds';
     return '$minutes:$secondsStr';
   }
 
@@ -83,12 +84,15 @@ class _PrayerSessionState extends State<PrayerSession> {
     }
 
     final currentStep = widget.prayerSteps[_currentIndex];
-    final String currentTitle =
-    widget.isAmharic ? currentStep.titleAm : currentStep.titleEn;
-    final String currentContent =
-    widget.isAmharic ? currentStep.contentAm : currentStep.contentEn;
+    final String currentTitle = widget.isAmharic
+        ? currentStep.titleAm
+        : currentStep.titleEn;
+    final String currentContent = widget.isAmharic
+        ? currentStep.contentAm
+        : currentStep.contentEn;
 
-    final bool isMysteryStep = currentStep.sectionHeader == null &&
+    final bool isMysteryStep =
+        currentStep.sectionHeader == null &&
         (currentTitle.contains('Mystery') || currentTitle.contains('ምሥጢር'));
 
     return Scaffold(
@@ -118,21 +122,27 @@ class _PrayerSessionState extends State<PrayerSession> {
         centerTitle: true,
         actions: [
           IconButton(
-            icon: Text('A-',
-                style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                    color: ac.onImage)),
+            icon: Text(
+              'A-',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 16,
+                color: ac.onImage,
+              ),
+            ),
             tooltip: 'Decrease text size',
             onPressed: () =>
                 setState(() => _textScale = (_textScale - 0.1).clamp(0.8, 1.6)),
           ),
           IconButton(
-            icon: Text('A+',
-                style: TextStyle(
-                    fontWeight: FontWeight.bold,
-                    fontSize: 16,
-                    color: ac.onImage)),
+            icon: Text(
+              'A+',
+              style: TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 16,
+                color: ac.onImage,
+              ),
+            ),
             tooltip: 'Increase text size',
             onPressed: () =>
                 setState(() => _textScale = (_textScale + 0.1).clamp(0.8, 1.6)),
@@ -216,22 +226,26 @@ class _PrayerSessionState extends State<PrayerSession> {
                                         height: 80,
                                         width: 80,
                                         decoration: BoxDecoration(
-                                          color: ac.onImage.withValues(alpha: 0.24),
-                                          borderRadius:
-                                          BorderRadius.circular(12),
+                                          color: ac.onImage.withValues(
+                                            alpha: 0.24,
+                                          ),
+                                          borderRadius: BorderRadius.circular(
+                                            12,
+                                          ),
                                         ),
                                         child: ClipRRect(
-                                          borderRadius:
-                                          BorderRadius.circular(12),
+                                          borderRadius: BorderRadius.circular(
+                                            12,
+                                          ),
                                           child: Image.asset(
                                             currentStep.imagePath,
                                             fit: BoxFit.cover,
                                             errorBuilder:
                                                 (context, error, stackTrace) =>
-                                            Icon(
-                                              Icons.music_note_rounded,
-                                              color: ac.onImageMuted,
-                                            ),
+                                                    Icon(
+                                                      Icons.music_note_rounded,
+                                                      color: ac.onImageMuted,
+                                                    ),
                                           ),
                                         ),
                                       ),
@@ -239,9 +253,9 @@ class _PrayerSessionState extends State<PrayerSession> {
                                       Expanded(
                                         child: Column(
                                           crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                                              CrossAxisAlignment.start,
                                           mainAxisAlignment:
-                                          MainAxisAlignment.center,
+                                              MainAxisAlignment.center,
                                           children: [
                                             Row(
                                               children: [
@@ -249,20 +263,21 @@ class _PrayerSessionState extends State<PrayerSession> {
                                                   child: Text(
                                                     currentTitle,
                                                     style: theme
-                                                        .textTheme.bodyMedium
+                                                        .textTheme
+                                                        .bodyMedium
                                                         ?.copyWith(
-                                                      fontWeight:
-                                                      FontWeight.bold,
-                                                      color: ac.onImage,
-                                                    ),
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          color: ac.onImage,
+                                                        ),
                                                     overflow:
-                                                    TextOverflow.ellipsis,
+                                                        TextOverflow.ellipsis,
                                                   ),
                                                 ),
                                                 IconButton(
                                                   padding: EdgeInsets.zero,
                                                   constraints:
-                                                  const BoxConstraints(),
+                                                      const BoxConstraints(),
                                                   onPressed: () {
                                                     setState(() {
                                                       _isPlaying = !_isPlaying;
@@ -271,8 +286,9 @@ class _PrayerSessionState extends State<PrayerSession> {
                                                   icon: Icon(
                                                     _isPlaying
                                                         ? Icons.pause_rounded
-                                                        : Icons.play_arrow_rounded,
-                                        color: ac.goldReadable,
+                                                        : Icons
+                                                              .play_arrow_rounded,
+                                                    color: ac.goldReadable,
                                                   ),
                                                 ),
                                               ],
@@ -285,36 +301,38 @@ class _PrayerSessionState extends State<PrayerSession> {
                                                     _currentPosition,
                                                   ),
                                                   style: theme
-                                                      .textTheme.labelSmall
+                                                      .textTheme
+                                                      .labelSmall
                                                       ?.copyWith(
-                                                    color: ac.onImage
-                                                        .withValues(alpha: 0.7),
-                                                  ),
+                                                        color: ac.onImage
+                                                            .withValues(
+                                                              alpha: 0.7,
+                                                            ),
+                                                      ),
                                                 ),
                                                 Expanded(
                                                   child: SliderTheme(
-                                                    data: SliderTheme.of(
-                                                      context,
-                                                    ).copyWith(
+                                                    data: SliderTheme.of(context).copyWith(
                                                       trackHeight: 3,
                                                       padding: EdgeInsets.zero,
                                                       activeTrackColor:
-                                                      ac.goldDecorative,
+                                                          ac.goldDecorative,
                                                       inactiveTrackColor: Colors
                                                           .white
                                                           .withValues(
-                                                        alpha: 0.2,
-                                                      ),
+                                                            alpha: 0.2,
+                                                          ),
                                                       thumbColor:
-                                                      ac.goldDecorative,
+                                                          ac.goldDecorative,
                                                       thumbShape:
-                                                      const RoundSliderThumbShape(
-                                                        enabledThumbRadius: 6,
-                                                      ),
+                                                          const RoundSliderThumbShape(
+                                                            enabledThumbRadius:
+                                                                6,
+                                                          ),
                                                       overlayShape:
-                                                      const RoundSliderOverlayShape(
-                                                        overlayRadius: 12,
-                                                      ),
+                                                          const RoundSliderOverlayShape(
+                                                            overlayRadius: 12,
+                                                          ),
                                                     ),
                                                     child: Slider(
                                                       value: _currentPosition,
@@ -334,11 +352,14 @@ class _PrayerSessionState extends State<PrayerSession> {
                                                     _totalDuration,
                                                   ),
                                                   style: theme
-                                                      .textTheme.labelSmall
+                                                      .textTheme
+                                                      .labelSmall
                                                       ?.copyWith(
-                                                    color: ac.onImage
-                                                        .withValues(alpha: 0.7),
-                                                  ),
+                                                        color: ac.onImage
+                                                            .withValues(
+                                                              alpha: 0.7,
+                                                            ),
+                                                      ),
                                                 ),
                                               ],
                                             ),
@@ -355,8 +376,9 @@ class _PrayerSessionState extends State<PrayerSession> {
 
                           // Scripture / Prayer Card with Text Scaling
                           Padding(
-                            padding:
-                            const EdgeInsets.symmetric(horizontal: 16.0),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16.0,
+                            ),
                             child: CustomPaint(
                               painter: GradientBorderPainter(
                                 strokeWidth: 1.5,
@@ -365,8 +387,7 @@ class _PrayerSessionState extends State<PrayerSession> {
                                   colors: [
                                     ac.onImage.withValues(alpha: 0.65),
                                     ac.goldDecorative.withValues(alpha: 0.45),
-                                    colorScheme.primary
-                                        .withValues(alpha: 0.50),
+                                    colorScheme.primary.withValues(alpha: 0.50),
                                     ac.onImage.withValues(alpha: 0.30),
                                   ],
                                   begin: Alignment.topLeft,
@@ -377,8 +398,9 @@ class _PrayerSessionState extends State<PrayerSession> {
                                 width: double.infinity,
                                 padding: const EdgeInsets.all(22.0),
                                 decoration: BoxDecoration(
-                                  color: ac.containerHigh
-                                      .withValues(alpha: 0.45),
+                                  color: ac.containerHigh.withValues(
+                                    alpha: 0.45,
+                                  ),
                                   borderRadius: BorderRadius.circular(20),
                                 ),
                                 child: Column(
@@ -388,48 +410,57 @@ class _PrayerSessionState extends State<PrayerSession> {
                                       currentTitle,
                                       style: theme.textTheme.headlineLarge
                                           ?.copyWith(
-                                        fontWeight: FontWeight.bold,
-                                        color: ac.onImage,
-                                        fontSize: (theme.textTheme.headlineLarge
-                                            ?.fontSize ??
-                                            28) *
-                                            _textScale,
-                                        shadows: [
-                                          Shadow(
-                                            blurRadius: 8,
-                                            color: ac.scrimColor
-                                                .withValues(alpha: 0.5),
-                                            offset: const Offset(0, 2),
+                                            fontWeight: FontWeight.bold,
+                                            color: ac.onImage,
+                                            fontSize:
+                                                (theme
+                                                        .textTheme
+                                                        .headlineLarge
+                                                        ?.fontSize ??
+                                                    28) *
+                                                _textScale,
+                                            shadows: [
+                                              Shadow(
+                                                blurRadius: 8,
+                                                color: ac.scrimColor.withValues(
+                                                  alpha: 0.5,
+                                                ),
+                                                offset: const Offset(0, 2),
+                                              ),
+                                            ],
                                           ),
-                                        ],
-                                      ),
                                     ),
                                     const SizedBox(height: 12),
                                     Divider(
-                                      color:
-                                      ac.onImage.withValues(alpha: 0.25),
+                                      color: ac.onImage.withValues(alpha: 0.25),
                                       thickness: 1,
                                     ),
                                     const SizedBox(height: 12),
                                     Text(
                                       currentContent,
-                                      style: theme.textTheme.bodyLarge?.copyWith(
-                                        fontWeight: FontWeight.w500,
-                                        color: ac.onImage
-                                            .withValues(alpha: 0.95),
-                                        fontSize: (theme.textTheme.bodyLarge
-                                            ?.fontSize ??
-                                            16) *
-                                            _textScale,
-                                        shadows: [
-                                          Shadow(
-                                            blurRadius: 6,
-                                            color: ac.scrimColor
-                                                .withValues(alpha: 0.8),
-                                            offset: const Offset(1, 1),
+                                      style: theme.textTheme.bodyLarge
+                                          ?.copyWith(
+                                            fontWeight: FontWeight.w500,
+                                            color: ac.onImage.withValues(
+                                              alpha: 0.95,
+                                            ),
+                                            fontSize:
+                                                (theme
+                                                        .textTheme
+                                                        .bodyLarge
+                                                        ?.fontSize ??
+                                                    16) *
+                                                _textScale,
+                                            shadows: [
+                                              Shadow(
+                                                blurRadius: 6,
+                                                color: ac.scrimColor.withValues(
+                                                  alpha: 0.8,
+                                                ),
+                                                offset: const Offset(1, 1),
+                                              ),
+                                            ],
                                           ),
-                                        ],
-                                      ),
                                     ),
                                   ],
                                 ),
@@ -440,8 +471,9 @@ class _PrayerSessionState extends State<PrayerSession> {
                           if (isMysteryStep) ...[
                             const SizedBox(height: 18),
                             Padding(
-                              padding:
-                              const EdgeInsets.symmetric(horizontal: 16.0),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 16.0,
+                              ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
@@ -456,10 +488,10 @@ class _PrayerSessionState extends State<PrayerSession> {
                                           : 'PRAYER SEQUENCE',
                                       style: theme.textTheme.labelSmall
                                           ?.copyWith(
-                                        fontWeight: FontWeight.bold,
-                                        color: ac.goldDecorative,
-                                        letterSpacing: 1.1,
-                                      ),
+                                            fontWeight: FontWeight.bold,
+                                            color: ac.goldDecorative,
+                                            letterSpacing: 1.1,
+                                          ),
                                     ),
                                   ),
                                   Wrap(
@@ -559,8 +591,8 @@ class _PrayerSessionState extends State<PrayerSession> {
                             _currentIndex == widget.prayerSteps.length - 1
                                 ? (widget.isAmharic ? 'ጨርስ' : 'FINISH')
                                 : (widget.isAmharic
-                                ? 'ቀጣይ ጸሎት'
-                                : 'NEXT PRAYER'),
+                                      ? 'ቀጣይ ጸሎት'
+                                      : 'NEXT PRAYER'),
                             style: theme.textTheme.bodyMedium?.copyWith(
                               color: colorScheme.onPrimary,
                               fontWeight: FontWeight.bold,
@@ -594,9 +626,7 @@ class _PrayerSessionState extends State<PrayerSession> {
       decoration: BoxDecoration(
         color: ac.onImage.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: ac.goldDecorative.withValues(alpha: 0.35),
-        ),
+        border: Border.all(color: ac.goldDecorative.withValues(alpha: 0.35)),
       ),
       child: Text(
         label,

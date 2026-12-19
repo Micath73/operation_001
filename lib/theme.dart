@@ -115,8 +115,10 @@ class AppTheme {
 
   static ColorScheme _enrich(ColorScheme b) {
     final dark = b.brightness == Brightness.dark;
-    Color tint(Color c, double a) => Color.alphaBlend(c.withValues(alpha: a), b.surface);
-    Color step(double t) => Color.lerp(b.surface, b.surfaceContainerHighest, t)!;
+    Color tint(Color c, double a) =>
+        Color.alphaBlend(c.withValues(alpha: a), b.surface);
+    Color step(double t) =>
+        Color.lerp(b.surface, b.surfaceContainerHighest, t)!;
     return b.copyWith(
       primaryContainer: tint(b.primary, dark ? 0.28 : 0.14),
       onPrimaryContainer: b.onSurface,
@@ -125,35 +127,43 @@ class AppTheme {
       surfaceContainerLow: step(0.30),
       surfaceContainer: step(0.55),
       surfaceContainerHigh: step(0.78),
-      outlineVariant: Color.alphaBlend(b.onSurface.withValues(alpha: 0.12), b.surface),
+      outlineVariant: Color.alphaBlend(
+        b.onSurface.withValues(alpha: 0.12),
+        b.surface,
+      ),
     );
   }
 
-  static final ColorScheme _lightScheme = _enrich(const ColorScheme.light(
-    primary: marianBlueLight,
-    onPrimary: Colors.white,
-    secondary: softGoldLight,
-    onSecondary: textDark,
-    surface: sacramentalCream,
-    surfaceContainerHighest: Colors.white,
-    onSurface: textDark,
-    onSurfaceVariant: textMutedLight,
-    outline: Color(0xFFB0B5BD),
-  ));
+  static final ColorScheme _lightScheme = _enrich(
+    const ColorScheme.light(
+      primary: marianBlueLight,
+      onPrimary: Colors.white,
+      secondary: softGoldLight,
+      onSecondary: textDark,
+      surface: sacramentalCream,
+      surfaceContainerHighest: Colors.white,
+      onSurface: textDark,
+      onSurfaceVariant: textMutedLight,
+      outline: Color(0xFFB0B5BD),
+    ),
+  );
 
-  static final ColorScheme _darkScheme = _enrich(const ColorScheme.dark(
-    primary: marianBlueDark,
-    onPrimary: Color(0xFF0D1B2A),
-    secondary: softGoldDark,
-    onSecondary: Color(0xFF0D1B2A),
-    surface: darkSurface,
-    surfaceContainerHighest: darkCard,
-    onSurface: textLight,
-    onSurfaceVariant: textMutedDark,
-    outline: Color(0xFF4A4F57),
-  ));
+  static final ColorScheme _darkScheme = _enrich(
+    const ColorScheme.dark(
+      primary: marianBlueDark,
+      onPrimary: Color(0xFF0D1B2A),
+      secondary: softGoldDark,
+      onSecondary: Color(0xFF0D1B2A),
+      surface: darkSurface,
+      surfaceContainerHighest: darkCard,
+      onSurface: textLight,
+      onSurfaceVariant: textMutedDark,
+      outline: Color(0xFF4A4F57),
+    ),
+  );
 
-  static BottomSheetThemeData _sheetTheme(ColorScheme cs) => BottomSheetThemeData(
+  static BottomSheetThemeData _sheetTheme(ColorScheme cs) =>
+      BottomSheetThemeData(
         backgroundColor: cs.surfaceContainerHighest,
         clipBehavior: Clip.antiAlias,
         shape: const RoundedRectangleBorder(
@@ -162,11 +172,11 @@ class AppTheme {
       );
 
   static ChipThemeData _chipTheme(ColorScheme cs) => ChipThemeData(
-        backgroundColor: cs.surfaceContainerLow,
-        selectedColor: cs.secondaryContainer,
-        side: BorderSide(color: cs.outlineVariant),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      );
+    backgroundColor: cs.surfaceContainerLow,
+    selectedColor: cs.secondaryContainer,
+    side: BorderSide(color: cs.outlineVariant),
+    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+  );
 
   // --- LIGHT THEME ---
   static final ThemeData lightTheme = ThemeData(
@@ -176,7 +186,11 @@ class AppTheme {
     colorScheme: _lightScheme,
     bottomSheetTheme: _sheetTheme(_lightScheme),
     chipTheme: _chipTheme(_lightScheme),
-    dividerTheme: DividerThemeData(color: _lightScheme.outlineVariant, space: 1, thickness: 1),
+    dividerTheme: DividerThemeData(
+      color: _lightScheme.outlineVariant,
+      space: 1,
+      thickness: 1,
+    ),
     textTheme: _buildTextTheme(textDark, marianBlueLight),
     appBarTheme: const AppBarTheme(
       backgroundColor: marianBlueLight,
@@ -201,9 +215,7 @@ class AppTheme {
           textStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(30),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
         elevation: 2,
       ),
     ),
@@ -219,7 +231,11 @@ class AppTheme {
     colorScheme: _darkScheme,
     bottomSheetTheme: _sheetTheme(_darkScheme),
     chipTheme: _chipTheme(_darkScheme),
-    dividerTheme: DividerThemeData(color: _darkScheme.outlineVariant, space: 1, thickness: 1),
+    dividerTheme: DividerThemeData(
+      color: _darkScheme.outlineVariant,
+      space: 1,
+      thickness: 1,
+    ),
     textTheme: _buildTextTheme(textLight, textLight),
     appBarTheme: const AppBarTheme(
       backgroundColor: darkBackground,
@@ -244,9 +260,7 @@ class AppTheme {
           textStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
         ),
         padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 14),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(30),
-        ),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(30)),
         elevation: 4,
       ),
     ),

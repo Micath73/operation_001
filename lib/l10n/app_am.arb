@@ -221,5 +221,8 @@
             }
           },
           "bibleRemoveHighlight": "ምልክቱን አስወግድ",
-          "bibleCloseSelection": "ዝጋ"
+          "bibleCloseSelection": "ዝጋ",
+          "readAction": "ያንብቡ",
+          "tabSpiritual": "መንፈሳዊ",
+          "tabPrayers": "ጸሎቶች"
 }

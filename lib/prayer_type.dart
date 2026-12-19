@@ -15,8 +15,12 @@ enum PrayerType {
   gospel('gospel', 'Gospel Reading', 'ወንጌል ንባብ', Icons.menu_book_rounded),
   angelus('angelus', 'Angelus', 'የመልአክ ጸሎት', Icons.church_rounded),
   rosary('rosary', 'Rosary', 'ሮዛሪዮ', Icons.self_improvement_rounded),
-  chaplet('chaplet', 'Divine Mercy Chaplet', 'የመለኮታዊ ምሕረት ጸሎት',
-      Icons.favorite_rounded),
+  chaplet(
+    'chaplet',
+    'Divine Mercy Chaplet',
+    'የመለኮታዊ ምሕረት ጸሎት',
+    Icons.favorite_rounded,
+  ),
   novena('novena', 'Novena', 'ኖቬና', Icons.local_florist_rounded);
 
   const PrayerType(this.dbKey, this.labelEn, this.labelAm, this.icon);

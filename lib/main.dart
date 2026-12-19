@@ -1,5 +1,7 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
-import 'l10n/app_localizations.dart';// Auto-generated localizations class
+import 'l10n/app_localizations.dart'; // Auto-generated localizations class
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:google_nav_bar/google_nav_bar.dart';
 import 'package:operation_001/pages/bible.dart';
@@ -11,6 +13,7 @@ import 'package:operation_001/controllers/language_controller.dart';
 import 'package:operation_001/controllers/bible_navigation_controller.dart';
 import 'package:operation_001/route_observer.dart';
 import 'package:operation_001/theme.dart';
+import 'package:operation_001/theme_tokens.dart';
 import 'package:operation_001/services/notification_service.dart';
 import 'package:operation_001/screens/devotions_screen.dart';
 
@@ -19,7 +22,8 @@ final ValueNotifier<ThemeMode> themeNotifier = ValueNotifier(ThemeMode.system);
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await LanguageController.instance.initLanguage(); // Initialize saved language preference
+  await LanguageController.instance
+      .initLanguage(); // Initialize saved language preference
   await SaintOfTheDayController.instance.initialize();
 
   // Initialize Notification Service
@@ -53,7 +57,8 @@ class CatholicApp extends StatelessWidget {
               locale: langCtrl.currentLocale,
               supportedLocales: AppLocalizations.supportedLocales,
               localizationsDelegates: const [
-                AppLocalizations.delegate, // Generated custom translations delegate
+                AppLocalizations
+                    .delegate, // Generated custom translations delegate
                 GlobalMaterialLocalizations.delegate,
                 GlobalWidgetsLocalizations.delegate,
                 GlobalCupertinoLocalizations.delegate,
@@ -80,7 +85,8 @@ class Home extends StatefulWidget {
 
 class _HomeState extends State<Home> {
   int _selectedIndex = 0;
-  int _massInitialTab = 0; // Tracks whether to open Daily Readings (0) or Order of Mass (1)
+  int _massInitialTab =
+      0; // Tracks whether to open Daily Readings (0) or Order of Mass (1)
 
   // Key to communicate directly with UserHome state
   final GlobalKey<UserHomeState> _homeKey = GlobalKey<UserHomeState>();
@@ -128,68 +134,152 @@ class _HomeState extends State<Home> {
       ),
       const UserBible(),
       UserMass(
-        key: ValueKey(_massInitialTab), // Rebuilds when switching directly between Mass sub-tabs
+        key: ValueKey(
+          _massInitialTab,
+        ), // Rebuilds when switching directly between Mass sub-tabs
         initialTabIndex: _massInitialTab,
       ),
       const DevotionsScreen(),
       const UserMore(),
     ];
 
-    final loc = AppLocalizations.of(context);
-
     return Scaffold(
       backgroundColor: theme.colorScheme.surface,
-      body: IndexedStack(
-        index: _selectedIndex,
-        children: pages,
+      body: IndexedStack(index: _selectedIndex, children: pages),
+      bottomNavigationBar: AppBottomNavBar(
+        selectedIndex: _selectedIndex,
+        onTabSelected: (index) {
+          // Regular bottom bar tap defaults Mass screen to Daily Readings (0)
+          _switchTab(index, innerMassTab: 0);
+        },
       ),
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: theme.colorScheme.surface,
-          border: Border(
-            top: BorderSide(color: theme.colorScheme.outlineVariant),
+    );
+  }
+}
+
+const BorderRadius navRadius = BorderRadius.only(
+  topLeft: Radius.circular(28),
+  topRight: Radius.circular(28),
+);
+
+class AppBottomNavBar extends StatelessWidget {
+  const AppBottomNavBar({
+    super.key,
+    required this.selectedIndex,
+    required this.onTabSelected,
+  });
+
+  final int selectedIndex;
+  final ValueChanged<int> onTabSelected;
+
+  @override
+  Widget build(BuildContext context) {
+    final base = context.cs.primary;
+    final gold = context.app.goldDecorative;
+    final loc = AppLocalizations.of(context);
+    final currentScale = MediaQuery.textScalerOf(context).scale(1.0);
+    final navTextScaler = TextScaler.linear(math.min(currentScale, 1.2));
+
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: navRadius,
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withAlpha(46),
+            blurRadius: 16,
+            offset: const Offset(0, -4),
           ),
-        ),
-        child: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10.0, vertical: 8),
-            child: GNav(
-              rippleColor: theme.colorScheme.primary.withValues(alpha: 0.15),
-              hoverColor: theme.colorScheme.primary.withValues(alpha: 0.08),
-              gap: 6,
-              activeColor: theme.colorScheme.primary,
-              iconSize: 22,
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-              duration: const Duration(milliseconds: 400),
-              tabBackgroundColor: theme.colorScheme.primaryContainer,
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
-              tabs: [
-                GButton(
-                  icon: Icons.home_rounded,
-                  text: loc.home,
+        ],
+      ),
+      child: ClipRRect(
+        borderRadius: navRadius,
+        clipBehavior: Clip.antiAlias,
+        child: Material(
+          type: MaterialType.transparency,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color.lerp(base, Colors.white, 0.10)!,
+                  base,
+                  Color.lerp(base, Colors.black, 0.30)!,
+                ],
+                stops: const [0, 0.5, 1],
+              ),
+            ),
+            child: Stack(
+              children: [
+                Positioned(
+                  top: 0,
+                  left: 28,
+                  right: 28,
+                  height: 1,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(
+                        colors: [
+                          Colors.transparent,
+                          gold.withAlpha(150),
+                          Colors.transparent,
+                        ],
+                      ),
+                    ),
+                  ),
                 ),
-                GButton(
-                  icon: Icons.menu_book_rounded,
-                  text: loc.bible,
-                ),
-                GButton(
-                  icon: Icons.church_rounded,
-                  text: loc.mass,
-                ),
-                GButton(
-                  icon: Icons.volunteer_activism_rounded,
-                  text: loc.devotions,
-                ),
-                GButton(
-                  icon: Icons.more_horiz_rounded,
-                  text: loc.more,
+                SafeArea(
+                  top: false,
+                  left: false,
+                  right: false,
+                  minimum: const EdgeInsets.only(bottom: 2),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(12, 6, 12, 6),
+                    child: MediaQuery(
+                      data: MediaQuery.of(
+                        context,
+                      ).copyWith(textScaler: navTextScaler),
+                      child: GNav(
+                        backgroundColor: Colors.transparent,
+                        color: Colors.white.withValues(alpha: 0.72),
+                        activeColor: gold,
+                        tabBackgroundColor: gold.withValues(alpha: 0.22),
+                        tabActiveBorder: Border.all(
+                          color: gold.withValues(alpha: 0.55),
+                          width: 1,
+                        ),
+                        iconSize: 24,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 8,
+                        ),
+                        gap: 8,
+                        duration: const Duration(milliseconds: 400),
+                        rippleColor: gold.withValues(alpha: 0.3),
+                        hoverColor: gold.withValues(alpha: 0.15),
+                        tabs: [
+                          GButton(icon: Icons.home_rounded, text: loc.home),
+                          GButton(
+                            icon: Icons.menu_book_rounded,
+                            text: loc.bible,
+                          ),
+                          GButton(icon: Icons.church_rounded, text: loc.mass),
+                          GButton(
+                            icon: Icons.volunteer_activism_rounded,
+                            text: loc.devotions,
+                          ),
+                          GButton(
+                            icon: Icons.more_horiz_rounded,
+                            text: loc.more,
+                          ),
+                        ],
+                        selectedIndex: selectedIndex,
+                        onTabChange: onTabSelected,
+                      ),
+                    ),
+                  ),
                 ),
               ],
-              selectedIndex: _selectedIndex,
-              onTabChange: (index) {
-                // Regular bottom bar tap defaults Mass screen to Daily Readings (0)
-                _switchTab(index, innerMassTab: 0);
-              },
             ),
           ),
         ),

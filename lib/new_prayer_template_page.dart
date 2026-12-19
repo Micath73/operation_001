@@ -52,7 +52,8 @@ class _PrayerDetailScreenState extends State<PrayerDetailScreen> {
 
   List<PrayerStep> _resolveSteps() {
     final entry = PrayerData.masterPrayerDB.entries.firstWhere(
-          (e) => e.key.trim().toLowerCase() == widget.prayer.text.trim().toLowerCase(),
+      (e) =>
+          e.key.trim().toLowerCase() == widget.prayer.text.trim().toLowerCase(),
       orElse: () => MapEntry(widget.prayer.text, const <PrayerStep>[]),
     );
     return entry.value;
@@ -60,9 +61,8 @@ class _PrayerDetailScreenState extends State<PrayerDetailScreen> {
 
   String _resolveImage() {
     final path = widget.prayer.imagePath;
-    final isPlaceholder = path.isEmpty ||
-        path.contains('sunrise') ||
-        path.contains('rosary');
+    final isPlaceholder =
+        path.isEmpty || path.contains('sunrise') || path.contains('rosary');
     return isPlaceholder ? PrayerData.getImagePath(widget.prayer.text) : path;
   }
 
@@ -95,8 +95,11 @@ class _PrayerDetailScreenState extends State<PrayerDetailScreen> {
             backgroundColor: cs.primary,
             iconTheme: const IconThemeData(color: Colors.white),
             flexibleSpace: FlexibleSpaceBar(
-              titlePadding:
-              const EdgeInsets.only(left: 56, right: 16, bottom: 16),
+              titlePadding: const EdgeInsets.only(
+                left: 56,
+                right: 16,
+                bottom: 16,
+              ),
               title: Text(
                 widget.prayer.text,
                 maxLines: 1,
@@ -217,7 +220,8 @@ class _PrayerDetailScreenState extends State<PrayerDetailScreen> {
                           index: i,
                           stepData: _steps[i],
                           isFocused: _focusedStepIndex == i,
-                          isDimmed: _focusedStepIndex != null &&
+                          isDimmed:
+                              _focusedStepIndex != null &&
                               _focusedStepIndex != i,
                           isDark: isDark,
                           deepGold: deepGold,
@@ -237,8 +241,10 @@ class _PrayerDetailScreenState extends State<PrayerDetailScreen> {
                         ),
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 12),
-                          child: Text('✦',
-                              style: TextStyle(color: deepGold, fontSize: 12)),
+                          child: Text(
+                            '✦',
+                            style: TextStyle(color: deepGold, fontSize: 12),
+                          ),
                         ),
                         Container(
                           width: 50,
@@ -331,7 +337,11 @@ class _PrayerStepItem extends StatelessWidget {
                   stepData.sectionHeader != 'reading focus') ...[
                 Row(
                   children: [
-                    Container(width: 16, height: 1, color: deepGold.withValues(alpha: 0.8)),
+                    Container(
+                      width: 16,
+                      height: 1,
+                      color: deepGold.withValues(alpha: 0.8),
+                    ),
                     const SizedBox(width: 8),
                     Text(
                       stepData.sectionHeader!.toUpperCase(),
@@ -349,14 +359,14 @@ class _PrayerStepItem extends StatelessWidget {
               ],
               index == 0
                   ? _DropCapBody(
-                text: stepData.contentEn,
-                textColor: textBodyColor,
-                dropColor: deepGold,
-              )
+                      text: stepData.contentEn,
+                      textColor: textBodyColor,
+                      dropColor: deepGold,
+                    )
                   : _StandardBody(
-                text: stepData.contentEn,
-                textColor: textBodyColor,
-              ),
+                      text: stepData.contentEn,
+                      textColor: textBodyColor,
+                    ),
             ],
           ),
         ),

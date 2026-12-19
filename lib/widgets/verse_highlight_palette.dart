@@ -80,5 +80,4 @@ String _goldLabel(AppLocalizations l10n) => l10n.bibleHighlightGold;
 String _sageLabel(AppLocalizations l10n) => l10n.bibleHighlightSage;
 String _skyLabel(AppLocalizations l10n) => l10n.bibleHighlightSky;
 String _roseLabel(AppLocalizations l10n) => l10n.bibleHighlightRose;
-String _lavenderLabel(AppLocalizations l10n) =>
-    l10n.bibleHighlightLavender;
+String _lavenderLabel(AppLocalizations l10n) => l10n.bibleHighlightLavender;

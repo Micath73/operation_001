@@ -21,7 +21,8 @@ class FolioCardSpec {
   static const double paintingSideInset = 8.0;
   static const double paintingBottomInset = 8.0;
   static const double paintingWidth = 117.0; // 136 - 8*2 - 1.5*2 = 117
-  static const double paintingHeight = 143.0; // 176 - 6 - 9 - 6 - 8 - 1.5*2 = 144 ~ 143
+  static const double paintingHeight =
+      143.0; // 176 - 6 - 9 - 6 - 8 - 1.5*2 = 144 ~ 143
   static const double paintingClipRadius = 2.0;
   static const double paintingBorderWidth = 1.0;
 
@@ -51,9 +52,8 @@ double folioRowHeight(BuildContext context, {required bool isAmharic}) {
   final categoryHeight = textScaler.scale(
     FolioCardSpec.categoryFontSize * FolioCardSpec.categoryLineHeight,
   );
-  final titleTwoLinesHeight = 2 * textScaler.scale(
-    FolioCardSpec.titleFontSize * titleLineHeight,
-  );
+  final titleTwoLinesHeight =
+      2 * textScaler.scale(FolioCardSpec.titleFontSize * titleLineHeight);
 
   return FolioCardSpec.sheetHeight +
       FolioCardSpec.gapBelowSheet +
@@ -100,13 +100,7 @@ class _FolioLessonCardState extends State<FolioLessonCard> {
         goldColor.withValues(alpha: 0.08),
         Theme.of(context).colorScheme.surface,
       ),
-      child: Center(
-        child: Icon(
-          Icons.add,
-          size: 28,
-          color: goldColor,
-        ),
-      ),
+      child: Center(child: Icon(Icons.add, size: 28, color: goldColor)),
     );
   }
 
@@ -117,7 +111,8 @@ class _FolioLessonCardState extends State<FolioLessonCard> {
 
     if (widget.imagePath != null && widget.imagePath!.isNotEmpty) {
       final devicePixelRatio = MediaQuery.devicePixelRatioOf(context);
-      final cacheWidth = (FolioCardSpec.paintingWidth * devicePixelRatio).round();
+      final cacheWidth = (FolioCardSpec.paintingWidth * devicePixelRatio)
+          .round();
 
       return Stack(
         fit: StackFit.expand,
@@ -143,7 +138,8 @@ class _FolioLessonCardState extends State<FolioLessonCard> {
                 ),
               );
             },
-            errorBuilder: (context, error, stackTrace) => _buildFallbackCross(goldColor),
+            errorBuilder: (context, error, stackTrace) =>
+                _buildFallbackCross(goldColor),
           ),
           if (widget.isOnline)
             Positioned(
@@ -152,7 +148,9 @@ class _FolioLessonCardState extends State<FolioLessonCard> {
               child: Container(
                 padding: const EdgeInsets.all(4),
                 decoration: BoxDecoration(
-                  color: Theme.of(context).colorScheme.surface.withValues(alpha: 0.88),
+                  color: Theme.of(
+                    context,
+                  ).colorScheme.surface.withValues(alpha: 0.88),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
@@ -192,12 +190,10 @@ class _FolioLessonCardState extends State<FolioLessonCard> {
     final categoryHeight = textScaler.scale(
       FolioCardSpec.categoryFontSize * FolioCardSpec.categoryLineHeight,
     );
-    final titleTwoLinesHeight = 2 * textScaler.scale(
-      FolioCardSpec.titleFontSize * titleLineHeight,
-    );
-    final textBlockHeight = categoryHeight +
-        FolioCardSpec.gapBelowCategory +
-        titleTwoLinesHeight;
+    final titleTwoLinesHeight =
+        2 * textScaler.scale(FolioCardSpec.titleFontSize * titleLineHeight);
+    final textBlockHeight =
+        categoryHeight + FolioCardSpec.gapBelowCategory + titleTwoLinesHeight;
 
     return Semantics(
       button: true,
@@ -324,8 +320,9 @@ class _FolioLessonCardState extends State<FolioLessonCard> {
                       height: FolioCardSpec.categoryLineHeight,
                       fontWeight: FontWeight.w600,
                       color: goldColor,
-                      fontFamilyFallback:
-                          widget.isAmharic ? widget.ethiopicFallbacks : null,
+                      fontFamilyFallback: widget.isAmharic
+                          ? widget.ethiopicFallbacks
+                          : null,
                     ),
                   ),
                   const SizedBox(height: FolioCardSpec.gapBelowCategory),
@@ -462,7 +459,9 @@ class FolioSeeAllCard extends StatelessWidget {
               child: Material(
                 color: parchmentBg,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(FolioCardSpec.sheetRadius),
+                  borderRadius: BorderRadius.circular(
+                    FolioCardSpec.sheetRadius,
+                  ),
                   side: BorderSide(
                     color: goldColor,
                     width: FolioCardSpec.borderWidth,
@@ -470,18 +469,16 @@ class FolioSeeAllCard extends StatelessWidget {
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(FolioCardSpec.sheetRadius),
+                  borderRadius: BorderRadius.circular(
+                    FolioCardSpec.sheetRadius,
+                  ),
                   onTap: onTap,
                   child: Padding(
                     padding: const EdgeInsets.all(FolioCardSpec.bandSideInset),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(
-                          Icons.add,
-                          size: 32,
-                          color: goldColor,
-                        ),
+                        Icon(Icons.add, size: 32, color: goldColor),
                         const SizedBox(height: 8),
                         Text(
                           seeAllText,

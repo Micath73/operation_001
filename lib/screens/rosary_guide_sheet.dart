@@ -12,10 +12,10 @@ class RosaryGuideSheet extends StatelessWidget {
   });
 
   static void show(
-      BuildContext context, {
-        required VoidCallback onOpenApparitionLesson,
-        required VoidCallback onGoToRosaryScreen,
-      }) {
+    BuildContext context, {
+    required VoidCallback onOpenApparitionLesson,
+    required VoidCallback onGoToRosaryScreen,
+  }) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -53,8 +53,9 @@ class RosaryGuideSheet extends StatelessWidget {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: theme.colorScheme.onSurfaceVariant
-                      .withValues(alpha: 0.35),
+                  color: theme.colorScheme.onSurfaceVariant.withValues(
+                    alpha: 0.35,
+                  ),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -113,7 +114,7 @@ class RosaryGuideSheet extends StatelessWidget {
                       title: 'What is the Holy Rosary?',
                       icon: Icons.menu_book_rounded,
                       content:
-                      'The Rosary is a Christ-centered prayer requested by Our Lady. While repeating the Hail Mary, we contemplate 20 sacred events (Mysteries) in the life, death, and resurrection of Jesus Christ through the eyes of Mary.',
+                          'The Rosary is a Christ-centered prayer requested by Our Lady. While repeating the Hail Mary, we contemplate 20 sacred events (Mysteries) in the life, death, and resurrection of Jesus Christ through the eyes of Mary.',
                     ),
                     const SizedBox(height: 16),
 
@@ -130,31 +131,36 @@ class RosaryGuideSheet extends StatelessWidget {
                       context,
                       number: '1',
                       title: 'Introductory Prayers',
-                      desc: 'Make the Sign of the Cross, recite the Apostles\' Creed, 1 Our Father, 3 Hail Marys (for Faith, Hope, and Charity), and 1 Glory Be.',
+                      desc:
+                          'Make the Sign of the Cross, recite the Apostles\' Creed, 1 Our Father, 3 Hail Marys (for Faith, Hope, and Charity), and 1 Glory Be.',
                     ),
                     _buildStepItem(
                       context,
                       number: '2',
                       title: 'Announce the Mystery',
-                      desc: 'Announce the 1st Mystery (e.g., The Annunciation) and pray 1 Our Father.',
+                      desc:
+                          'Announce the 1st Mystery (e.g., The Annunciation) and pray 1 Our Father.',
                     ),
                     _buildStepItem(
                       context,
                       number: '3',
                       title: 'Pray the Decade',
-                      desc: 'Recite 10 Hail Marys while meditating on the scene, followed by 1 Glory Be and the Fatima Prayer.',
+                      desc:
+                          'Recite 10 Hail Marys while meditating on the scene, followed by 1 Glory Be and the Fatima Prayer.',
                     ),
                     _buildStepItem(
                       context,
                       number: '4',
                       title: 'Repeat for 5 Decades',
-                      desc: 'Repeat Steps 2 & 3 for each of the 5 mysteries of the day.',
+                      desc:
+                          'Repeat Steps 2 & 3 for each of the 5 mysteries of the day.',
                     ),
                     _buildStepItem(
                       context,
                       number: '5',
                       title: 'Closing Prayers',
-                      desc: 'Pray the Hail Holy Queen (Salve Regina) and concluding prayer.',
+                      desc:
+                          'Pray the Hail Holy Queen (Salve Regina) and concluding prayer.',
                     ),
 
                     const SizedBox(height: 20),
@@ -172,13 +178,15 @@ class RosaryGuideSheet extends StatelessWidget {
                     // Button 1: Open Rosary Mysteries
                     Card(
                       elevation: 0,
-                      color: theme.colorScheme.primaryContainer
-                          .withValues(alpha: 0.5),
+                      color: theme.colorScheme.primaryContainer.withValues(
+                        alpha: 0.5,
+                      ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                         side: BorderSide(
-                          color: theme.colorScheme.primary
-                              .withValues(alpha: 0.3),
+                          color: theme.colorScheme.primary.withValues(
+                            alpha: 0.3,
+                          ),
                         ),
                       ),
                       child: ListTile(
@@ -193,7 +201,10 @@ class RosaryGuideSheet extends StatelessWidget {
                         subtitle: const Text(
                           'Select Joyful, Sorrowful, Glorious, or Luminous mysteries',
                         ),
-                        trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+                        trailing: const Icon(
+                          Icons.arrow_forward_ios_rounded,
+                          size: 16,
+                        ),
                         onTap: () {
                           Navigator.pop(context);
                           onGoToRosaryScreen();
@@ -205,13 +216,15 @@ class RosaryGuideSheet extends StatelessWidget {
                     // Button 2: Our Lady of the Rosary Apparition Lesson
                     Card(
                       elevation: 0,
-                      color: theme.colorScheme.secondaryContainer
-                          .withValues(alpha: 0.5),
+                      color: theme.colorScheme.secondaryContainer.withValues(
+                        alpha: 0.5,
+                      ),
                       shape: RoundedRectangleBorder(
                         borderRadius: BorderRadius.circular(12),
                         side: BorderSide(
-                          color: theme.colorScheme.secondary
-                              .withValues(alpha: 0.3),
+                          color: theme.colorScheme.secondary.withValues(
+                            alpha: 0.3,
+                          ),
                         ),
                       ),
                       child: ListTile(
@@ -226,7 +239,10 @@ class RosaryGuideSheet extends StatelessWidget {
                         subtitle: const Text(
                           'Deep dive lesson on historical victories and apparitions',
                         ),
-                        trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+                        trailing: const Icon(
+                          Icons.arrow_forward_ios_rounded,
+                          size: 16,
+                        ),
                         onTap: () {
                           Navigator.pop(context);
                           onOpenApparitionLesson();
@@ -245,11 +261,11 @@ class RosaryGuideSheet extends StatelessWidget {
   }
 
   Widget _buildSectionCard(
-      BuildContext context, {
-        required String title,
-        required IconData icon,
-        required String content,
-      }) {
+    BuildContext context, {
+    required String title,
+    required IconData icon,
+    required String content,
+  }) {
     final theme = Theme.of(context);
     return Container(
       padding: const EdgeInsets.all(16),
@@ -287,11 +303,11 @@ class RosaryGuideSheet extends StatelessWidget {
   }
 
   Widget _buildStepItem(
-      BuildContext context, {
-        required String number,
-        required String title,
-        required String desc,
-      }) {
+    BuildContext context, {
+    required String number,
+    required String title,
+    required String desc,
+  }) {
     final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12.0),

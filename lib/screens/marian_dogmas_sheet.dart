@@ -23,7 +23,7 @@ class MarianDogmasSheet extends StatelessWidget {
     _DogmaItem(
       title: '1. Divine Motherhood (Theotokos)',
       definition:
-      'Declared at the Council of Ephesus (431 AD). Mary is truly the Mother of God because Jesus Christ is one divine Person with two natures.',
+          'Declared at the Council of Ephesus (431 AD). Mary is truly the Mother of God because Jesus Christ is one divine Person with two natures.',
       lesson: NovenaCombo(
         text: 'Divine Motherhood of Mary (Theotokos)',
         imagePath: 'assets/Dogma/Theotokos.jpg',
@@ -35,7 +35,7 @@ class MarianDogmasSheet extends StatelessWidget {
     _DogmaItem(
       title: '2. Perpetual Virginity',
       definition:
-      'Mary was a virgin before, during, and perpetually after the birth of Jesus Christ, remaining ever-virgin throughout her entire life.',
+          'Mary was a virgin before, during, and perpetually after the birth of Jesus Christ, remaining ever-virgin throughout her entire life.',
       lesson: NovenaCombo(
         text: 'The Perpetual Virginity of Mary',
         imagePath: 'assets/Dogma/Perpetual Virginity of Mary.jpg',
@@ -47,7 +47,7 @@ class MarianDogmasSheet extends StatelessWidget {
     _DogmaItem(
       title: '3. Immaculate Conception',
       definition:
-      'Defined by Pope Pius IX in 1854. Mary was preserved immune from all stain of Original Sin from the very first instant of her conception.',
+          'Defined by Pope Pius IX in 1854. Mary was preserved immune from all stain of Original Sin from the very first instant of her conception.',
       lesson: NovenaCombo(
         text: 'The Immaculate Conception of Mary',
         imagePath: 'assets/Dogma/The Immaculate Conception of Mary.jpg',
@@ -59,7 +59,7 @@ class MarianDogmasSheet extends StatelessWidget {
     _DogmaItem(
       title: '4. The Assumption into Heaven',
       definition:
-      'Defined by Pope Pius XII in 1950. Having completed the course of her earthly life, Mary was assumed body and soul into heavenly glory.',
+          'Defined by Pope Pius XII in 1950. Having completed the course of her earthly life, Mary was assumed body and soul into heavenly glory.',
       lesson: NovenaCombo(
         text: 'The Assumption of Mary into Heaven',
         imagePath: 'assets/Dogma/The Assumption of Mary into Heaven.jpg',
@@ -166,9 +166,13 @@ class MarianDogmasSheet extends StatelessWidget {
                           style: ElevatedButton.styleFrom(
                             elevation: 0,
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 14, vertical: 8),
+                              horizontal: 14,
+                              vertical: 8,
+                            ),
                             textStyle: const TextStyle(
-                                fontSize: 13, fontWeight: FontWeight.w600),
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                       ),

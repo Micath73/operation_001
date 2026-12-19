@@ -92,7 +92,9 @@ flutter:
     - assets/data/roadmap/p1_mass_etiquette.json
     - assets/saints/
     - assets/ethiopian/
+    - assets/images/
     - assets/images/stations/
+    - assets/icons/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

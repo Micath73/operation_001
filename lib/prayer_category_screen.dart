@@ -55,33 +55,41 @@ class PrayerCategoryScreen extends StatelessWidget {
     }
   }
 
-  void _navigateToPrayer(BuildContext context, NovenaCombo prayer,
-      AppLocalizations l10n) {
+  void _navigateToPrayer(
+    BuildContext context,
+    NovenaCombo prayer,
+    AppLocalizations l10n,
+  ) {
     final lowerText = prayer.text.toLowerCase();
 
     if (lowerText.contains('angelus')) {
-      Navigator.of(context).push(
-          MaterialPageRoute(builder: (context) => const AngelusScreen()));
+      Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (context) => const AngelusScreen()));
       return;
     }
     if (lowerText.contains('divine mercy chaplet') ||
         lowerText.contains('chaplet')) {
-      Navigator.of(context).push(
-          MaterialPageRoute(builder: (context) => const ChapletScreen()));
+      Navigator.of(
+        context,
+      ).push(MaterialPageRoute(builder: (context) => const ChapletScreen()));
       return;
     }
     if (lowerText.contains('rosary')) {
-      Navigator.of(context).push(MaterialPageRoute(
-        builder: (context) =>
-            RosaryDetailScreen(
-                title: l10n.holyRosary, steps: defaultRosaryList),
-      ));
+      Navigator.of(context).push(
+        MaterialPageRoute(
+          builder: (context) => RosaryDetailScreen(
+            title: l10n.holyRosary,
+            steps: defaultRosaryList,
+          ),
+        ),
+      );
       return;
     }
 
-    Navigator.of(context).push(
-      premiumPageRoute(NovenaPrayerDetailScreen(prayer: prayer)),
-    );
+    Navigator.of(
+      context,
+    ).push(premiumPageRoute(NovenaPrayerDetailScreen(prayer: prayer)));
   }
 
   @override
@@ -118,7 +126,7 @@ class PrayerCategoryScreen extends StatelessWidget {
             physics: const BouncingScrollPhysics(),
             padding: const EdgeInsets.fromLTRB(20, 10, 20, 40),
             children: [
-// Catechetical Banner Card
+              // Catechetical Banner Card
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
@@ -132,15 +140,19 @@ class PrayerCategoryScreen extends StatelessWidget {
                   ),
                   borderRadius: BorderRadius.circular(20),
                   border: Border.all(
-                      color: primaryColor.withValues(alpha: 0.25)),
+                    color: primaryColor.withValues(alpha: 0.25),
+                  ),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Row(
                       children: [
-                        Icon(Icons.auto_stories_rounded, color: goldAccent,
-                            size: 22),
+                        Icon(
+                          Icons.auto_stories_rounded,
+                          color: goldAccent,
+                          size: 22,
+                        ),
                         const SizedBox(width: 8),
                         Text(
                           'SPIRITUAL GUIDANCE',
@@ -162,7 +174,8 @@ class PrayerCategoryScreen extends StatelessWidget {
                         fontSize: 15,
                         height: 1.5,
                         color: theme.colorScheme.onSurface.withValues(
-                            alpha: 0.85),
+                          alpha: 0.85,
+                        ),
                       ),
                     ),
                   ],
@@ -180,10 +193,12 @@ class PrayerCategoryScreen extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 12),
-// Prayer Items List
+              // Prayer Items List
               ...prayers.map((prayer) {
                 final localizedName = prayer.localizedText(
-                    isAmharic: isAmharic, l10n: l10n);
+                  isAmharic: isAmharic,
+                  l10n: l10n,
+                );
 
                 return Padding(
                   padding: const EdgeInsets.only(bottom: 12),
@@ -192,9 +207,7 @@ class PrayerCategoryScreen extends StatelessWidget {
                     elevation: 0,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(16),
-                      side: BorderSide(
-                        color: theme.colorScheme.outlineVariant,
-                      ),
+                      side: BorderSide(color: theme.colorScheme.outlineVariant),
                     ),
                     child: InkWell(
                       borderRadius: BorderRadius.circular(16),
@@ -210,15 +223,15 @@ class PrayerCategoryScreen extends StatelessWidget {
                                 height: 50,
                                 width: 50,
                                 fit: BoxFit.cover,
-                                errorBuilder: (_, _, _) =>
-                                    Container(
-                                      height: 50,
-                                      width: 50,
-                                      color: primaryColor.withValues(
-                                          alpha: 0.15),
-                                      child: Icon(Icons.bookmark_rounded,
-                                          color: primaryColor),
-                                    ),
+                                errorBuilder: (_, _, _) => Container(
+                                  height: 50,
+                                  width: 50,
+                                  color: primaryColor.withValues(alpha: 0.15),
+                                  child: Icon(
+                                    Icons.bookmark_rounded,
+                                    color: primaryColor,
+                                  ),
+                                ),
                               ),
                             ),
                             const SizedBox(width: 16),
@@ -233,8 +246,10 @@ class PrayerCategoryScreen extends StatelessWidget {
                                 ),
                               ),
                             ),
-                            Icon(Icons.chevron_right_rounded,
-                                color: primaryColor.withValues(alpha: 0.7)),
+                            Icon(
+                              Icons.chevron_right_rounded,
+                              color: primaryColor.withValues(alpha: 0.7),
+                            ),
                           ],
                         ),
                       ),

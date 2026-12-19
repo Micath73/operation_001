@@ -254,11 +254,7 @@ class _BibleVerseActionPanelState extends State<BibleVerseActionPanel>
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Icon(
-                    action.icon,
-                    size: 20,
-                    color: theme.colorScheme.primary,
-                  ),
+                  Icon(action.icon, size: 20, color: theme.colorScheme.primary),
                   const SizedBox(height: 4),
                   FittedBox(
                     fit: BoxFit.scaleDown,
@@ -354,8 +350,8 @@ class _ColorCircle extends StatelessWidget {
         : l10n.bibleHighlightColor(colorName);
     final checkColor =
         ThemeData.estimateBrightnessForColor(color.base) == Brightness.dark
-            ? Colors.white
-            : const Color(0xFF221B10);
+        ? Colors.white
+        : const Color(0xFF221B10);
 
     return Semantics(
       button: true,
@@ -382,8 +378,9 @@ class _ColorCircle extends StatelessWidget {
                           width: 2.5,
                         )
                       : Border.all(
-                          color: theme.colorScheme.outlineVariant
-                              .withValues(alpha: 0.6),
+                          color: theme.colorScheme.outlineVariant.withValues(
+                            alpha: 0.6,
+                          ),
                         ),
                   boxShadow: isActive
                       ? [

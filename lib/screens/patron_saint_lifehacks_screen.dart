@@ -107,9 +107,7 @@ class _PatronSaintLifehacksScreenState
               onPressed: () => Navigator.pop(context),
             ),
             title: Text(
-              isAmharic
-                  ? 'የጠባቂ ቅዱሳን መመሪያ'
-                  : 'Patron Saint Lifehacks',
+              isAmharic ? 'የጠባቂ ቅዱሳን መመሪያ' : 'Patron Saint Lifehacks',
               style: GoogleFonts.notoSerif(
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
@@ -141,7 +139,8 @@ class _PatronSaintLifehacksScreenState
                     ? _buildEmptyState(cs, isAmharic)
                     : ListView.builder(
                         padding: const EdgeInsets.fromLTRB(16, 12, 16, 32),
-                        itemCount: filteredSaints.length + 1, // +1 for note banner
+                        itemCount:
+                            filteredSaints.length + 1, // +1 for note banner
                         itemBuilder: (context, index) {
                           if (index == 0) {
                             return _buildRespectfulNote(cs, isAmharic);
@@ -169,16 +168,11 @@ class _PatronSaintLifehacksScreenState
       decoration: BoxDecoration(
         color: cs.surfaceContainerHighest,
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: cs.outlineVariant.withValues(alpha: 0.6),
-        ),
+        border: Border.all(color: cs.outlineVariant.withValues(alpha: 0.6)),
       ),
       child: TextField(
         controller: _searchController,
-        style: GoogleFonts.notoSans(
-          fontSize: 14,
-          color: cs.onSurface,
-        ),
+        style: GoogleFonts.notoSans(fontSize: 14, color: cs.onSurface),
         decoration: InputDecoration(
           hintText: isAmharic
               ? 'ቅዱስ፣ ፈተና፣ ጭንቀት፣ ቴክኖሎጂ ወይም ጉዳይ ፈልግ…'
@@ -187,11 +181,7 @@ class _PatronSaintLifehacksScreenState
             fontSize: 13,
             color: cs.onSurfaceVariant.withValues(alpha: 0.7),
           ),
-          prefixIcon: Icon(
-            Icons.search_rounded,
-            color: cs.primary,
-            size: 22,
-          ),
+          prefixIcon: Icon(Icons.search_rounded, color: cs.primary, size: 22),
           suffixIcon: _searchQuery.isNotEmpty
               ? IconButton(
                   icon: const Icon(Icons.clear_rounded, size: 18),
@@ -201,8 +191,10 @@ class _PatronSaintLifehacksScreenState
                 )
               : null,
           border: InputBorder.none,
-          contentPadding:
-              const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          contentPadding: const EdgeInsets.symmetric(
+            horizontal: 16,
+            vertical: 12,
+          ),
         ),
       ),
     );
@@ -260,18 +252,12 @@ class _PatronSaintLifehacksScreenState
       decoration: BoxDecoration(
         color: cs.primaryContainer.withValues(alpha: 0.25),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: cs.primary.withValues(alpha: 0.2),
-        ),
+        border: Border.all(color: cs.primary.withValues(alpha: 0.2)),
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(
-            Icons.info_outline_rounded,
-            size: 18,
-            color: cs.primary,
-          ),
+          Icon(Icons.info_outline_rounded, size: 18, color: cs.primary),
           const SizedBox(width: 10),
           Expanded(
             child: Text(
@@ -304,9 +290,7 @@ class _PatronSaintLifehacksScreenState
             ),
             const SizedBox(height: 16),
             Text(
-              isAmharic
-                  ? 'ምንም ቅዱስ አልተገኘም'
-                  : 'No Patron Saints Found',
+              isAmharic ? 'ምንም ቅዱስ አልተገኘም' : 'No Patron Saints Found',
               style: GoogleFonts.notoSerif(
                 fontSize: 17,
                 fontWeight: FontWeight.w700,
@@ -375,17 +359,19 @@ class _SaintCardWidgetState extends State<SaintCardWidget> {
     final isAmharic = widget.isAmharic;
 
     final name = isAmharic ? saint.nameAm : saint.nameEn;
-    final primaryCategory =
-        isAmharic ? saint.primaryCategoryAm : saint.primaryCategoryEn;
+    final primaryCategory = isAmharic
+        ? saint.primaryCategoryAm
+        : saint.primaryCategoryEn;
     final tags = isAmharic ? saint.situationTagsAm : saint.situationTagsEn;
     final lifehack = isAmharic ? saint.lifehackAm : saint.lifehackEn;
     final invocation = isAmharic ? saint.invocationAm : saint.invocationEn;
-    final recognitionStatus =
-        isAmharic ? saint.recognitionStatusAm : saint.recognitionStatusEn;
-    final recognitionNote =
-        isAmharic ? saint.recognitionNoteAm : saint.recognitionNoteEn;
-    final fullPrayer =
-        isAmharic ? saint.fullPrayerAm : saint.fullPrayerEn;
+    final recognitionStatus = isAmharic
+        ? saint.recognitionStatusAm
+        : saint.recognitionStatusEn;
+    final recognitionNote = isAmharic
+        ? saint.recognitionNoteAm
+        : saint.recognitionNoteEn;
+    final fullPrayer = isAmharic ? saint.fullPrayerAm : saint.fullPrayerEn;
 
     return Container(
       margin: const EdgeInsets.only(bottom: 16),
@@ -408,7 +394,9 @@ class _SaintCardWidgetState extends State<SaintCardWidget> {
                 // Primary Category Badge
                 Container(
                   padding: const EdgeInsets.symmetric(
-                      horizontal: 8, vertical: 3),
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
                   decoration: BoxDecoration(
                     color: cs.primary.withValues(alpha: 0.12),
                     borderRadius: BorderRadius.circular(6),
@@ -427,7 +415,9 @@ class _SaintCardWidgetState extends State<SaintCardWidget> {
                 if (recognitionStatus.isNotEmpty)
                   Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 8, vertical: 3),
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
                     decoration: BoxDecoration(
                       color: cs.secondary.withValues(alpha: 0.12),
                       borderRadius: BorderRadius.circular(6),
@@ -445,7 +435,9 @@ class _SaintCardWidgetState extends State<SaintCardWidget> {
                 if (saint.feastDay != null && saint.feastDay!.isNotEmpty)
                   Container(
                     padding: const EdgeInsets.symmetric(
-                        horizontal: 8, vertical: 3),
+                      horizontal: 8,
+                      vertical: 3,
+                    ),
                     decoration: BoxDecoration(
                       color: cs.surface,
                       borderRadius: BorderRadius.circular(6),
@@ -513,7 +505,9 @@ class _SaintCardWidgetState extends State<SaintCardWidget> {
               const SizedBox(height: 6),
               Container(
                 padding: const EdgeInsets.symmetric(
-                    horizontal: 10, vertical: 6),
+                  horizontal: 10,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: cs.surface.withValues(alpha: 0.7),
                   borderRadius: BorderRadius.circular(8),
@@ -554,8 +548,10 @@ class _SaintCardWidgetState extends State<SaintCardWidget> {
               runSpacing: 6,
               children: tags.map((tag) {
                 return Container(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
                   decoration: BoxDecoration(
                     color: cs.surface,
                     borderRadius: BorderRadius.circular(12),
@@ -596,9 +592,7 @@ class _SaintCardWidgetState extends State<SaintCardWidget> {
               decoration: BoxDecoration(
                 color: cs.primaryContainer.withValues(alpha: 0.3),
                 borderRadius: BorderRadius.circular(12),
-                border: Border.all(
-                  color: cs.primary.withValues(alpha: 0.2),
-                ),
+                border: Border.all(color: cs.primary.withValues(alpha: 0.2)),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -663,7 +657,10 @@ class _SaintCardWidgetState extends State<SaintCardWidget> {
                 },
                 borderRadius: BorderRadius.circular(8),
                 child: Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 4, horizontal: 2),
+                  padding: const EdgeInsets.symmetric(
+                    vertical: 4,
+                    horizontal: 2,
+                  ),
                   child: Row(
                     children: [
                       Icon(
@@ -677,11 +674,11 @@ class _SaintCardWidgetState extends State<SaintCardWidget> {
                       Text(
                         isAmharic
                             ? (_isFullPrayerExpanded
-                                ? 'ባህላዊ ሙሉ ጸሎት ደብቅ'
-                                : 'ባህላዊ ሙሉ ጸሎት አንብብ')
+                                  ? 'ባህላዊ ሙሉ ጸሎት ደብቅ'
+                                  : 'ባህላዊ ሙሉ ጸሎት አንብብ')
                             : (_isFullPrayerExpanded
-                                ? 'Hide Traditional Prayer'
-                                : 'Read Full Traditional Prayer'),
+                                  ? 'Hide Traditional Prayer'
+                                  : 'Read Full Traditional Prayer'),
                         style: GoogleFonts.notoSans(
                           fontSize: 12,
                           fontWeight: FontWeight.w600,
@@ -728,11 +725,11 @@ class _SaintCardWidgetState extends State<SaintCardWidget> {
                               size: 15,
                               color: cs.primary,
                             ),
-                            tooltip:
-                                isAmharic ? 'ጸሎቱን ቅዳ' : 'Copy full prayer',
+                            tooltip: isAmharic ? 'ጸሎቱን ቅዳ' : 'Copy full prayer',
                             onPressed: () {
                               Clipboard.setData(
-                                  ClipboardData(text: fullPrayer));
+                                ClipboardData(text: fullPrayer),
+                              );
                               final l10n = AppLocalizations.of(context);
                               AppToast.success(context, l10n.fullPrayerCopied);
                             },

@@ -57,7 +57,8 @@ class PrayerCompletionScreen extends StatefulWidget {
     this.detailLabelAm,
     this.subtitleEn,
     this.subtitleAm,
-    this.bgImagePath = 'assets/wmremove-transformed (9).jpeg', // Updated fallback!
+    this.bgImagePath =
+        'assets/wmremove-transformed (9).jpeg', // Updated fallback!
     this.completionId,
   });
 
@@ -87,16 +88,17 @@ class _PrayerCompletionScreenState extends State<PrayerCompletionScreen>
   @override
   void initState() {
     super.initState();
-    _enter = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1800),
-    )..addListener(() {
-      if (!_buzzed && _enter.value >= 0.62) {
-        _buzzed = true;
-        HapticFeedback.mediumImpact(); // the check has just landed
-      }
-      _tryStartCount();
-    });
+    _enter =
+        AnimationController(
+          vsync: this,
+          duration: const Duration(milliseconds: 1800),
+        )..addListener(() {
+          if (!_buzzed && _enter.value >= 0.62) {
+            _buzzed = true;
+            HapticFeedback.mediumImpact(); // the check has just landed
+          }
+          _tryStartCount();
+        });
     _count = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1100),
@@ -221,22 +223,22 @@ class _PrayerCompletionScreenState extends State<PrayerCompletionScreen>
     // The screen is always dark, so make sure the accent is bright enough.
     return hsl.lightness < 0.6
         ? hsl
-        .withLightness(0.68)
-        .withSaturation(math.min(hsl.saturation, 0.75))
-        .toColor()
+              .withLightness(0.68)
+              .withSaturation(math.min(hsl.saturation, 0.75))
+              .toColor()
         : base;
   }
 
   String _t(String en, String am) => widget.isAmharic ? am : en;
 
   TextStyle _style(
-      double size, {
-        FontWeight? weight,
-        Color color = Colors.white,
-        double spacing = 0,
-        bool italic = false,
-        double? height,
-      }) {
+    double size, {
+    FontWeight? weight,
+    Color color = Colors.white,
+    double spacing = 0,
+    bool italic = false,
+    double? height,
+  }) {
     final am = widget.isAmharic;
     return TextStyle(
       fontSize: size,
@@ -278,10 +280,11 @@ class _PrayerCompletionScreenState extends State<PrayerCompletionScreen>
     final now = DateTime.now();
     final weekDates = List.generate(
       7,
-          (i) => DateTime(now.year, now.month, now.day - (6 - i)),
+      (i) => DateTime(now.year, now.month, now.day - (6 - i)),
     );
-    final blessing = _kBlessings[
-    now.difference(DateTime(now.year)).inDays % _kBlessings.length];
+    final blessing =
+        _kBlessings[now.difference(DateTime(now.year)).inDays %
+            _kBlessings.length];
 
     return PopScope(
       canPop: false, // system back should land home, not on the prayer screen
@@ -364,8 +367,11 @@ class _PrayerCompletionScreenState extends State<PrayerCompletionScreen>
                                     textAlign: TextAlign.center,
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
-                                    style: _style(15,
-                                        color: accent, italic: true),
+                                    style: _style(
+                                      15,
+                                      color: accent,
+                                      italic: true,
+                                    ),
                                   ),
                                 ),
                               ],
@@ -411,10 +417,7 @@ class _PrayerCompletionScreenState extends State<PrayerCompletionScreen>
                                 start: 0.80,
                                 end: 1.0,
                                 child: _PrimaryButton(
-                                  label: _t(
-                                    'RETURN HOME',
-                                    'ወደ መነሻ ገጽ ተመለስ',
-                                  ),
+                                  label: _t('RETURN HOME', 'ወደ መነሻ ገጽ ተመለስ'),
                                   accent: accent,
                                   shine: _enter,
                                   isAmharic: widget.isAmharic,
@@ -450,7 +453,9 @@ class _PrayerCompletionScreenState extends State<PrayerCompletionScreen>
             animation: _count,
             // The flame pops once, only when the streak really grew.
             builder: (_, child) => Transform.scale(
-              scale: increased ? 1 + 0.25 * math.sin(math.pi * _count.value) : 1,
+              scale: increased
+                  ? 1 + 0.25 * math.sin(math.pi * _count.value)
+                  : 1,
               child: child,
             ),
             child: ShaderMask(
@@ -470,35 +475,44 @@ class _PrayerCompletionScreenState extends State<PrayerCompletionScreen>
           const SizedBox(height: 2),
           _statsReady
               ? CountUpText(
-            animation: _count,
-            from: _fromStreak,
-            to: _streak,
-            start: 0,
-            end: 1,
-            style: bigStyle,
-          )
+                  animation: _count,
+                  from: _fromStreak,
+                  to: _streak,
+                  start: 0,
+                  end: 1,
+                  style: bigStyle,
+                )
               : Text('–', style: bigStyle),
           const SizedBox(height: 4),
           Text(
             _t('DAY STREAK', 'ተከታታይ ቀናት'),
-            style: _style(12,
-                color: Colors.white60, weight: FontWeight.w600, spacing: 1.6),
+            style: _style(
+              12,
+              color: Colors.white60,
+              weight: FontWeight.w600,
+              spacing: 1.6,
+            ),
           ),
           if (milestone) ...[
             const SizedBox(height: 10),
             AnimatedBuilder(
               animation: _count,
               builder: (_, child) {
-                final t = Interval(0.5, 1.0, curve: Curves.easeOutBack)
-                    .transform(_count.value);
+                final t = Interval(
+                  0.5,
+                  1.0,
+                  curve: Curves.easeOutBack,
+                ).transform(_count.value);
                 return Opacity(
                   opacity: t < 0 ? 0 : (t > 1 ? 1 : t),
                   child: Transform.scale(scale: t, child: child),
                 );
               },
               child: Container(
-                padding:
-                const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 5,
+                ),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(20),
                   color: accent.withValues(alpha: 0.14),
@@ -511,8 +525,7 @@ class _PrayerCompletionScreenState extends State<PrayerCompletionScreen>
                     const SizedBox(width: 6),
                     Text(
                       _t('Milestone · $_streak days', 'ምዕራፍ · $_streak ቀናት'),
-                      style: _style(12,
-                          color: accent, weight: FontWeight.w600),
+                      style: _style(12, color: accent, weight: FontWeight.w600),
                     ),
                   ],
                 ),
@@ -564,12 +577,17 @@ class _PrayerCompletionScreenState extends State<PrayerCompletionScreen>
             AnimatedBuilder(
               animation: _count,
               builder: (_, child) {
-                final t = Interval(0.7, 1.0, curve: Curves.easeOut)
-                    .transform(_count.value);
+                final t = Interval(
+                  0.7,
+                  1.0,
+                  curve: Curves.easeOut,
+                ).transform(_count.value);
                 return Opacity(
                   opacity: t,
                   child: Transform.translate(
-                      offset: Offset(0, (1 - t) * 8), child: child),
+                    offset: Offset(0, (1 - t) * 8),
+                    child: child,
+                  ),
                 );
               },
               child: Padding(
@@ -582,13 +600,13 @@ class _PrayerCompletionScreenState extends State<PrayerCompletionScreen>
             ),
           _statsReady
               ? CountUpText(
-            animation: _count,
-            from: _fromTotal,
-            to: _total,
-            start: 0,
-            end: 1,
-            style: numStyle,
-          )
+                  animation: _count,
+                  from: _fromTotal,
+                  to: _total,
+                  start: 0,
+                  end: 1,
+                  style: numStyle,
+                )
               : Text('–', style: numStyle),
           const Icon(Icons.chevron_right_rounded, color: Colors.white54),
         ],
@@ -617,22 +635,22 @@ class _Backdrop extends StatelessWidget {
           child: path == null
               ? const ColoredBox(color: _kBg)
               : ImageFiltered(
-            imageFilter: ImageFilter.blur(
-              sigmaX: 12,
-              sigmaY: 12,
-              tileMode: TileMode.mirror,
-            ),
-            child: Image.asset(
-              path!,
-              fit: BoxFit.cover,
-              cacheWidth: 540,
-              filterQuality: FilterQuality.medium,
-              errorBuilder: (context, error, stack) {
-                debugPrint('Completion background missing: $path');
-                return const ColoredBox(color: _kBg);
-              },
-            ),
-          ),
+                  imageFilter: ImageFilter.blur(
+                    sigmaX: 12,
+                    sigmaY: 12,
+                    tileMode: TileMode.mirror,
+                  ),
+                  child: Image.asset(
+                    path!,
+                    fit: BoxFit.cover,
+                    cacheWidth: 540,
+                    filterQuality: FilterQuality.medium,
+                    errorBuilder: (context, error, stack) {
+                      debugPrint('Completion background missing: $path');
+                      return const ColoredBox(color: _kBg);
+                    },
+                  ),
+                ),
         ),
         DecoratedBox(
           decoration: BoxDecoration(
@@ -679,8 +697,11 @@ class _RippleRings extends StatelessWidget {
   }
 
   Widget _ring(double delay) {
-    final t = Interval(0.62 + delay, 1.0, curve: Curves.easeOutCubic)
-        .transform(animation.value);
+    final t = Interval(
+      0.62 + delay,
+      1.0,
+      curve: Curves.easeOutCubic,
+    ).transform(animation.value);
     if (t <= 0 || t >= 1) return const SizedBox.shrink();
     final d = size * (0.8 + 0.8 * t);
     return Container(
@@ -826,8 +847,11 @@ class _WeekDots extends StatelessWidget {
           animation: reveal,
           builder: (context, _) {
             final t = flags[i]
-                ? Interval(0.05 * i, 0.05 * i + 0.5, curve: Curves.easeOutBack)
-                .transform(reveal.value)
+                ? Interval(
+                    0.05 * i,
+                    0.05 * i + 0.5,
+                    curve: Curves.easeOutBack,
+                  ).transform(reveal.value)
                 : 0.0;
             final a = t < 0 ? 0.0 : (t > 1 ? 1.0 : t);
             return Container(
@@ -843,8 +867,11 @@ class _WeekDots extends StatelessWidget {
               ),
               child: Transform.scale(
                 scale: t,
-                child: const Icon(Icons.check_rounded,
-                    size: 18, color: Colors.black87),
+                child: const Icon(
+                  Icons.check_rounded,
+                  size: 18,
+                  color: Colors.black87,
+                ),
               ),
             );
           },
@@ -917,8 +944,11 @@ class _PrimaryButton extends StatelessWidget {
                   child: AnimatedBuilder(
                     animation: shine,
                     builder: (context, _) {
-                      final p = Interval(0.82, 1.0, curve: Curves.easeInOut)
-                          .transform(shine.value);
+                      final p = Interval(
+                        0.82,
+                        1.0,
+                        curve: Curves.easeInOut,
+                      ).transform(shine.value);
                       return DecoratedBox(
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
@@ -1001,8 +1031,7 @@ class _HistoryDialogState extends State<_HistoryDialog> {
 
   String _t(String en, String am) => widget.isAmharic ? am : en;
 
-  TextStyle _s(double size,
-      {Color color = Colors.white, FontWeight? weight}) =>
+  TextStyle _s(double size, {Color color = Colors.white, FontWeight? weight}) =>
       TextStyle(
         fontSize: size,
         color: color,
@@ -1024,20 +1053,26 @@ class _HistoryDialogState extends State<_HistoryDialog> {
           style: _s(18, weight: FontWeight.w700),
         ),
         content: Text(
-          _t('Do you want to reset all of today\'s logged prayers?',
-              'የዛሬውን የጸሎት መዝገብ በሙሉ ማጽዳት ይፈልጋሉ?'),
+          _t(
+            'Do you want to reset all of today\'s logged prayers?',
+            'የዛሬውን የጸሎት መዝገብ በሙሉ ማጽዳት ይፈልጋሉ?',
+          ),
           style: _s(14, color: Colors.white70),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx, false),
-            child: Text(_t('Cancel', 'ተመለስ'),
-                style: _s(14, color: Colors.white60)),
+            child: Text(
+              _t('Cancel', 'ተመለስ'),
+              style: _s(14, color: Colors.white60),
+            ),
           ),
           TextButton(
             onPressed: () => Navigator.pop(ctx, true),
-            child: Text(_t('Reset', 'አጽዳ'),
-                style: _s(14, color: Colors.redAccent)),
+            child: Text(
+              _t('Reset', 'አጽዳ'),
+              style: _s(14, color: Colors.redAccent),
+            ),
           ),
         ],
       ),
@@ -1124,8 +1159,10 @@ class _HistoryDialogState extends State<_HistoryDialog> {
                   if (rows.isEmpty) {
                     return Center(
                       child: Text(
-                        _t('No prayer records found for this filter.',
-                            'በዚህ ጊዜ ውስጥ የተመዘገበ ጸሎት የለም'),
+                        _t(
+                          'No prayer records found for this filter.',
+                          'በዚህ ጊዜ ውስጥ የተመዘገበ ጸሎት የለም',
+                        ),
                         textAlign: TextAlign.center,
                         style: _s(14, color: Colors.white70),
                       ),
@@ -1135,17 +1172,21 @@ class _HistoryDialogState extends State<_HistoryDialog> {
                     itemCount: rows.length,
                     itemBuilder: (context, i) {
                       final e = rows[i];
-                      final dt =
-                      DateTime.tryParse('${e['completed_at']}')?.toLocal();
+                      final dt = DateTime.tryParse(
+                        '${e['completed_at']}',
+                      )?.toLocal();
                       final when = dt == null
                           ? ''
                           : '${loc.formatTimeOfDay(TimeOfDay.fromDateTime(dt))}'
-                          ' · ${loc.formatMediumDate(dt)}';
+                                ' · ${loc.formatMediumDate(dt)}';
                       return ListTile(
                         dense: true,
                         contentPadding: EdgeInsets.zero,
-                        leading: Icon(Icons.check_circle_outline,
-                            color: widget.accent, size: 18),
+                        leading: Icon(
+                          Icons.check_circle_outline,
+                          color: widget.accent,
+                          size: 18,
+                        ),
                         title: Text(
                           e['prayer_name'] as String? ?? _t('Prayer', 'ጸሎት'),
                           style: _s(14, weight: FontWeight.w600),
@@ -1166,13 +1207,14 @@ class _HistoryDialogState extends State<_HistoryDialog> {
       actions: [
         TextButton(
           onPressed: _confirmReset,
-          child: Text(_t('Reset today', 'የዛሬን አጽዳ'),
-              style: _s(13, color: Colors.redAccent)),
+          child: Text(
+            _t('Reset today', 'የዛሬን አጽዳ'),
+            style: _s(13, color: Colors.redAccent),
+          ),
         ),
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: Text(_t('Close', 'ዝጋ'),
-              style: _s(14, color: widget.accent)),
+          child: Text(_t('Close', 'ዝጋ'), style: _s(14, color: widget.accent)),
         ),
       ],
     );

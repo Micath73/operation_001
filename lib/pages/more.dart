@@ -51,7 +51,9 @@ class UserMore extends StatelessWidget {
                         'System Default',
                         style: TextStyle(fontWeight: FontWeight.w600),
                       ),
-                      subtitle: const Text('Matches your phone\'s system theme'),
+                      subtitle: const Text(
+                        'Matches your phone\'s system theme',
+                      ),
                       secondary: Icon(
                         Icons.brightness_auto_rounded,
                         color: theme.colorScheme.primary,

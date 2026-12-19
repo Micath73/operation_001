@@ -43,7 +43,7 @@ class _JoyfulScreenState extends State<JoyfulScreen> {
       titleEn: 'Sign Of The Cross',
       titleAm: 'የመስቀል ምልክት',
       contentEn:
-      'In The Name Of The Father,\nAnd Of The Son,\nAnd Of The Holy Spirit.\nAmen',
+          'In The Name Of The Father,\nAnd Of The Son,\nAnd Of The Holy Spirit.\nAmen',
       contentAm: 'በስመ አብ ወወልድ ወመንፈስ ቅዱስ አሐዱ አምላክ አሜን።',
       imagePath: 'assets/wmremove-transformed (3).jpeg',
     ),
@@ -52,9 +52,9 @@ class _JoyfulScreenState extends State<JoyfulScreen> {
       titleEn: 'The Apostles\' Creed',
       titleAm: 'የሐዋርያት እምነት',
       contentEn:
-      'I believe in God, the Father almighty, Creator of heaven and earth, and in Jesus Christ, His only Son, our Lord, who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died and was buried; He descended into hell; on the third day He rose again from the dead; He ascended into heaven, and seated at the right hand of God, the Father almighty; from thence He shall come to judge, the living and the dead. I believe in the Holy Spirit, the holy Catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body and life everlasting.\nAmen!',
+          'I believe in God, the Father almighty, Creator of heaven and earth, and in Jesus Christ, His only Son, our Lord, who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died and was buried; He descended into hell; on the third day He rose again from the dead; He ascended into heaven, and seated at the right hand of God, the Father almighty; from thence He shall come to judge, the living and the dead. I believe in the Holy Spirit, the holy Catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body and life everlasting.\nAmen!',
       contentAm:
-      'ሁሉን በሚችል ሰማይንና ምድርን በፈጠረ\nበእግዚአብሔር አብ አምናለሁ፡፡\nአንድ ልጁ በሆነዉ በጌታችን\nበኢየሱስ ክርስቶስ አምናለሁ፤\nእሱ በመንፋስ ቅዱስ ተጸንሶ\nከድንግል ማርያም ተወለደ፡፡\nበጴንጤናዊው ጲላጦስ ዘመን ተሰቃየ፣\nተሰቀለ፣ ሞተ፣ ተቀበረ፣\nወደ ሲኦል ወረደ፣\nበሶስተኛው ቀን ከሙታን ተለይቶ ተነሣ፣\nወደ ሰማይ ወጣ፣\nሁሉን በሚችል በእግዚአብሔር አብ ቀኝ ተቀመጠ፣\nያሉትንና የሞቱትን ሊፈርድ ዳግመኛ ይመጣል፣\n በመንፈስ ቅዱስም አምናለሁ፣\nየሁሉም በሆነችው በቅድስት ቤተክርስቲያን\nበቅዱሳንም አንድነት አምናለሁ፣\nበኃጢአት ስርየት፣\nበሙታን ትንሣኤ፣\nበዘላለም ሕይወት አምናለሁ፡፡\nአሜን!',
+          'ሁሉን በሚችል ሰማይንና ምድርን በፈጠረ\nበእግዚአብሔር አብ አምናለሁ፡፡\nአንድ ልጁ በሆነዉ በጌታችን\nበኢየሱስ ክርስቶስ አምናለሁ፤\nእሱ በመንፋስ ቅዱስ ተጸንሶ\nከድንግል ማርያም ተወለደ፡፡\nበጴንጤናዊው ጲላጦስ ዘመን ተሰቃየ፣\nተሰቀለ፣ ሞተ፣ ተቀበረ፣\nወደ ሲኦል ወረደ፣\nበሶስተኛው ቀን ከሙታን ተለይቶ ተነሣ፣\nወደ ሰማይ ወጣ፣\nሁሉን በሚችል በእግዚአብሔር አብ ቀኝ ተቀመጠ፣\nያሉትንና የሞቱትን ሊፈርድ ዳግመኛ ይመጣል፣\n በመንፈስ ቅዱስም አምናለሁ፣\nየሁሉም በሆነችው በቅድስት ቤተክርስቲያን\nበቅዱሳንም አንድነት አምናለሁ፣\nበኃጢአት ስርየት፣\nበሙታን ትንሣኤ፣\nበዘላለም ሕይወት አምናለሁ፡፡\nአሜን!',
       imagePath: 'assets/wmremove-transformed (3).jpeg',
     ),
     PrayerStep(
@@ -62,9 +62,9 @@ class _JoyfulScreenState extends State<JoyfulScreen> {
       titleEn: 'Our Father',
       titleAm: 'አባታችን ሆይ',
       contentEn:
-      'Our Father, who art in heaven, hallowed be thy name; thy kingdom come; thy will be done on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil.\nAmen!',
+          'Our Father, who art in heaven, hallowed be thy name; thy kingdom come; thy will be done on earth as it is in heaven. Give us this day our daily bread; and forgive us our trespasses as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil.\nAmen!',
       contentAm:
-      'በሰማይ የምትኖር አባታችን ሆይ፣ስምህ ይመስገን፣መንግሥትህ ትምጣ፡ፈቃድህ በሰማይ እንደሆነ:እንዲሁም በምድር ይሁን። የዕለት እንጀራችንን ዛሬ ስጠን፤እኛ የበደሉንን ይቅር እንደምንል:በደላችንን ይቅር በልልን፤ከክፉ ሁሉ ሰውርን እንጂ ወደ ፈተና አታግባን፡፡ መንግስት ኃይልና ክብር ለዘለዓለም ያንተ ነውና፡፡\nአሜን!',
+          'በሰማይ የምትኖር አባታችን ሆይ፣ስምህ ይመስገን፣መንግሥትህ ትምጣ፡ፈቃድህ በሰማይ እንደሆነ:እንዲሁም በምድር ይሁን። የዕለት እንጀራችንን ዛሬ ስጠን፤እኛ የበደሉንን ይቅር እንደምንል:በደላችንን ይቅር በልልን፤ከክፉ ሁሉ ሰውርን እንጂ ወደ ፈተና አታግባን፡፡ መንግስት ኃይልና ክብር ለዘለዓለም ያንተ ነውና፡፡\nአሜን!',
       imagePath: 'assets/wmremove-transformed (3).jpeg',
     ),
     PrayerStep(
@@ -72,9 +72,9 @@ class _JoyfulScreenState extends State<JoyfulScreen> {
       titleEn: 'Hail Mary',
       titleAm: 'ጸጋ የመላሽ',
       contentEn:
-      'Hail Mary, full of grace, the Lord is with you; Blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners now and at the hour of our death.\nAmen!',
+          'Hail Mary, full of grace, the Lord is with you; Blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners now and at the hour of our death.\nAmen!',
       contentAm:
-      'ጸጋ የመላሽ ማርይም ሆይ:ሰላም ላንቺ ይሁን፣እግዚአብሔር ካንቺ ጋር ነው፣ከሴቶች ሁሉ የተባረክሽ ነሽ፣የሆድሽም ፍሬ ኢየሱስ የተባረከ ነው፡፡ ቅድስት ማርያም የአምላክ እናት:ለኛ ለኃጢአተኞች:አሁንም በሞታችንም ጊዜ ለምኝልን፡፡\nአሜን።',
+          'ጸጋ የመላሽ ማርይም ሆይ:ሰላም ላንቺ ይሁን፣እግዚአብሔር ካንቺ ጋር ነው፣ከሴቶች ሁሉ የተባረክሽ ነሽ፣የሆድሽም ፍሬ ኢየሱስ የተባረከ ነው፡፡ ቅድስት ማርያም የአምላክ እናት:ለኛ ለኃጢአተኞች:አሁንም በሞታችንም ጊዜ ለምኝልን፡፡\nአሜን።',
       imagePath: 'assets/wmremove-transformed (3).jpeg',
     ),
     PrayerStep(
@@ -82,9 +82,8 @@ class _JoyfulScreenState extends State<JoyfulScreen> {
       titleEn: 'Glory Be',
       titleAm: 'ስብሐት ለአብ',
       contentEn:
-      'Glory be to the Father,\nand to the Son,\nand to the Holy Spirit;\nas it was in the beginning,\nis now, and ever shall be,\nworld without end.\nAmen!',
-      contentAm:
-      'ለአብ:ለወልድና:ለመንፈስ ቅዱስ ምስጋና ይሁን\nአሁንም ዘወትርም ለዘለዓለምም::\nአሜን!',
+          'Glory be to the Father,\nand to the Son,\nand to the Holy Spirit;\nas it was in the beginning,\nis now, and ever shall be,\nworld without end.\nAmen!',
+      contentAm: 'ለአብ:ለወልድና:ለመንፈስ ቅዱስ ምስጋና ይሁን\nአሁንም ዘወትርም ለዘለዓለምም::\nአሜን!',
       imagePath: 'assets/wmremove-transformed (3).jpeg',
     ),
     PrayerStep(
@@ -92,16 +91,16 @@ class _JoyfulScreenState extends State<JoyfulScreen> {
       titleEn: 'Fatima Prayer',
       titleAm: 'የፋጢማ ጸሎት',
       contentEn:
-      'O my Jesus,\nforgive us our sins,\nsave us from the fires of hell;\nlead all souls to Heaven,\nespecially those who have\nmost need of your mercy.\nAmen.',
+          'O my Jesus,\nforgive us our sins,\nsave us from the fires of hell;\nlead all souls to Heaven,\nespecially those who have\nmost need of your mercy.\nAmen.',
       contentAm:
-      'አቤቱ ጌታዬ ኢየሱስ ሆይ፡\nኃጢአታችንን ይቅር በለን፡\nከገሃነም እሳት አድነን፡\nነፍሳትን ሁሉ ወደ መንግሥተ ሰማያት አግባ። አሜን።',
+          'አቤቱ ጌታዬ ኢየሱስ ሆይ፡\nኃጢአታችንን ይቅር በለን፡\nከገሃነም እሳት አድነን፡\nነፍሳትን ሁሉ ወደ መንግሥተ ሰማያት አግባ። አሜን።',
       imagePath: 'assets/wmremove-transformed (3).jpeg',
     ),
     PrayerStep(
       titleEn: "First Joyful Mystery",
       titleAm: "አንደኛ የደስታ ምስጢር",
       contentEn:
-      "The Annunciation.\n\n"
+          "The Annunciation.\n\n"
           "\"In the sixth month\n"
           "the angel Gabriel was sent from God\n"
           "to a city of Galilee named Nazareth,\n"
@@ -109,7 +108,7 @@ class _JoyfulScreenState extends State<JoyfulScreen> {
           "and the virgin's name was Mary\"\n"
           "(Lk 1:26-27)",
       contentAm:
-      "ቅዱስ ገብርኤል\n"
+          "ቅዱስ ገብርኤል\n"
           "ከሰማይ መጥቶ ለድንግል ማርያም እንዲህ አላት፡፡\n"
           "ጸጋ የሞላሽ ሰላም ላንቺ!\n"
           "ወንድ ልጅ ትወልጅያለሽ\n"
@@ -125,7 +124,7 @@ class _JoyfulScreenState extends State<JoyfulScreen> {
       titleEn: "Second Joyful Mystery",
       titleAm: "ሁለተኛ የደስታ ምስጢር",
       contentEn:
-      "The Visitation.\n\n"
+          "The Visitation.\n\n"
           "\"In those days\n"
           "Mary arose and went with haste into the hill country,\n"
           "to a city of Judah,\n"
@@ -137,7 +136,7 @@ class _JoyfulScreenState extends State<JoyfulScreen> {
           "'Blessed are you among women, and blessed is the fruit of your womb!'\"\n"
           "(Lk 1:39-42)",
       contentAm:
-      "እመቤታችን ድንግል ማርያም\n"
+          "እመቤታችን ድንግል ማርያም\n"
           " የቅድስት ኤልሳቤጥን መፅነስ በሰማች ጊዜ\n"
           "ልትጎበኛት ወደ እሷ መሄድዋን:\n"
           " በእርስዋም ዘንድ ሶስት ወር መቀመጧን ማሰብ ነው፡፡\n"
@@ -149,7 +148,7 @@ class _JoyfulScreenState extends State<JoyfulScreen> {
       titleEn: "Third Joyful Mystery",
       titleAm: "ሶስተኛ የደስታ ምስጢር",
       contentEn:
-      "The Birth of Our Lord.\n\n"
+          "The Birth of Our Lord.\n\n"
           "\"In those days\n"
           "a decree went out from Caesar Augustus\n"
           "that all the world should be enrolled.\n"
@@ -168,7 +167,7 @@ class _JoyfulScreenState extends State<JoyfulScreen> {
           "because there was no place for them in the inn.\"\n"
           "(Lk 2:1-7)",
       contentAm:
-      "እመቤታችን\n"
+          "እመቤታችን\n"
           "ጌታችን ኢየሱስ ክርስቶስን የምትወልድበት ቀን በደረሰ ጊዜ\n"
           "በቤተልሔም በከብቶች በረት መውለድዋን ማሰብ ነው::\n"
           "የምስጢሩ ፍሬ ሐሳብ፡\n"
@@ -179,7 +178,7 @@ class _JoyfulScreenState extends State<JoyfulScreen> {
       titleEn: "Fourth Joyful Mystery",
       titleAm: "አራተኛ የደስታ ምስጢር",
       contentEn:
-      "The Presentation in the Temple.\n\n"
+          "The Presentation in the Temple.\n\n"
           "\"And at the end of eight days,\n"
           "when he was circumcised,\n"
           "he was called Jesus,\n"
@@ -193,7 +192,7 @@ class _JoyfulScreenState extends State<JoyfulScreen> {
           "'a pair of turtledoves, or two young pigeons.'\"\n"
           "(Lk 2:21-24)",
       contentAm:
-      "እመቤታችን ማርያም\n"
+          "እመቤታችን ማርያም\n"
           "ጌታችን ከወለደች በኋላ ወደ ቤተመቅደስ ወስዳ\n"
           "ቅዱስ ስምኦንም እርሱን በብዙ ደስታ መቀበሉን ማሰብ ነው::\n"
           "የምስጢሩ ፍሬ ሐሳብ፡\n"
@@ -204,7 +203,7 @@ class _JoyfulScreenState extends State<JoyfulScreen> {
       titleEn: "Fifth Joyful Mystery",
       titleAm: "አምስተኛ የደስታ ምስጢር",
       contentEn:
-      "The finding of Jesus in the temple.\n\n"
+          "The finding of Jesus in the temple.\n\n"
           "\"Now his parents went to Jerusalem every year\n"
           "at the feast of the Passover.\n"
           "And when he was twelve years old,\n"
@@ -218,7 +217,7 @@ class _JoyfulScreenState extends State<JoyfulScreen> {
           "and all who heard him were amazed at his understanding and his answers\"\n"
           "(Lk 2:41-47)",
       contentAm:
-      "ጌታችን ኢየሱስ\n"
+          "ጌታችን ኢየሱስ\n"
           "በተወለደ በአሥራ ሁለት ዓመቱ\n"
           "እመቤታችን ማርያም ሳታውቅ በኢየሩሳሌም\n"
           "የእግዚአብሔር ህግ በሚያስተምሩት መካከል መገኘቱን ማሰብ ነው::\n"
@@ -340,9 +339,11 @@ class _JoyfulScreenState extends State<JoyfulScreen> {
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) => const RosaryConclusionScreen(
-                                  bgImagePath: 'assets/wmremove-transformed (3).jpeg',
-                                ),
+                                builder: (context) =>
+                                    const RosaryConclusionScreen(
+                                      bgImagePath:
+                                          'assets/wmremove-transformed (3).jpeg',
+                                    ),
                               ),
                             );
                           },

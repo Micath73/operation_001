@@ -36,9 +36,9 @@ void main() {
                   theme: theme,
                   builder: (context, child) {
                     return MediaQuery(
-                      data: MediaQuery.of(context).copyWith(
-                        textScaler: TextScaler.linear(textScale),
-                      ),
+                      data: MediaQuery.of(
+                        context,
+                      ).copyWith(textScaler: TextScaler.linear(textScale)),
                       child: Scaffold(body: Center(child: child)),
                     );
                   },
@@ -67,9 +67,9 @@ void main() {
                   theme: theme,
                   builder: (context, child) {
                     return MediaQuery(
-                      data: MediaQuery.of(context).copyWith(
-                        textScaler: TextScaler.linear(textScale),
-                      ),
+                      data: MediaQuery.of(
+                        context,
+                      ).copyWith(textScaler: TextScaler.linear(textScale)),
                       child: Scaffold(body: Center(child: child)),
                     );
                   },
@@ -98,9 +98,9 @@ void main() {
               theme: AppTheme.lightTheme,
               builder: (context, child) {
                 return MediaQuery(
-                  data: MediaQuery.of(context).copyWith(
-                    textScaler: TextScaler.linear(textScale),
-                  ),
+                  data: MediaQuery.of(
+                    context,
+                  ).copyWith(textScaler: TextScaler.linear(textScale)),
                   child: Builder(
                     builder: (ctx) {
                       final textScaler = MediaQuery.textScalerOf(ctx);
@@ -109,7 +109,8 @@ void main() {
                       final titleLineHeight = isAmharic
                           ? FolioCardSpec.titleLineHeightAm
                           : FolioCardSpec.titleLineHeightEn;
-                      final minExpected = FolioCardSpec.sheetHeight +
+                      final minExpected =
+                          FolioCardSpec.sheetHeight +
                           FolioCardSpec.gapBelowSheet +
                           textScaler.scale(11 * 1.3) +
                           FolioCardSpec.gapBelowCategory +

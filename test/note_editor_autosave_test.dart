@@ -151,7 +151,10 @@ void main() {
 
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byKey(const ValueKey('note-body-field')), 'Auto saved reflection');
+    await tester.enterText(
+      find.byKey(const ValueKey('note-body-field')),
+      'Auto saved reflection',
+    );
     await tester.pump(const Duration(milliseconds: 700));
     await tester.pumpAndSettle();
 
@@ -186,7 +189,10 @@ void main() {
 
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byKey(const ValueKey('note-body-field')), 'Updated draft');
+    await tester.enterText(
+      find.byKey(const ValueKey('note-body-field')),
+      'Updated draft',
+    );
     await tester.pump(const Duration(milliseconds: 700));
     await tester.pumpAndSettle();
 
@@ -219,7 +225,10 @@ void main() {
 
     await tester.tap(find.text('open'));
     await tester.pumpAndSettle();
-    await tester.enterText(find.byKey(const ValueKey('note-body-field')), 'Changed draft');
+    await tester.enterText(
+      find.byKey(const ValueKey('note-body-field')),
+      'Changed draft',
+    );
     await tester.tap(find.text('Delete'));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(TextButton, 'Delete').last);

@@ -24,8 +24,7 @@ void main() {
     String? lessonTitleAm,
     DateTime? updated,
   }) {
-    final time =
-        updated ?? DateTime(2026, 1, 1).add(Duration(minutes: id));
+    final time = updated ?? DateTime(2026, 1, 1).add(Duration(minutes: id));
     return LessonNote(
       id: id,
       lessonId: lessonId,
@@ -50,8 +49,7 @@ void main() {
     String? reference,
     DateTime? updated,
   }) {
-    final time =
-        updated ?? DateTime(2026, 1, 1).add(Duration(minutes: id));
+    final time = updated ?? DateTime(2026, 1, 1).add(Duration(minutes: id));
     return LessonNote(
       id: id,
       lessonId: 'bible:$bookId:$chapter:$start',
@@ -236,51 +234,57 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('search matches title, body, quote, lesson titles and reference', (
-    tester,
-  ) async {
-    await pumpNotes(
-      tester,
-      notes: [
-        note(1, title: 'Alpha title', body: 'plain'),
-        note(2, body: 'Beta body'),
-        note(3, body: 'Gamma', lessonTitle: 'Delta lesson'),
-        note(4, body: 'Epsilon', lessonTitle: 'Lesson', lessonTitleAm: 'ኤፍ ትምህርት'),
-        bibleNote(5, reference: 'Genesis 1:1 (NABRE)'),
-      ],
-    );
-
-    Future<void> search(String text) async {
-      await tester.enterText(
-        find.byKey(const ValueKey('notes-search-field')),
-        text,
+  testWidgets(
+    'search matches title, body, quote, lesson titles and reference',
+    (tester) async {
+      await pumpNotes(
+        tester,
+        notes: [
+          note(1, title: 'Alpha title', body: 'plain'),
+          note(2, body: 'Beta body'),
+          note(3, body: 'Gamma', lessonTitle: 'Delta lesson'),
+          note(
+            4,
+            body: 'Epsilon',
+            lessonTitle: 'Lesson',
+            lessonTitleAm: 'ኤፍ ትምህርት',
+          ),
+          bibleNote(5, reference: 'Genesis 1:1 (NABRE)'),
+        ],
       );
-      await tester.pumpAndSettle();
-    }
 
-    await search('alpha');
-    expect(find.byKey(const ValueKey('lesson-note-1')), findsOneWidget);
-    expect(find.byKey(const ValueKey('lesson-note-2')), findsNothing);
-    expect(find.text('1 note'), findsOneWidget);
+      Future<void> search(String text) async {
+        await tester.enterText(
+          find.byKey(const ValueKey('notes-search-field')),
+          text,
+        );
+        await tester.pumpAndSettle();
+      }
 
-    await search('delta');
-    expect(find.byKey(const ValueKey('lesson-note-3')), findsOneWidget);
-    expect(find.byKey(const ValueKey('lesson-note-1')), findsNothing);
+      await search('alpha');
+      expect(find.byKey(const ValueKey('lesson-note-1')), findsOneWidget);
+      expect(find.byKey(const ValueKey('lesson-note-2')), findsNothing);
+      expect(find.text('1 note'), findsOneWidget);
 
-    await search('ኤፍ');
-    expect(find.byKey(const ValueKey('lesson-note-4')), findsOneWidget);
+      await search('delta');
+      expect(find.byKey(const ValueKey('lesson-note-3')), findsOneWidget);
+      expect(find.byKey(const ValueKey('lesson-note-1')), findsNothing);
 
-    await search('genesis');
-    expect(find.byKey(const ValueKey('lesson-note-5')), findsOneWidget);
+      await search('ኤፍ');
+      expect(find.byKey(const ValueKey('lesson-note-4')), findsOneWidget);
 
-    await search('quote 2');
-    expect(find.byKey(const ValueKey('lesson-note-2')), findsOneWidget);
+      await search('genesis');
+      expect(find.byKey(const ValueKey('lesson-note-5')), findsOneWidget);
 
-    await search('zzz-nothing');
-    final l10n = await AppLocalizations.delegate.load(const Locale('en'));
-    expect(find.text(l10n.notesNoResultsTitle), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
+      await search('quote 2');
+      expect(find.byKey(const ValueKey('lesson-note-2')), findsOneWidget);
+
+      await search('zzz-nothing');
+      final l10n = await AppLocalizations.delegate.load(const Locale('en'));
+      expect(find.text(l10n.notesNoResultsTitle), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('search expands collapsed groups with matches', (tester) async {
     await pumpNotes(
@@ -288,7 +292,12 @@ void main() {
       notes: [
         note(1, lessonId: 'lesson-a', updated: DateTime(2026, 1, 3)),
         note(2, lessonId: 'lesson-b', updated: DateTime(2026, 1, 2)),
-        note(3, lessonId: 'lesson-c', body: 'Hidden match', updated: DateTime(2026, 1, 1)),
+        note(
+          3,
+          lessonId: 'lesson-c',
+          body: 'Hidden match',
+          updated: DateTime(2026, 1, 1),
+        ),
       ],
     );
     expect(find.byKey(const ValueKey('lesson-note-3')), findsNothing);
@@ -307,9 +316,24 @@ void main() {
     await pumpNotes(
       tester,
       notes: [
-        note(1, title: 'Zeta', lessonId: 'lesson-a', updated: DateTime(2026, 1, 3)),
-        note(2, title: 'Alpha', lessonId: 'lesson-a', updated: DateTime(2026, 1, 2)),
-        note(3, title: 'Mid', lessonId: 'lesson-a', updated: DateTime(2026, 1, 1)),
+        note(
+          1,
+          title: 'Zeta',
+          lessonId: 'lesson-a',
+          updated: DateTime(2026, 1, 3),
+        ),
+        note(
+          2,
+          title: 'Alpha',
+          lessonId: 'lesson-a',
+          updated: DateTime(2026, 1, 2),
+        ),
+        note(
+          3,
+          title: 'Mid',
+          lessonId: 'lesson-a',
+          updated: DateTime(2026, 1, 1),
+        ),
       ],
     );
 

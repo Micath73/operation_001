@@ -43,8 +43,8 @@ class PrayerTracker {
   }
 
   static Future<Map<String, dynamic>> recordCompletion(
-      String prayerName,
-      ) async {
+    String prayerName,
+  ) async {
     final prefs = await SharedPreferences.getInstance();
 
     final int total = (prefs.getInt(_keyTotalPrayers) ?? 0) + 1;
@@ -67,8 +67,9 @@ class PrayerTracker {
     if (lastDateStr == null) {
       streak = 1;
     } else {
-      final DateTime lastCompletedDay =
-      _normalizeDate(DateTime.parse(lastDateStr));
+      final DateTime lastCompletedDay = _normalizeDate(
+        DateTime.parse(lastDateStr),
+      );
       final int dayDiff = _calendarDaysBetween(lastCompletedDay, today);
 
       if (dayDiff == 1) {
@@ -94,8 +95,9 @@ class PrayerTracker {
 
     if (lastDateStr != null) {
       final DateTime today = _normalizeDate(DateTime.now());
-      final DateTime lastCompletedDay =
-      _normalizeDate(DateTime.parse(lastDateStr));
+      final DateTime lastCompletedDay = _normalizeDate(
+        DateTime.parse(lastDateStr),
+      );
       final int dayDiff = _calendarDaysBetween(lastCompletedDay, today);
 
       if (dayDiff > 1) {
@@ -156,8 +158,7 @@ class PrayerTracker {
           final lastRemainingEntry = PrayerEntry.fromJson(
             jsonDecode(updatedHistory.last) as Map<String, dynamic>,
           );
-          final lastCompletedDay =
-          _normalizeDate(lastRemainingEntry.timestamp);
+          final lastCompletedDay = _normalizeDate(lastRemainingEntry.timestamp);
 
           await prefs.setString(
             _keyLastCompletedDate,
@@ -194,10 +195,7 @@ class PrayerTracker {
 class ProgressTrackerCard extends StatefulWidget {
   final bool isAmharic;
 
-  const ProgressTrackerCard({
-    super.key,
-    this.isAmharic = false,
-  });
+  const ProgressTrackerCard({super.key, this.isAmharic = false});
 
   @override
   State<ProgressTrackerCard> createState() => _ProgressTrackerCardState();
@@ -241,61 +239,55 @@ class _ProgressTrackerCardState extends State<ProgressTrackerCard> {
       color: cardBackground,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(
-          color: cs.outline,
-          width: 1,
-        ),
+        side: BorderSide(color: cs.outline, width: 1),
       ),
       child: Padding(
         padding: const EdgeInsets.all(16.0),
         child: _isLoading
             ? const SizedBox(
-          height: 80,
-          child: Center(child: CircularProgressIndicator.adaptive()),
-        )
+                height: 80,
+                child: Center(child: CircularProgressIndicator.adaptive()),
+              )
             : Row(
-          children: [
-            // Total Prayers Stat Tile
-            Expanded(
-              child: _buildStatItem(
-                context,
-                title: widget.isAmharic ? 'ጠቅላላ ጸሎቶች' : 'Total Prayers',
-                value: '$_totalPrayers',
-                icon: Icons.auto_awesome_rounded,
-                iconColor: primaryAccent,
-                textColor: textColor,
+                children: [
+                  // Total Prayers Stat Tile
+                  Expanded(
+                    child: _buildStatItem(
+                      context,
+                      title: widget.isAmharic ? 'ጠቅላላ ጸሎቶች' : 'Total Prayers',
+                      value: '$_totalPrayers',
+                      icon: Icons.auto_awesome_rounded,
+                      iconColor: primaryAccent,
+                      textColor: textColor,
+                    ),
+                  ),
+                  Container(height: 48, width: 1, color: cs.outline),
+                  // Current Streak Stat Tile
+                  Expanded(
+                    child: _buildStatItem(
+                      context,
+                      title: widget.isAmharic ? 'ቀጣይነት (ቀናት)' : 'Day Streak',
+                      value:
+                          '$_streakDays ${widget.isAmharic ? "ቀናት" : "Days"}',
+                      icon: Icons.local_fire_department_rounded,
+                      iconColor: goldAccent,
+                      textColor: textColor,
+                    ),
+                  ),
+                ],
               ),
-            ),
-            Container(
-              height: 48,
-              width: 1,
-              color: cs.outline,
-            ),
-            // Current Streak Stat Tile
-            Expanded(
-              child: _buildStatItem(
-                context,
-                title: widget.isAmharic ? 'ቀጣይነት (ቀናት)' : 'Day Streak',
-                value: '$_streakDays ${widget.isAmharic ? "ቀናት" : "Days"}',
-                icon: Icons.local_fire_department_rounded,
-                iconColor: goldAccent,
-                textColor: textColor,
-              ),
-            ),
-          ],
-        ),
       ),
     );
   }
 
   Widget _buildStatItem(
-      BuildContext context, {
-        required String title,
-        required String value,
-        required IconData icon,
-        required Color iconColor,
-        required Color textColor,
-      }) {
+    BuildContext context, {
+    required String title,
+    required String value,
+    required IconData icon,
+    required Color iconColor,
+    required Color textColor,
+  }) {
     final theme = Theme.of(context);
 
     return Column(

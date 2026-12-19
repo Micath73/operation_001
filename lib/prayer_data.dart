@@ -89,6 +89,7 @@ class PrayerData {
         return 'assets/sunrise.jpeg';
     }
   }
+
   /// Returns the true master title for a prayer card in English or Amharic
   static String getMainTitle(String key, String langCode) {
     final normalized = key.trim().toLowerCase();
@@ -97,9 +98,13 @@ class PrayerData {
     if (normalized.contains('basic prayers')) {
       return isAmharic ? 'መሠረታዊ ጸሎቶች' : 'Basic Prayers';
     } else if (normalized.contains('grace before')) {
-      return isAmharic ? 'ከምግብ በፊትና በኋላ የሚደረግ ጸሎት' : 'Grace Before & After Meals';
+      return isAmharic
+          ? 'ከምግብ በፊትና በኋላ የሚደረግ ጸሎት'
+          : 'Grace Before & After Meals';
     } else if (normalized.contains('acts of faith')) {
-      return isAmharic ? 'የእምነት፡ የተስፋና የፍቅር ጸሎቶች' : 'Acts of Faith, Hope & Charity';
+      return isAmharic
+          ? 'የእምነት፡ የተስፋና የፍቅር ጸሎቶች'
+          : 'Acts of Faith, Hope & Charity';
     } else if (normalized.contains('short aspirations')) {
       return isAmharic ? 'አጫጭር የልብ ምኞቶች' : 'Short Aspirations';
     } else if (normalized.contains('rosary')) {
@@ -124,7 +129,8 @@ class PrayerData {
         sectionHeaderAm: 'የመስቀል ምልክት',
         titleEn: 'Sign of the Cross',
         titleAm: 'መሰረታዊ ጸሎቶች',
-        contentEn: 'In the name of the Father, and of the Son, and of the Holy Spirit. Amen.',
+        contentEn:
+            'In the name of the Father, and of the Son, and of the Holy Spirit. Amen.',
         contentAm: 'በስም ፡ አብ ፡ ወወልድ ፡ ወመንፈሰ ፡ ቅዱስ ፡ አሐዱ ፡ አምላክ ፡ አሜን',
         imagePath: 'assets/sunrise.jpeg',
       ),
@@ -133,8 +139,10 @@ class PrayerData {
         sectionHeaderAm: 'አባታችን ሆይ',
         titleEn: 'The Lord\'s Prayer',
         titleAm: 'አባታችን ሆይ',
-        contentEn: 'Our Father, who art in heaven, hallowed be thy name; thy kingdom come, thy will be done on earth as it is in heaven. Give us this day our daily bread, and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen.',
-        contentAm: 'በሰማይ የምትኖር አባታችን ሆይ፣ ስምህ ይመስገን፣ መንግሥትህ ይምጣ፤ ፈቃድህ በሰማይ እንደሆነ እንዲሁም በምድር ይሁን፡፡ የዕለት እንጀራችንን ዛሬ ስጠን፤ እኛ የበደሉንን ይቅር እንደምንል በደላችንን ይቅር በልልን፤ ከክፉ ሁሉ ሰውርን እንጂ ወደ ፈተና አታግባን፡፡ መንግስት ኃይልና ክብር ለዘለዓለም ያንተ ነውና፡፡ አሜን፡፡',
+        contentEn:
+            'Our Father, who art in heaven, hallowed be thy name; thy kingdom come, thy will be done on earth as it is in heaven. Give us this day our daily bread, and forgive us our trespasses, as we forgive those who trespass against us; and lead us not into temptation, but deliver us from evil. Amen.',
+        contentAm:
+            'በሰማይ የምትኖር አባታችን ሆይ፣ ስምህ ይመስገን፣ መንግሥትህ ይምጣ፤ ፈቃድህ በሰማይ እንደሆነ እንዲሁም በምድር ይሁን፡፡ የዕለት እንጀራችንን ዛሬ ስጠን፤ እኛ የበደሉንን ይቅር እንደምንል በደላችንን ይቅር በልልን፤ ከክፉ ሁሉ ሰውርን እንጂ ወደ ፈተና አታግባን፡፡ መንግስት ኃይልና ክብር ለዘለዓለም ያንተ ነውና፡፡ አሜን፡፡',
         imagePath: 'assets/sunrise.jpeg',
       ),
       PrayerStep(
@@ -142,8 +150,10 @@ class PrayerData {
         sectionHeaderAm: 'ጸጋን የሞላሽ ማርያም ሆይ',
         titleEn: 'Hail Mary',
         titleAm: 'ጸጋን የሞላሽ ማርያም ሆይ',
-        contentEn: 'Hail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.',
-        contentAm: 'ጸጋ የመላሽ ማርይም ሆይ ሰላም ላንቺ ይሁን፣ እግዚአብሔር ካንቺ ጋር ነው፣ ከሴቶች ሁሉ የተባረክሽ ነሽ፣ የሆድሽም ፍሬ ኢየሱስ የተባረከ ነው፡፡ ቅድስት ማርያም የአምላክ እናት ለኛ ለኃጢአተኞች አሁንም በሞታችንም ጊዜ ለምኝልን፡፡',
+        contentEn:
+            'Hail Mary, full of grace, the Lord is with thee. Blessed art thou among women, and blessed is the fruit of thy womb, Jesus. Holy Mary, Mother of God, pray for us sinners, now and at the hour of our death. Amen.',
+        contentAm:
+            'ጸጋ የመላሽ ማርይም ሆይ ሰላም ላንቺ ይሁን፣ እግዚአብሔር ካንቺ ጋር ነው፣ ከሴቶች ሁሉ የተባረክሽ ነሽ፣ የሆድሽም ፍሬ ኢየሱስ የተባረከ ነው፡፡ ቅድስት ማርያም የአምላክ እናት ለኛ ለኃጢአተኞች አሁንም በሞታችንም ጊዜ ለምኝልን፡፡',
         imagePath: 'assets/sunrise.jpeg',
       ),
       PrayerStep(
@@ -151,12 +161,12 @@ class PrayerData {
         sectionHeaderAm: 'ስብሐት ለአብ',
         titleEn: 'Glory Be',
         titleAm: 'ስብሐት ለአብ',
-        contentEn: 'Glory be to the Father, and to the Son, and to the Holy Spirit. As it was in the beginning, is now, and ever shall be, world without end. Amen.',
+        contentEn:
+            'Glory be to the Father, and to the Son, and to the Holy Spirit. As it was in the beginning, is now, and ever shall be, world without end. Amen.',
         contentAm: 'ለአብ፣ ለወልድና ለመንፈስ ቅዱስ ምስጋና ይሁን አሁንም ዘወትርም ለዘለዓለምም አሜን፡፡',
         imagePath: 'assets/sunrise.jpeg',
       ),
     ],
-
 
     // -------------------------------------------------------------------------
     // 2. APOSTLES' CREED
@@ -167,23 +177,27 @@ class PrayerData {
         sectionHeaderAm: 'የእምነት መግለጫ',
         titleEn: 'Apostles\' Creed',
         titleAm: 'የሐዋርያት እምነት መግለጫ',
-        contentEn: 'I believe in God, the Father almighty, Creator of heaven and earth, and in Jesus Christ, his only Son, our Lord, who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died and was buried; he descended into hell; on the third day he rose again from the dead; he ascended into heaven, and is seated at the right hand of God the Father almighty; from there he will come to judge the living and the dead.\n\nI believe in the Holy Spirit, the holy catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen.',
-        contentAm: 'ሁሉን በሚችል ሰማይንና ምድርን በፈጠረ በእግዚአግሔር አብ አምናለሁ፡፡ የአብ አንድ ልጅ በሆነው በጌታችን ኢየሱስ ክርስቶስ አምናለሁ፡፡ እሱ በመንፈስ ቅዱስ ተጸነሰ፣ ከድንግል ማርያም ተወለደ፣ በጴንጤናዊው ጲላጦስ ዘመን ተሰቃየ፣ ተሰቀለ፣ ሞተ፣ ተቀበረ፣ ወደ ሲኦል ወረደ፣ በሶስተኛው ቀን ከሙታን ተለይቶ ተነሣ፣ ወደ ሰማይ ወጣ፣ ሁሉን በሚችል በእግዚአብሔር አብ ቀኝ ተቀመጠ፣ ያሉትንና የሞቱትን ሊፈርድ ዳግመኛ ይመጣል፣ በመንፈስ ቅዱስም አምናለሁ፣ የሁሉም በሆነችው በቅድስት ቤተክርስቲያን በቅዱሳንም አንድነት አምናለሁ፣ በኃጢአት ስርየት፣ በሙታን ትንሣኤ፣ በዘላለም ሕይወት አምናለሁ፡፡ አሜን፡፡',
+        contentEn:
+            'I believe in God, the Father almighty, Creator of heaven and earth, and in Jesus Christ, his only Son, our Lord, who was conceived by the Holy Spirit, born of the Virgin Mary, suffered under Pontius Pilate, was crucified, died and was buried; he descended into hell; on the third day he rose again from the dead; he ascended into heaven, and is seated at the right hand of God the Father almighty; from there he will come to judge the living and the dead.\n\nI believe in the Holy Spirit, the holy catholic Church, the communion of saints, the forgiveness of sins, the resurrection of the body, and life everlasting. Amen.',
+        contentAm:
+            'ሁሉን በሚችል ሰማይንና ምድርን በፈጠረ በእግዚአግሔር አብ አምናለሁ፡፡ የአብ አንድ ልጅ በሆነው በጌታችን ኢየሱስ ክርስቶስ አምናለሁ፡፡ እሱ በመንፈስ ቅዱስ ተጸነሰ፣ ከድንግል ማርያም ተወለደ፣ በጴንጤናዊው ጲላጦስ ዘመን ተሰቃየ፣ ተሰቀለ፣ ሞተ፣ ተቀበረ፣ ወደ ሲኦል ወረደ፣ በሶስተኛው ቀን ከሙታን ተለይቶ ተነሣ፣ ወደ ሰማይ ወጣ፣ ሁሉን በሚችል በእግዚአብሔር አብ ቀኝ ተቀመጠ፣ ያሉትንና የሞቱትን ሊፈርድ ዳግመኛ ይመጣል፣ በመንፈስ ቅዱስም አምናለሁ፣ የሁሉም በሆነችው በቅድስት ቤተክርስቲያን በቅዱሳንም አንድነት አምናለሁ፣ በኃጢአት ስርየት፣ በሙታን ትንሣኤ፣ በዘላለም ሕይወት አምናለሁ፡፡ አሜን፡፡',
         imagePath: 'assets/ethiopian/apostles creed.jpg',
       ),
     ],
 
-// -------------------------------------------------------------------------
-// 3. GRACE BEFORE & AFTER MEALS (Partitioned)
-// -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // 3. GRACE BEFORE & AFTER MEALS (Partitioned)
+    // -------------------------------------------------------------------------
     'Grace Before & After Meals': [
       PrayerStep(
         sectionHeader: 'GRACE BEFORE MEALS',
         sectionHeaderAm: 'ከምግብ በፊት የሚደረግ ጸሎት',
         titleEn: 'Grace Before Meals',
         titleAm: 'ከምግብ በፊት ና በኋላ የሚደረግ ጸሎት ',
-        contentEn: 'Bless us, O Lord, and these Thy gifts, which we are about to receive from Thy bounty, through Christ our Lord. Amen.',
-        contentAm: 'ጌታ ሆይ እኛን ልጆችህን ባርክ፤ ይህንንም የቀረበልን ምግብ ከእኛ ጭምር ባርክ፤ ለተራቡትም ምግብ ስጣቸው፡፡ አሜን፡፡',
+        contentEn:
+            'Bless us, O Lord, and these Thy gifts, which we are about to receive from Thy bounty, through Christ our Lord. Amen.',
+        contentAm:
+            'ጌታ ሆይ እኛን ልጆችህን ባርክ፤ ይህንንም የቀረበልን ምግብ ከእኛ ጭምር ባርክ፤ ለተራቡትም ምግብ ስጣቸው፡፡ አሜን፡፡',
         imagePath: 'assets/ethiopian/grace meal.jpg',
       ),
       PrayerStep(
@@ -191,23 +205,27 @@ class PrayerData {
         sectionHeaderAm: 'ምግብ ከበሉ በኋላ',
         titleEn: 'Grace After Meals',
         titleAm: 'ምግብ ከበሉ በኋላ',
-        contentEn: 'We give Thee thanks, Almighty God, for all Thy benefits, who livest and reignest world without end. Amen. May the souls of the faithful departed, through the mercy of God, rest in peace. Amen.',
-        contentAm: 'ጌታ ሆይ ስላደረግልህን መልካም ነገር ሁሉ እናመሰግንሃለን፡፡ ነፍሳችንን በሠላም ጠብቃት፣ ልባችን ለዘላለም እንዲያመሰግንህ አድርግ፡፡ አሜን፡፡',
+        contentEn:
+            'We give Thee thanks, Almighty God, for all Thy benefits, who livest and reignest world without end. Amen. May the souls of the faithful departed, through the mercy of God, rest in peace. Amen.',
+        contentAm:
+            'ጌታ ሆይ ስላደረግልህን መልካም ነገር ሁሉ እናመሰግንሃለን፡፡ ነፍሳችንን በሠላም ጠብቃት፣ ልባችን ለዘላለም እንዲያመሰግንህ አድርግ፡፡ አሜን፡፡',
         imagePath: 'assets/ethiopian/grace meal.jpg',
       ),
     ],
 
-// -------------------------------------------------------------------------
-// 4. ACTS OF FAITH, HOPE & CHARITY (Partitioned)
-// -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // 4. ACTS OF FAITH, HOPE & CHARITY (Partitioned)
+    // -------------------------------------------------------------------------
     'Acts of Faith, Hope & Charity': [
       PrayerStep(
         sectionHeader: 'ACT OF FAITH',
         sectionHeaderAm: 'የእምነት፡ የተስፋና የፍቅር ጸሎቶች',
         titleEn: 'Act of Faith',
         titleAm: 'የእምነት ሥራ',
-        contentEn: 'O my God, I firmly believe that You are one God in three divine Persons, Father, Son, and Holy Spirit. I believe that Your divine Son became man and died for our sins, and that He will come to judge the living and the dead. I believe these and all the truths which the holy Catholic Church teaches, because You have revealed them, Who can neither deceive nor be deceived. Amen.',
-        contentAm: 'አምላኬ ሆይ አንተ የገለጥኸውን ቅድስት ቤተክርስቲያን የምታምነውንና የምታስተምረውን ሁሉ አምናለሁ፡፡',
+        contentEn:
+            'O my God, I firmly believe that You are one God in three divine Persons, Father, Son, and Holy Spirit. I believe that Your divine Son became man and died for our sins, and that He will come to judge the living and the dead. I believe these and all the truths which the holy Catholic Church teaches, because You have revealed them, Who can neither deceive nor be deceived. Amen.',
+        contentAm:
+            'አምላኬ ሆይ አንተ የገለጥኸውን ቅድስት ቤተክርስቲያን የምታምነውንና የምታስተምረውን ሁሉ አምናለሁ፡፡',
         imagePath: 'assets/ethiopian/acts of faith.jpg',
       ),
       PrayerStep(
@@ -215,8 +233,10 @@ class PrayerData {
         sectionHeaderAm: 'የእምነት ሥራ 2',
         titleEn: 'Act of Faith - Option 2',
         titleAm: 'የእምነት ሥራ 2',
-        contentEn: 'O Lord my God, I firmly believe in Your triune Godhead: Father, Son, and Holy Spirit. I believe that Your divine Son became man, died for our sins, rose from the dead, and will return to judge the living and the dead. I believe this and all that the Catholic Church teaches, for You have revealed it, Who can neither deceive nor be deceived by mankind. Amen.',
-        contentAm: 'ጌታ አምላኬ ሆይ፣ የአንተ ሦስት አምላክነት ስሞች በአብ፣ በወልድና በመንፈስ ቅዱስ አጠንክሬ አምናለሁ፡፡ የአንተ የእግዚአብሔር ልጅ ሰው ሆኖ ለኃጢአታችን ሞቶ ከሞት እንደተነሳ እንዲሁም ተመልሶ ያሉትንና የሞቱትን ሊፈርድ ይመጣል፡፡ ይህንንና ካቶሊክ ቤተክርስቲያን የሚታስተምረውን ሁሉ አምናለሁ፡፡ ለምን ቢባል አንተ የሰው ልጆችን ማታለል የማትችልና በእነርሱ የማትታለል መሆኑን ግልጽ አድርገሃል፡፡',
+        contentEn:
+            'O Lord my God, I firmly believe in Your triune Godhead: Father, Son, and Holy Spirit. I believe that Your divine Son became man, died for our sins, rose from the dead, and will return to judge the living and the dead. I believe this and all that the Catholic Church teaches, for You have revealed it, Who can neither deceive nor be deceived by mankind. Amen.',
+        contentAm:
+            'ጌታ አምላኬ ሆይ፣ የአንተ ሦስት አምላክነት ስሞች በአብ፣ በወልድና በመንፈስ ቅዱስ አጠንክሬ አምናለሁ፡፡ የአንተ የእግዚአብሔር ልጅ ሰው ሆኖ ለኃጢአታችን ሞቶ ከሞት እንደተነሳ እንዲሁም ተመልሶ ያሉትንና የሞቱትን ሊፈርድ ይመጣል፡፡ ይህንንና ካቶሊክ ቤተክርስቲያን የሚታስተምረውን ሁሉ አምናለሁ፡፡ ለምን ቢባል አንተ የሰው ልጆችን ማታለል የማትችልና በእነርሱ የማትታለል መሆኑን ግልጽ አድርገሃል፡፡',
         imagePath: 'assets/ethiopian/acts of faith.jpg',
       ),
       PrayerStep(
@@ -224,8 +244,10 @@ class PrayerData {
         sectionHeaderAm: 'የተስፋ ሥራ',
         titleEn: 'Act of Hope',
         titleAm: 'የተስፋ ሥራ',
-        contentEn: 'O my God, relying on Your infinite goodness and promises, I hope to obtain pardon of my sins, the help of Your grace, and life everlasting, through the merits of Jesus Christ, my Lord and Redeemer. Amen.',
-        contentAm: 'አምላኬ ሆይ ተስፋ የሰጠኸው ቃልህ እውነተኛ ነውና ስለ ኢየሱስ ክርስቶስ ትሩፋት የዘላለም ሕይወት እንደምትሰጠኝና ወደዚያውም ለመድረስ ጸጋህን እንደምታድለኝ ተሰፋ አደርጋለሁ፡፡',
+        contentEn:
+            'O my God, relying on Your infinite goodness and promises, I hope to obtain pardon of my sins, the help of Your grace, and life everlasting, through the merits of Jesus Christ, my Lord and Redeemer. Amen.',
+        contentAm:
+            'አምላኬ ሆይ ተስፋ የሰጠኸው ቃልህ እውነተኛ ነውና ስለ ኢየሱስ ክርስቶስ ትሩፋት የዘላለም ሕይወት እንደምትሰጠኝና ወደዚያውም ለመድረስ ጸጋህን እንደምታድለኝ ተሰፋ አደርጋለሁ፡፡',
         imagePath: 'assets/ethiopian/acts of faith.jpg',
       ),
       PrayerStep(
@@ -233,8 +255,10 @@ class PrayerData {
         sectionHeaderAm: 'የተስፋ ሥራ 2',
         titleEn: 'Act of Hope - Option 2',
         titleAm: 'የተስፋ ሥራ 2',
-        contentEn: 'O my God, I rely upon Your infinite mercy and Your holy promises, hoping to obtain the forgiveness of my sins. Through the merits of the good works found in my Lord and Savior Jesus Christ, I place my hope in Your grace and in life everlasting. Amen.',
-        contentAm: 'አምላኬ ሆይ በማይወሰን ርኀራኄህና ቃል በመግባትህ እመካለሁ፤ የኃጢአቶቼንም ይቅርታ እንዳማገኝ ተስፋ አደርጋለሁ፡፡ በጌታዬና በመድኃኔቴ በኢየሱስ ክርስቶስ በኩል በሚገኘው በመልካም ሥራዎች በኩል፣ ከአንተ በሚገኘው ጸጋና በዘላለም ሕይወት ተስፋ አደረጋሃለሁ፡፡',
+        contentEn:
+            'O my God, I rely upon Your infinite mercy and Your holy promises, hoping to obtain the forgiveness of my sins. Through the merits of the good works found in my Lord and Savior Jesus Christ, I place my hope in Your grace and in life everlasting. Amen.',
+        contentAm:
+            'አምላኬ ሆይ በማይወሰን ርኀራኄህና ቃል በመግባትህ እመካለሁ፤ የኃጢአቶቼንም ይቅርታ እንዳማገኝ ተስፋ አደርጋለሁ፡፡ በጌታዬና በመድኃኔቴ በኢየሱስ ክርስቶስ በኩል በሚገኘው በመልካም ሥራዎች በኩል፣ ከአንተ በሚገኘው ጸጋና በዘላለም ሕይወት ተስፋ አደረጋሃለሁ፡፡',
         imagePath: 'assets/ethiopian/acts of faith.jpg',
       ),
       PrayerStep(
@@ -242,8 +266,10 @@ class PrayerData {
         sectionHeaderAm: 'የፍቅር ሥራ',
         titleEn: 'Act of Charity',
         titleAm: 'የፍቅር ሥራ',
-        contentEn: 'O my God, I love You above all things, with my whole heart and soul, because You are all-good and worthy of all love. Loving You, I also love my neighbor as myself for the love of You. Amen.',
-        contentAm: 'አምላኬ ሆይ አለመጠን ደግ፣ አለመጠንም ተወዳጅ ነህና እወድሃለሁ፣ ስላንተ ፍቅር ሰውንም ሁሉ እወዳለሁ፡፡',
+        contentEn:
+            'O my God, I love You above all things, with my whole heart and soul, because You are all-good and worthy of all love. Loving You, I also love my neighbor as myself for the love of You. Amen.',
+        contentAm:
+            'አምላኬ ሆይ አለመጠን ደግ፣ አለመጠንም ተወዳጅ ነህና እወድሃለሁ፣ ስላንተ ፍቅር ሰውንም ሁሉ እወዳለሁ፡፡',
         imagePath: 'assets/ethiopian/acts of faith.jpg',
       ),
       PrayerStep(
@@ -251,12 +277,13 @@ class PrayerData {
         sectionHeaderAm: 'የበጎ አድራጎት ሥራ',
         titleEn: 'Act of Charity - Option 2',
         titleAm: 'የበጎ አድራጎት ሥራ',
-        contentEn: 'O my God, I love You with my whole heart and soul above all things, for You are the fountain of all love and all goodness. For the love of You, I love my neighbors as myself. I forgive all who have offended me, and I ask pardon of those whom I have offended. Lord Jesus, grant me the grace of love that I may love You more and more. Amen.',
-        contentAm: 'አምላኬ ሆይ ከልቤ እና ነፍሴ ከሁሉ ነገሮች አብልጨ አንተን እወዳለሁ፤ ምክንያቱም አንተ የፍቅር ሁሉ ምንጭ እና የሁሉ መልካም ነህ፡፡ ስለአንተ ፍቅር ባለንጀሮቼን እንደራሴ አድርጌ እወዳቸዋለሁ፡፡ የበደሉኝን ሁሉ ይቅር እላቸዋለሁ፤ የበደልኳቸውንም ይቅርታ እጠይቃቸዋለሁ፡፡ ጌታ ኢየሱስ ሆይ አንተን የበለጠ እንዳፈቅር ፍቅር ስጠኝ፡፡',
+        contentEn:
+            'O my God, I love You with my whole heart and soul above all things, for You are the fountain of all love and all goodness. For the love of You, I love my neighbors as myself. I forgive all who have offended me, and I ask pardon of those whom I have offended. Lord Jesus, grant me the grace of love that I may love You more and more. Amen.',
+        contentAm:
+            'አምላኬ ሆይ ከልቤ እና ነፍሴ ከሁሉ ነገሮች አብልጨ አንተን እወዳለሁ፤ ምክንያቱም አንተ የፍቅር ሁሉ ምንጭ እና የሁሉ መልካም ነህ፡፡ ስለአንተ ፍቅር ባለንጀሮቼን እንደራሴ አድርጌ እወዳቸዋለሁ፡፡ የበደሉኝን ሁሉ ይቅር እላቸዋለሁ፤ የበደልኳቸውንም ይቅርታ እጠይቃቸዋለሁ፡፡ ጌታ ኢየሱስ ሆይ አንተን የበለጠ እንዳፈቅር ፍቅር ስጠኝ፡፡',
         imagePath: 'assets/ethiopian/acts of faith.jpg',
       ),
     ],
-
 
     // -------------------------------------------------------------------------
     // 5. SHORT ASPIRATIONS
@@ -267,8 +294,10 @@ class PrayerData {
         sectionHeaderAm: 'አጫጭር የልብ ምኞቶች',
         titleEn: 'Short Aspirations',
         titleAm: 'አጫጭር የልብ ምኞቶች',
-        contentEn: 'Lord, have mercy upon me.\nJesus, meek and humble of heart, make my heart like unto Thine.\nSacred Heart of Jesus, I place all my trust in Thee.\nSweet Heart of Mary, be my salvation.\nMy Lord and my God!',
-        contentAm: 'ጌታ ሆይ፣ ማረኝ።\nልብህ የዋህና ትሑት የሆነው ኢየሱስ ሆይ፣ ልቤን እንደ ልብህ አድርገው።\nየኢየሱስ ቅዱስ ልብ ሆይ፣ ሙሉ ተስፋዬን በአንተ ላይ አደርጋለሁ።\nየማርያም ጣፋጭ ልብ ሆይ፣ መዳኛኝ ሁኚ።\nጌታዬና አምላኬ ሆይ!',
+        contentEn:
+            'Lord, have mercy upon me.\nJesus, meek and humble of heart, make my heart like unto Thine.\nSacred Heart of Jesus, I place all my trust in Thee.\nSweet Heart of Mary, be my salvation.\nMy Lord and my God!',
+        contentAm:
+            'ጌታ ሆይ፣ ማረኝ።\nልብህ የዋህና ትሑት የሆነው ኢየሱስ ሆይ፣ ልቤን እንደ ልብህ አድርገው።\nየኢየሱስ ቅዱስ ልብ ሆይ፣ ሙሉ ተስፋዬን በአንተ ላይ አደርጋለሁ።\nየማርያም ጣፋጭ ልብ ሆይ፣ መዳኛኝ ሁኚ።\nጌታዬና አምላኬ ሆይ!',
         imagePath: 'assets/ethiopian/short apirations.jpg',
       ),
     ],
@@ -283,9 +312,9 @@ class PrayerData {
         titleEn: 'Come, Holy Spirit',
         titleAm: 'ና መንፈስ ቅዱስ ፈጣሪ ሆይ',
         contentEn:
-        'Come, Holy Ghost, Creator blest,\nVouchsafe within our souls to rest;\nCome with Thy grace and heavenly aid,\nTo fill the hearts which Thou hast made.\n\nTo Thee, the Comforter, we cry,\nTo Thee, the Gift of God most High,\nThe Fount of life, the Fire of love,\nThe soul\'s Anointing from above.',
+            'Come, Holy Ghost, Creator blest,\nVouchsafe within our souls to rest;\nCome with Thy grace and heavenly aid,\nTo fill the hearts which Thou hast made.\n\nTo Thee, the Comforter, we cry,\nTo Thee, the Gift of God most High,\nThe Fount of life, the Fire of love,\nThe soul\'s Anointing from above.',
         contentAm:
-        'ና መንፈስ ቅዱስ፣ የተባረክህ ፈጣሪ ሆይ፣\nበነፍሳችንም ውስጥ መኖሪያህን አድርግ፤\nበጸጋህና በሰማያዊ ረድኤትህ ና፣\nአንተ የፈጠርካቸውን ልቦች ሙላ።\n\nአጽናኝ ወደ ሆንኸው ወደ አንተ እንጮኻለን፣\nከሰማይ የወረድክ የልዑል እግዚአብሔር ስጦታ ሆይ፤\nየሕይወት ምንጭ እና የፍቅር እሳት ሆይ\nከእግዚአብሔር የመጣህ የነፍስ ቅባት አንተ ነህ።',
+            'ና መንፈስ ቅዱስ፣ የተባረክህ ፈጣሪ ሆይ፣\nበነፍሳችንም ውስጥ መኖሪያህን አድርግ፤\nበጸጋህና በሰማያዊ ረድኤትህ ና፣\nአንተ የፈጠርካቸውን ልቦች ሙላ።\n\nአጽናኝ ወደ ሆንኸው ወደ አንተ እንጮኻለን፣\nከሰማይ የወረድክ የልዑል እግዚአብሔር ስጦታ ሆይ፤\nየሕይወት ምንጭ እና የፍቅር እሳት ሆይ\nከእግዚአብሔር የመጣህ የነፍስ ቅባት አንተ ነህ።',
         imagePath: 'assets/img_17.png',
       ),
       PrayerStep(
@@ -294,9 +323,9 @@ class PrayerData {
         titleEn: 'Come, Holy Spirit',
         titleAm: 'ና መንፈስ ቅዱስ ፈጣሪ ሆይ',
         contentEn:
-        'The sevenfold gifts of grace are Thine,\nO Finger of the Hand Divine;\nTrue Promise of the Father Thou,\nWho dost the tongue with speech endow.\n\nThy light to every sense impart,\nAnd pour Thy love in every heart;\nThyself in our infirmity\nThe never-failing strength supply.',
+            'The sevenfold gifts of grace are Thine,\nO Finger of the Hand Divine;\nTrue Promise of the Father Thou,\nWho dost the tongue with speech endow.\n\nThy light to every sense impart,\nAnd pour Thy love in every heart;\nThyself in our infirmity\nThe never-failing strength supply.',
         contentAm:
-        'ሰባቱ የጸጋ ስጦታዎች የአንተ ናቸው፣\nየመለኮታዊው እጅ ጣት ሆይ፤\nአንተ የአብ ተስፋ ነህ፣\nአንደበትን በኃይል የምታናግር።\n\nስሜታችንን በብርሃንህ አብራው፣\nበልባችን ፍቅር ሞልቶ እንዲፈስ አድርገው፤\nበጽኑ ትዕግስትህ እና የጸጋ ስጦታህ\nድክመታችንን በኃይልህ አበርታው።',
+            'ሰባቱ የጸጋ ስጦታዎች የአንተ ናቸው፣\nየመለኮታዊው እጅ ጣት ሆይ፤\nአንተ የአብ ተስፋ ነህ፣\nአንደበትን በኃይል የምታናግር።\n\nስሜታችንን በብርሃንህ አብራው፣\nበልባችን ፍቅር ሞልቶ እንዲፈስ አድርገው፤\nበጽኑ ትዕግስትህ እና የጸጋ ስጦታህ\nድክመታችንን በኃይልህ አበርታው።',
         imagePath: 'assets/img_17.png',
       ),
     ],
@@ -304,26 +333,30 @@ class PrayerData {
     // -------------------------------------------------------------------------
     // 7. THE MORNING OFFERING
     // -------------------------------------------------------------------------
-      'The Morning Offering': [
-        PrayerStep(
-          sectionHeader: 'MORNING OFFERING - OPTION 1',
-          sectionHeaderAm: 'የጠዋት ጸሎት 1',
-          titleEn: 'Morning Prayer - Option 1',
-          titleAm: 'የጠዋት ጸሎት',
-          contentEn: 'Sign of the Cross...\nIn the name of the Father, and of the Son, and of the Holy Spirit, one God. Amen.\n\n(My God, I adore You):\nMy God, I adore You and I love You with my whole heart. I thank You for having created me, for making me a Christian, and for having preserved me during this night (this day). I offer You all my actions of this day; grant that they all may be according to Your holy will and for Your greater glory. I pray that You keep me from sin and deliver me from all evil this day (this night). Our Father...',
-          contentAm: 'የመስቀል ምልክት...\nበሰመ አብ፣ በወልድና በመንፈስ ቅዱስ አንድ አምላክ፡፡ አሜን፡፡\n\n(አምላኬ ሆይ እሰግድልሃለሁ):-\nአምላኬ ሆይ እሰግድልሃለሁ፤ በልቤ በፍጹም እወድሃለሁ፣ ስለ ፈጠርኸኝና ክርሲቲያን ስላደረግኸኝ፣ በዚህች ሌሊት(በዚች ቀን) ስለጠበቅኸኝ አመሰግንሃለሁ፡፡ ሥራዬን ሁሉ ላንተ አቀርባለሁ፤ በዚህች ቀን(በዚህች ሌሊት) ከኃጢአት እንድትጠብቀኝ ከክፉ ነገርም ሁሉ እንድታድነኝ እለምንሃለሁ፡፡\n\nአባታችን ሆይ …',
-          imagePath: 'assets/sunrise.jpeg',
-        ),
-        PrayerStep(
-          sectionHeader: 'MORNING OFFERING - OPTION 2',
-          sectionHeaderAm: 'የጠዋት መስዋዕት 2',
-          titleEn: 'The Morning Offering - Option 2',
-          titleAm: 'የጠዋት መስዋዕት',
-          contentEn: 'O Jesus, through the Immaculate Heart of Mary, I offer You my prayers, works, joys and sufferings of this day for all the intentions of Your Sacred Heart, in union with the Holy Sacrifice of the Mass throughout the world, in reparation for my sins, for the intentions of all my relatives and friends, and in particular for the intentions of the Holy Father. Amen.',
-          contentAm: 'እግዚአብሔር፣ የኢየሱስ ልብ፣ ያለ አዳም ኃጢአት የተጸነስች እንዲሁም የቤተክርስቲያን እናት በሆነችዉ በማርያም በኩል፣ በቅዱስ ቁርባን መስዋዕት በኩል፣ ልመናዎቼን ሥራዎቼን ተስፋዎቼንና የዛሬ ቀን መከራዎቼን ለወንዶችና ለሴቶች፣ ለሰው ልጆች ሁሉ ደህንነትና ለኃጢአቶች ካሣ እንዲሆን አቀርባለሁ።',
-          imagePath: 'assets/sunrise.jpeg',
-        ),
-      ],
+    'The Morning Offering': [
+      PrayerStep(
+        sectionHeader: 'MORNING OFFERING - OPTION 1',
+        sectionHeaderAm: 'የጠዋት ጸሎት 1',
+        titleEn: 'Morning Prayer - Option 1',
+        titleAm: 'የጠዋት ጸሎት',
+        contentEn:
+            'Sign of the Cross...\nIn the name of the Father, and of the Son, and of the Holy Spirit, one God. Amen.\n\n(My God, I adore You):\nMy God, I adore You and I love You with my whole heart. I thank You for having created me, for making me a Christian, and for having preserved me during this night (this day). I offer You all my actions of this day; grant that they all may be according to Your holy will and for Your greater glory. I pray that You keep me from sin and deliver me from all evil this day (this night). Our Father...',
+        contentAm:
+            'የመስቀል ምልክት...\nበሰመ አብ፣ በወልድና በመንፈስ ቅዱስ አንድ አምላክ፡፡ አሜን፡፡\n\n(አምላኬ ሆይ እሰግድልሃለሁ):-\nአምላኬ ሆይ እሰግድልሃለሁ፤ በልቤ በፍጹም እወድሃለሁ፣ ስለ ፈጠርኸኝና ክርሲቲያን ስላደረግኸኝ፣ በዚህች ሌሊት(በዚች ቀን) ስለጠበቅኸኝ አመሰግንሃለሁ፡፡ ሥራዬን ሁሉ ላንተ አቀርባለሁ፤ በዚህች ቀን(በዚህች ሌሊት) ከኃጢአት እንድትጠብቀኝ ከክፉ ነገርም ሁሉ እንድታድነኝ እለምንሃለሁ፡፡\n\nአባታችን ሆይ …',
+        imagePath: 'assets/sunrise.jpeg',
+      ),
+      PrayerStep(
+        sectionHeader: 'MORNING OFFERING - OPTION 2',
+        sectionHeaderAm: 'የጠዋት መስዋዕት 2',
+        titleEn: 'The Morning Offering - Option 2',
+        titleAm: 'የጠዋት መስዋዕት',
+        contentEn:
+            'O Jesus, through the Immaculate Heart of Mary, I offer You my prayers, works, joys and sufferings of this day for all the intentions of Your Sacred Heart, in union with the Holy Sacrifice of the Mass throughout the world, in reparation for my sins, for the intentions of all my relatives and friends, and in particular for the intentions of the Holy Father. Amen.',
+        contentAm:
+            'እግዚአብሔር፣ የኢየሱስ ልብ፣ ያለ አዳም ኃጢአት የተጸነስች እንዲሁም የቤተክርስቲያን እናት በሆነችዉ በማርያም በኩል፣ በቅዱስ ቁርባን መስዋዕት በኩል፣ ልመናዎቼን ሥራዎቼን ተስፋዎቼንና የዛሬ ቀን መከራዎቼን ለወንዶችና ለሴቶች፣ ለሰው ልጆች ሁሉ ደህንነትና ለኃጢአቶች ካሣ እንዲሆን አቀርባለሁ።',
+        imagePath: 'assets/sunrise.jpeg',
+      ),
+    ],
 
     // -------------------------------------------------------------------------
     // 8. PRAYER BEFORE WORK
@@ -334,8 +367,10 @@ class PrayerData {
         sectionHeaderAm: 'ሥራን ለአምላክ መስጠት',
         titleEn: 'Prayer Before Work',
         titleAm: 'ሥራ ከመጀመር በፊት የሚደረግ ጸሎት',
-        contentEn: 'Lord Jesus, I offer You all my actions of this day. Direct my thoughts, sanctify my labor, and help me to perform all my duties with love and diligence, so that whatever I do may be pleasing in Your sight and bring glory to Your holy name. Amen.',
-        contentAm: 'አምላካችን ሆይ ይህ ሥራችንን በመሉ በአንተ ጀምረን ባንተ ወደ ፍጻሜ እንድናደርስ አንተን እለምንሃለሁ፡፡ ጸሎታችንም ሆነ ሥራችን ሁሉ ባንተ ተጀምሮ ባንተ እንዲያልቅ አድርግልን፡፡ ባንድ ልጅህ በጌታችን ኢየሱስ ክርስቶስ ስም እንለምንሃለን፡፡ አሜን፡፡',
+        contentEn:
+            'Lord Jesus, I offer You all my actions of this day. Direct my thoughts, sanctify my labor, and help me to perform all my duties with love and diligence, so that whatever I do may be pleasing in Your sight and bring glory to Your holy name. Amen.',
+        contentAm:
+            'አምላካችን ሆይ ይህ ሥራችንን በመሉ በአንተ ጀምረን ባንተ ወደ ፍጻሜ እንድናደርስ አንተን እለምንሃለሁ፡፡ ጸሎታችንም ሆነ ሥራችን ሁሉ ባንተ ተጀምሮ ባንተ እንዲያልቅ አድርግልን፡፡ ባንድ ልጅህ በጌታችን ኢየሱስ ክርስቶስ ስም እንለምንሃለን፡፡ አሜን፡፡',
         imagePath: 'assets/ethiopian/prayer before work.jpg',
       ),
     ],
@@ -350,7 +385,7 @@ class PrayerData {
         titleEn: 'The Benedictus',
         titleAm: 'የዘካርያስ ምስጋና (ቤኔዲክቱስ)',
         contentEn:
-        'Blessed be the Lord God of Israel; for he hath visited and redeemed his people,\n'
+            'Blessed be the Lord God of Israel; for he hath visited and redeemed his people,\n'
             'And hath raised up an horn of salvation for us in the house of his servant David;\n'
             'As he spake by the mouth of his holy prophets, which have been since the world began:\n'
             'That we should be saved from our enemies, and from the hand of all that hate us;\n'
@@ -367,7 +402,7 @@ class PrayerData {
             'To give light to them that sit in darkness and in the shadow of death,\n'
             'To guide our feet into the way of peace.',
         contentAm:
-        'የእስራኤል ጌታ አምላክ ይባረክ፥ ጐብኝቶ ለሕዝቡ ቤዛ አድርጎአልና፤\n'
+            'የእስራኤል ጌታ አምላክ ይባረክ፥ ጐብኝቶ ለሕዝቡ ቤዛ አድርጎአልና፤\n'
             'ከጥንት ጀምሮ በነበሩት በቅዱሳን ነቢያት አፍ እንደ ተናገረ፥\n'
             'በብላቴናው በዳዊት ቤት የመዳን ቀንድን አስነስቶልናል፤\n'
             'ማዳኑም ከወደረኞቻችንና ከሚጠሉን ሁሉ እጅ ነው፤\n'
@@ -387,7 +422,6 @@ class PrayerData {
       ),
     ],
 
-
     // -------------------------------------------------------------------------
     // 10. TRADITIONAL EVENING PRAYER
     // -------------------------------------------------------------------------
@@ -397,8 +431,10 @@ class PrayerData {
         sectionHeaderAm: 'የማታ ጸሎት 1',
         titleEn: 'Evening Prayer - Option 1',
         titleAm: 'የማታ ጸሎት',
-        contentEn: 'Sign of the Cross...\nIn the name of the Father, and of the Son, and of the Holy Spirit, one God. Amen.\n\n(My God, I adore You):\nMy God, I adore You and I love You with my whole heart. I thank You for having created me, for making me a Christian, and for having preserved me during this day (this night). I offer You all my actions of this day; grant that they all may be according to Your holy will and for Your greater glory. I pray that You keep me from sin and deliver me from all evil this night (this day). Our Father...',
-        contentAm: 'የመስቀል ምልክት...\nበሰመ አብ፣ በወልድና በመንፈስ ቅዱስ አንድ አምላክ፡፡ አሜን፡፡\n\n(አምላኬ ሆይ እሰግድልሃለሁ):-\nአምላኬ ሆይ እሰግድልሃለሁ፤ በልቤ በፍጹም እወድሃለሁ፣ ስለ ፈጠርኸኝና ክርሲቲያን ስላደረግኸኝ፣ በዚህች ሌሊት(በዚች ቀን) ስለጠበቅኸኝ አመሰግንሃለሁ፡፡ ሥራዬን ሁሉ ላንተ አቀርባለሁ፤ በዚህች ቀን(በዚህች ሌሊት) ከኃጢአት እንድትጠብቀኝ ከክፉ ነገርም ሁሉ እንድታድነኝ እለምንሃለሁ፡፡\n\nአባታችን ሆይ …',
+        contentEn:
+            'Sign of the Cross...\nIn the name of the Father, and of the Son, and of the Holy Spirit, one God. Amen.\n\n(My God, I adore You):\nMy God, I adore You and I love You with my whole heart. I thank You for having created me, for making me a Christian, and for having preserved me during this day (this night). I offer You all my actions of this day; grant that they all may be according to Your holy will and for Your greater glory. I pray that You keep me from sin and deliver me from all evil this night (this day). Our Father...',
+        contentAm:
+            'የመስቀል ምልክት...\nበሰመ አብ፣ በወልድና በመንፈስ ቅዱስ አንድ አምላክ፡፡ አሜን፡፡\n\n(አምላኬ ሆይ እሰግድልሃለሁ):-\nአምላኬ ሆይ እሰግድልሃለሁ፤ በልቤ በፍጹም እወድሃለሁ፣ ስለ ፈጠርኸኝና ክርሲቲያን ስላደረግኸኝ፣ በዚህች ሌሊት(በዚች ቀን) ስለጠበቅኸኝ አመሰግንሃለሁ፡፡ ሥራዬን ሁሉ ላንተ አቀርባለሁ፤ በዚህች ቀን(በዚህች ሌሊት) ከኃጢአት እንድትጠብቀኝ ከክፉ ነገርም ሁሉ እንድታድነኝ እለምንሃለሁ፡፡\n\nአባታችን ሆይ …',
         imagePath: 'assets/img_10.png',
       ),
       PrayerStep(
@@ -406,12 +442,13 @@ class PrayerData {
         sectionHeaderAm: 'የማታ ጸሎት 2',
         titleEn: 'Traditional Evening Prayer - Option 2',
         titleAm: 'የማታ ፀሎት (ልዩ)',
-        contentEn: 'O my God, at the end of this day I thank Thee most heartily for all the graces I have received from Thee. I am sorry for all my sins, and I beg Thy pardon for them. Look down upon me with Thy mercy, and protect me through this night. May Thy holy angels watch over me, and may the Blessed Virgin Mary, Saint Joseph, and my patron saints pray for me. Deliver me from all evil, and grant me a peaceful rest. Amen.',
-        contentAm: 'አምላኬ ሆይ፡- እኔ ሁል ጊዜ ከአንተ ለተቀበልኳቸው ጥቅሞች ሁሉ፤ ከሁሉ በላይ ለዚሁ ቀን አንተን አመሰግናለሁ፡፡ እኔ የሠራኋቸውን ኃጢአቶቼን እንድገናዘብ ብርሃን ስጠኝ በእነርሱም ከእውነት ለመጸጸት ጸጋህን ስጠኝ። አምላኬ ሆይ፣ በምህረትህ ተመልከተኝ፣ በዚህችም境 ሌሊት ጠብቀኝ። አሜን።',
+        contentEn:
+            'O my God, at the end of this day I thank Thee most heartily for all the graces I have received from Thee. I am sorry for all my sins, and I beg Thy pardon for them. Look down upon me with Thy mercy, and protect me through this night. May Thy holy angels watch over me, and may the Blessed Virgin Mary, Saint Joseph, and my patron saints pray for me. Deliver me from all evil, and grant me a peaceful rest. Amen.',
+        contentAm:
+            'አምላኬ ሆይ፡- እኔ ሁል ጊዜ ከአንተ ለተቀበልኳቸው ጥቅሞች ሁሉ፤ ከሁሉ በላይ ለዚሁ ቀን አንተን አመሰግናለሁ፡፡ እኔ የሠራኋቸውን ኃጢአቶቼን እንድገናዘብ ብርሃን ስጠኝ በእነርሱም ከእውነት ለመጸጸት ጸጋህን ስጠኝ። አምላኬ ሆይ፣ በምህረትህ ተመልከተኝ፣ በዚህችም境 ሌሊት ጠብቀኝ። አሜን።',
         imagePath: 'assets/img_10.png',
       ),
     ],
-
 
     // -------------------------------------------------------------------------
     // 11. VISIT WE BESEECH THEE
@@ -422,8 +459,10 @@ class PrayerData {
         sectionHeaderAm: 'ጸሎት ስለ ቤተሰብ ቡራኬ',
         titleEn: 'Prayer for the Household',
         titleAm: 'ስለ ቤተሰብ ና ስለ ቤት ቡራኬ',
-        contentEn: 'Hear us, Lord, holy Father, almighty and eternal God, and vouchsafe to send Your holy angel from heaven, to guard, cherish, protect, visit and defend all those who dwell in this house. Through Christ our Lord. Amen.',
-        contentAm: 'ሁሉን የምትችል ዘለዓለማዊ አምላክ ቅዱስ አባት ጌታችን ሆይ ጸሎታችንን ስማ እዚህ ቤት የሚገኙትን ሰዎች እንዲጠብቅ እንዲያበረታ እንዲደግፍ እንዲጎበኝ እንዲከላከልላቸው ከሰማይ መልአክህን ላክላቸው።',
+        contentEn:
+            'Hear us, Lord, holy Father, almighty and eternal God, and vouchsafe to send Your holy angel from heaven, to guard, cherish, protect, visit and defend all those who dwell in this house. Through Christ our Lord. Amen.',
+        contentAm:
+            'ሁሉን የምትችል ዘለዓለማዊ አምላክ ቅዱስ አባት ጌታችን ሆይ ጸሎታችንን ስማ እዚህ ቤት የሚገኙትን ሰዎች እንዲጠብቅ እንዲያበረታ እንዲደግፍ እንዲጎበኝ እንዲከላከልላቸው ከሰማይ መልአክህን ላክላቸው።',
         imagePath: 'assets/img_2.png',
       ),
       PrayerStep(
@@ -431,12 +470,13 @@ class PrayerData {
         sectionHeaderAm: 'ጸሎት ስለ ቤት ቡራኬ',
         titleEn: 'Visit, We Beseech Thee',
         titleAm: 'የቤት ጥበቃ ጸሎት',
-        contentEn: 'Visit, we beseech thee, O Lord, this dwelling, and drive far from it all the snares of the enemy; let thy holy angels dwell herein to preserve us in peace; and let thy blessing be always upon us. Through Christ our Lord. Amen.',
-        contentAm: 'አምላክ ሆይ ይህን ቤት እንድትጐበኝ የጠላትንም ወጥመድ ሁሉ ወዲያ እንድታርቅ እንለምንሃለን በሰላም እንዲጠብቁን ቅዱሳን መላእክትህ ይኑሩበት ቡራኬህም ሁል ጊዜ ከኛ ጋር ይሁን እያልን በጌታችን በኢየሱስ ክርስቶስ ስም እንለምንሃለን አሜን።',
+        contentEn:
+            'Visit, we beseech thee, O Lord, this dwelling, and drive far from it all the snares of the enemy; let thy holy angels dwell herein to preserve us in peace; and let thy blessing be always upon us. Through Christ our Lord. Amen.',
+        contentAm:
+            'አምላክ ሆይ ይህን ቤት እንድትጐበኝ የጠላትንም ወጥመድ ሁሉ ወዲያ እንድታርቅ እንለምንሃለን በሰላም እንዲጠብቁን ቅዱሳን መላእክትህ ይኑሩበት ቡራኬህም ሁል ጊዜ ከኛ ጋር ይሁን እያልን በጌታችን በኢየሱስ ክርስቶስ ስም እንለምንሃለን አሜን።',
         imagePath: 'assets/img_2.png',
       ),
     ],
-
 
     // -------------------------------------------------------------------------
     // 12. SHORT NIGHT PRAYER OR EVENING EXAMEN
@@ -447,8 +487,10 @@ class PrayerData {
         sectionHeaderAm: 'የሕሊና ምርመራ እና የምታ ጸሎት',
         titleEn: 'Short Night Prayer',
         titleAm: 'የማታ አጭር ጸሎት',
-        contentEn: 'Into Your hands, Lord, I commend my spirit. Forgive me my failings today, protect me through the quiet hours of the night, and grant me peaceful rest in Your sacred embrace. Amen.',
-        contentAm: 'ጌታ ሆይ፣ ነፍሴን በእጆችህ አደራ እሰጣለሁ። የዛሬውን ኃጢአቴን ይቅር በል፣ በዚህች ሌሊትም ጠብቀኝ፣ በቅዱስ እቅፍህም ሰላማዊ ዕረፍትን ስጠኝ። አሜን።',
+        contentEn:
+            'Into Your hands, Lord, I commend my spirit. Forgive me my failings today, protect me through the quiet hours of the night, and grant me peaceful rest in Your sacred embrace. Amen.',
+        contentAm:
+            'ጌታ ሆይ፣ ነፍሴን በእጆችህ አደራ እሰጣለሁ። የዛሬውን ኃጢአቴን ይቅር በል፣ በዚህች ሌሊትም ጠብቀኝ፣ በቅዱስ እቅፍህም ሰላማዊ ዕረፍትን ስጠኝ። አሜን።',
         imagePath: 'assets/ethiopian/night prayer.jpg',
       ),
     ],
@@ -463,7 +505,7 @@ class PrayerData {
         titleEn: 'Te Deum',
         titleAm: 'Te Deum (ምስጋና ለሥላሴ)',
         contentEn:
-        'We praise Thee, O God; we acknowledge Thee to be the Lord.\n'
+            'We praise Thee, O God; we acknowledge Thee to be the Lord.\n'
             'All the earth doth worship Thee, the Father everlasting.\n'
             'To Thee all Angels cry aloud, the Heavens and all the Powers therein.\n'
             'To Thee Cherubim and Seraphim continually do cry:\n'
@@ -494,7 +536,7 @@ class PrayerData {
             'O Lord, in Thee have I trusted; let me never be confounded.\n'
             'Amen.',
         contentAm:
-        'አምላክ ሆይ፥ እናመሰግንሃለን፤ ጌታ እንደሆንህም እንመሰክራለን።\n'
+            'አምላክ ሆይ፥ እናመሰግንሃለን፤ ጌታ እንደሆንህም እንመሰክራለን።\n'
             'ዘላለማዊ አባት ሆይ፥ ምድር ሁሉ ትሰግድልሃለች።\n'
             'መላእክት ሁሉ፥ ሰማያትም በውስጣቸው ያሉ ኃይላትም ሁሉ በታላቅ ድምፅ ወደ አንተ ይጮኻሉ።\n'
             'ኪሩቤልና ሱራፌል ሳያቋርጡ ወደ አንተ ይጮኻሉ፦\n'
@@ -538,9 +580,9 @@ class PrayerData {
         titleEn: 'Prayer to St. Michael the Archangel',
         titleAm: 'ወደ ቅዱስ ሚካኤል ሊቀ መላእክት ጸሎት',
         contentEn:
-        'Saint Michael the Archangel, defend us in battle. Be our protection against the wickedness and snares of the devil. May God rebuke him, we humbly pray; and do thou, O Prince of the heavenly host, by the power of God, cast into hell Satan and all the evil spirits, who prowl about the world seeking the ruin of souls. Amen.',
+            'Saint Michael the Archangel, defend us in battle. Be our protection against the wickedness and snares of the devil. May God rebuke him, we humbly pray; and do thou, O Prince of the heavenly host, by the power of God, cast into hell Satan and all the evil spirits, who prowl about the world seeking the ruin of souls. Amen.',
         contentAm:
-        'እጅግ የተከበርክ ቅዱስ ሚካኤል ሆይ፣ ለምንልን፣ የሰማይ ሰራዊት ሁሉ አለቃ፣ የሰይጣን አሸናፊ፣ የቤተክርስቲያን ጠባቂና ባልደረባ፣ የቤተሰብ ረዳትየሆንክ ቅዱስ ሚካኤል ሆይ፣ ከሚታዩትና ከማይታዩት የነፍስ ጠላቶችና፣ ከርኩሳን መናፍስት ጠብቀን። አሜን።',
+            'እጅግ የተከበርክ ቅዱስ ሚካኤል ሆይ፣ ለምንልን፣ የሰማይ ሰራዊት ሁሉ አለቃ፣ የሰይጣን አሸናፊ፣ የቤተክርስቲያን ጠባቂና ባልደረባ፣ የቤተሰብ ረዳትየሆንክ ቅዱስ ሚካኤል ሆይ፣ ከሚታዩትና ከማይታዩት የነፍስ ጠላቶችና፣ ከርኩሳን መናፍስት ጠብቀን። አሜን።',
         imagePath: 'assets/img_13.png',
       ),
     ],
@@ -555,9 +597,9 @@ class PrayerData {
         titleEn: 'The Guardian Angel Prayer',
         titleAm: 'ጸሎት ወደ ቅዱስ ጠባቂ መልአክ',
         contentEn:
-        'Angel of God, my guardian dear, To whom God\'s love commits me here, Ever this day, be at my side, To light, to guard, to rule, and guide. Amen.',
+            'Angel of God, my guardian dear, To whom God\'s love commits me here, Ever this day, be at my side, To light, to guard, to rule, and guide. Amen.',
         contentAm:
-        'ጠባቂዬ የሆንህ የእግዚአብሔር መልአክ ሆይ፣ አንተ እንድትጠብቀኝ በአምላክ ቸርነት ላንተ ተሰጥቼአለሁና አዕምሮዬን አብራልኝ፣ ጠብቀኝ፣ ምራኝ፣ እርዳኝ። አሜን።',
+            'ጠባቂዬ የሆንህ የእግዚአብሔር መልአክ ሆይ፣ አንተ እንድትጠብቀኝ በአምላክ ቸርነት ላንተ ተሰጥቼአለሁና አዕምሮዬን አብራልኝ፣ ጠብቀኝ፣ ምራኝ፣ እርዳኝ። አሜን።',
         imagePath: 'assets/ethiopian/guardian angel.png',
       ),
     ],
@@ -566,8 +608,8 @@ class PrayerData {
     // 16. LITANY OF THE HOLY NAME OF JESUS
     // -------------------------------------------------------------------------
     // -------------------------------------------------------------------------
-// LITANY OF THE HOLY NAME OF JESUS
-// -------------------------------------------------------------------------
+    // LITANY OF THE HOLY NAME OF JESUS
+    // -------------------------------------------------------------------------
     'Litany of the Holy Name of Jesus': [
       PrayerStep(
         sectionHeader: 'OPENING INVOCATIONS',
@@ -575,7 +617,7 @@ class PrayerData {
         titleEn: 'Litany of the Holy Name of Jesus',
         titleAm: 'የቅዱስ ኢየሱስ ስም ሊጣንያ',
         contentEn:
-        'Lord, have mercy on us.\n'
+            'Lord, have mercy on us.\n'
             'Christ, have mercy on us.\n'
             'Lord, have mercy on us.\n'
             'Jesus, hear us.\n'
@@ -655,7 +697,7 @@ class PrayerData {
             'You who live and reign forever and ever.\n'
             'Amen.',
         contentAm:
-        'ጌታ ሆይ • ማረን\n'
+            'ጌታ ሆይ • ማረን\n'
             'ክርስቶስ ሆይ • ማረን\n'
             'ጌታ ሆይ • ማረን\n'
             'ኢየሱስ ሆይ • ስማን\n'
@@ -738,9 +780,9 @@ class PrayerData {
       ),
     ],
 
-// -------------------------------------------------------------------------
-// ST. PATRICK'S BREASTPLATE
-// -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // ST. PATRICK'S BREASTPLATE
+    // -------------------------------------------------------------------------
     'St. Patrick\'s Breastplate': [
       PrayerStep(
         sectionHeader: 'SHIELD INVOCATION',
@@ -748,7 +790,7 @@ class PrayerData {
         titleEn: 'St. Patrick\'s Breastplate',
         titleAm: 'የቅዱስ ፓትሪክ ጥበቃ',
         contentEn:
-        'I bind unto myself today\n'
+            'I bind unto myself today\n'
             'The power of God to hold and lead me,\n'
             'The eye of God to watch over me,\n'
             'The wisdom of God to teach me,\n'
@@ -787,7 +829,7 @@ class PrayerData {
             'Salvation is of Christ the Lord.\n'
             'Amen.',
         contentAm:
-        'ዛሬ ለራሴ እገያለሁ\n'
+            'ዛሬ ለራሴ እገያለሁ\n'
             'እንድታይዝኝና እንድታስተምረኝ የአምላክን ኃይል፤\n'
             'እንድታሳምረኝ የአምላክን ዓይን፤\n'
             'እንድታስተምረኝ የአምላክን ጥበብ፤\n'
@@ -837,8 +879,10 @@ class PrayerData {
         sectionHeaderAm: 'የንስሐ ጸሎት',
         titleEn: 'Act of Contrition',
         titleAm: 'የንስሐ ጸሎት',
-        contentEn: 'O my God, I am heartily sorry for having offended You, and I detest all my sins because of Your just punishments, but most of all because they offend You, my God, who are all good and deserving of all my love. I firmly resolve, with the help of Your grace, to sin no more and to avoid the near occasions of sin. Amen.',
-        contentAm: 'አምላኬ ሆይ ፍጹም ተወዳጅ ነህ፣ ኃጢአትን የምትጠላ ነህ፤ በኃጢአቴ ስለበደልኩህ እጅግ አዝናለሁ፤ ማረኝ! ዳግመኛ ወደ ኃጢአት አልመለስም፤ በጸጋህ ከኃጢአት ምክንያት ሁሉ እርቃለሁ። አሜን።',
+        contentEn:
+            'O my God, I am heartily sorry for having offended You, and I detest all my sins because of Your just punishments, but most of all because they offend You, my God, who are all good and deserving of all my love. I firmly resolve, with the help of Your grace, to sin no more and to avoid the near occasions of sin. Amen.',
+        contentAm:
+            'አምላኬ ሆይ ፍጹም ተወዳጅ ነህ፣ ኃጢአትን የምትጠላ ነህ፤ በኃጢአቴ ስለበደልኩህ እጅግ አዝናለሁ፤ ማረኝ! ዳግመኛ ወደ ኃጢአት አልመለስም፤ በጸጋህ ከኃጢአት ምክንያት ሁሉ እርቃለሁ። አሜን።',
         imagePath: 'assets/img_2.png',
       ),
     ],
@@ -847,8 +891,8 @@ class PrayerData {
     // 19. PRAYER FOR THE HOUR OF MERCY
     // -------------------------------------------------------------------------
     // -------------------------------------------------------------------------
-// 19. PRAYER FOR THE FORGIVENESS OF SINS
-// -------------------------------------------------------------------------
+    // 19. PRAYER FOR THE FORGIVENESS OF SINS
+    // -------------------------------------------------------------------------
     'Prayer for the Hour of Mercy': [
       PrayerStep(
         sectionHeader: 'THE HOUR OF MERCY',
@@ -856,13 +900,13 @@ class PrayerData {
         titleEn: 'Prayer for the Hour of Mercy',
         titleAm: 'የምሕረት ሰዓት ጸሎት',
         contentEn:
-        'At three in the afternoon,\n'
+            'At three in the afternoon,\n'
             'the hour Christ died on the Cross,\n'
             'pause wherever you are, even for a moment.\n'
             'Remember His Passion and ask for His mercy,\n'
             'especially for sinners.',
         contentAm:
-        'ከቀኑ በዘጠኝ ሰዓት፣\n'
+            'ከቀኑ በዘጠኝ ሰዓት፣\n'
             'ክርስቶስ በመስቀል ላይ በሞተበት ሰዓት፣\n'
             'ባሉበት ለአፍታም ቢሆን ቆም ይበሉ።\n'
             'ሕማሙን ያስቡ፤ ምሕረቱንም ይለምኑ፤\n'
@@ -875,7 +919,7 @@ class PrayerData {
         titleEn: 'Prayer for the Hour of Mercy',
         titleAm: 'የምሕረት ሰዓት ጸሎት',
         contentEn:
-        'You expired, Jesus,\n'
+            'You expired, Jesus,\n'
             'but the source of life gushed forth for souls,\n'
             'and the ocean of mercy opened up for the whole world.\n\n'
             'O Fount of Life,\n'
@@ -883,7 +927,7 @@ class PrayerData {
             'envelop the whole world\n'
             'and empty Yourself out upon us.',
         contentAm:
-        'ኢየሱስ ሆይ፣ ሞትህ፤\n'
+            'ኢየሱስ ሆይ፣ ሞትህ፤\n'
             'ነገር ግን የሕይወት ምንጭ ለነፍሳት ፈለቀ፤\n'
             'የምሕረትም ውቅያኖስ ለዓለም ሁሉ ተከፈተ።\n\n'
             'የሕይወት ምንጭ ሆይ፣\n'
@@ -898,14 +942,14 @@ class PrayerData {
         titleEn: 'Prayer for the Hour of Mercy',
         titleAm: 'የምሕረት ሰዓት ጸሎት',
         contentEn:
-        'O Blood and Water,\n'
+            'O Blood and Water,\n'
             'which gushed forth from the Heart of Jesus\n'
             'as a fount of mercy for us,\n'
             'I trust in You!\n\n'
             'Jesus, I trust in You.\n'
             'Amen.',
         contentAm:
-        'ከኢየሱስ ልብ ለእኛ እንደ ምሕረት ምንጭ የፈለቁ\n'
+            'ከኢየሱስ ልብ ለእኛ እንደ ምሕረት ምንጭ የፈለቁ\n'
             'ደምና ውሃ ሆይ፣\n'
             'በአንተ ታምኛለሁ!\n\n'
             'ኢየሱስ ሆይ፣ በአንተ ታምኛለሁ።\n'
@@ -924,7 +968,7 @@ class PrayerData {
         titleEn: 'Psalm 51 (Miserere)',
         titleAm: 'መዝሙር 51 (የዳዊት ጸሎት)',
         contentEn:
-        'Have mercy upon me, O God, according to thy lovingkindness:\n'
+            'Have mercy upon me, O God, according to thy lovingkindness:\n'
             'according unto the multitude of thy tender mercies blot out my transgressions.\n\n'
             'Wash me throughly from mine iniquity,\n'
             'and cleanse me from my sin.\n\n'
@@ -962,7 +1006,7 @@ class PrayerData {
             'The sacrifices of God are a broken spirit:\n'
             'a broken and a contrite heart, O God, thou wilt not despise.',
         contentAm:
-        'እግዚአብሔር ሆይ፤ እንደ ቸርነትህ መጠን፣ ምሕረት አድርግልኝ፤\n'
+            'እግዚአብሔር ሆይ፤ እንደ ቸርነትህ መጠን፣ ምሕረት አድርግልኝ፤\n'
             'እንደ ርኅራኄህም ብዛት፣ መተላለፌን ደምስስ።\n'
             'በደሌን ፈጽሞ እጠብልኝ፤ ከኀጢአቴም አንጻኝ።\n\n'
             'እኔ መተላለፌን አውቃለሁና፤ ኀጢአቴም ዘወትር በፊቴ ነው።\n'
@@ -992,8 +1036,8 @@ class PrayerData {
     // 21. ANIMA CHRISTI
     // -------------------------------------------------------------------------
     // -------------------------------------------------------------------------
-// ANIMA CHRISTI
-// -------------------------------------------------------------------------
+    // ANIMA CHRISTI
+    // -------------------------------------------------------------------------
     'Anima Christi': [
       PrayerStep(
         sectionHeader: 'PRAYER AFTER HOLY COMMUNION',
@@ -1001,7 +1045,7 @@ class PrayerData {
         titleEn: 'Anima Christi',
         titleAm: 'አኒማ ክርስቲ (የቅዱስ ቁርባን ጸሎት)',
         contentEn:
-        'My Lord, You have given Your whole self to me,\n'
+            'My Lord, You have given Your whole self to me,\n'
             'and I also give my whole self to You.\n'
             'I offer You my heart and my soul.\n'
             'I give You my whole life.\n'
@@ -1023,7 +1067,7 @@ class PrayerData {
             'that with Your saints I may praise You forever and ever.\n'
             'Amen.',
         contentAm:
-        'ጌታዬ ሆይ፥ ሁለንተናህን ለኔ ሰጥተሃልና፥\n'
+            'ጌታዬ ሆይ፥ ሁለንተናህን ለኔ ሰጥተሃልና፥\n'
             'እኔም ሁለንተናየን ላንተ እሰጥሃለሁ።\n'
             'ልቤን ነፍሴን አቀርብልሃለሁ።\n'
             'ሕይወቴን በሙሉ ላንተ እሰጥሃለሁ።\n'
@@ -1046,7 +1090,6 @@ class PrayerData {
       ),
     ],
 
-
     'Prayer Before Holy Communion': [
       PrayerStep(
         sectionHeader: 'BEFORE HOLY COMMUNION',
@@ -1054,7 +1097,7 @@ class PrayerData {
         titleEn: 'Prayer Before Holy Communion',
         titleAm: 'ጸሎት በቅዱስ ቁርባን ፊት',
         contentEn:
-        'Our Lord Jesus Christ, for the love of mankind, through the symbol of Your kindness and love, the Holy Communion, You wait day and night for those who visit You; You call them and receive them.\n\n'
+            'Our Lord Jesus Christ, for the love of mankind, through the symbol of Your kindness and love, the Holy Communion, You wait day and night for those who visit You; You call them and receive them.\n\n'
             'On this tabernacle throne, in the Holy Communion, we believe that You are truly present.\n'
             'We worship You.\n'
             'For all the good things You have done for us, we thank You.\n'
@@ -1082,7 +1125,7 @@ class PrayerData {
             'Jesus our God, who are present in the Holy Communion, the mystery of love, we worship You.\n'
             'May this most holy divine mystery be praised forever.',
         contentAm:
-        'ጌታችን ኢየሱስ ክርስቶስ ሆይ፥ ስለ ሰዎች ፍቅር ብለህ፥ የደግነትህና የፍቅርህ ምልክት በሆነው በምሥጢረ ቁርባን፥ ሌት ተቀን ተገኝተህ የሚጎበኙህን ትጠባበቃለህ፥ ትጠራለህ፥ ትቀበላለህም።\n\n'
+            'ጌታችን ኢየሱስ ክርስቶስ ሆይ፥ ስለ ሰዎች ፍቅር ብለህ፥ የደግነትህና የፍቅርህ ምልክት በሆነው በምሥጢረ ቁርባን፥ ሌት ተቀን ተገኝተህ የሚጎበኙህን ትጠባበቃለህ፥ ትጠራለህ፥ ትቀበላለህም።\n\n'
             'በዚህ በመንበረ ታቦት ላይ፥ በምሥጢረ ቁርባን፥ በእውነት እንዳለህ እናምናለን።\n'
             'እንሰግድልሃለን።\n'
             'ስላደረግህልን መልካም ነገር ሁሉ እናመሰግንሃለን።\n'
@@ -1112,9 +1155,9 @@ class PrayerData {
       ),
     ],
 
-// -------------------------------------------------------------------------
-// 23. BLESSING OF THE HOLY COMMUNION (ST. THOMAS)
-// -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // 23. BLESSING OF THE HOLY COMMUNION (ST. THOMAS)
+    // -------------------------------------------------------------------------
     'Blessing of the Holy Communion (St. Thomas)': [
       PrayerStep(
         sectionHeader: 'EUCHARISTIC BLESSING',
@@ -1122,7 +1165,7 @@ class PrayerData {
         titleEn: 'Blessing of the Holy Communion (St. Thomas)',
         titleAm: 'የቅዱስ ቁርባን ቡራኬ (የቅዱስ ቶማስ)',
         contentEn:
-        'Before this exceedingly exalted mystery, let us humble ourselves and worship.\n'
+            'Before this exceedingly exalted mystery, let us humble ourselves and worship.\n'
             'Let the old order give way to the new.\n'
             'Let faith supply what the senses cannot grasp.\n'
             'To the Father and to the Son be praise, joy, honor, power, and thanksgiving.\n'
@@ -1151,7 +1194,7 @@ class PrayerData {
             'Blessed be God in His angels and in His saints.\n'
             'Amen.',
         contentAm:
-        'እንግድህ እጅግ ከፍ ላለው ምሥጢር ራሳችንን ዝቅ በማድረግ እንሰግድለት።\n'
+            'እንግድህ እጅግ ከፍ ላለው ምሥጢር ራሳችንን ዝቅ በማድረግ እንሰግድለት።\n'
             'አሮጌ ሥርዓቶች ለአዲሱ ሥርዓት ቦታ ይልቀቁ።\n'
             'ሕዋሳት በሚያጎድሉት ሃይማኖት ትሙላ።\n'
             'ለአብና ለወልድ ምስጋናና ደስታ፥ ሕይወትና ክብር፥ ኃይልና ውዳሴ ይሁን።\n'
@@ -1182,9 +1225,9 @@ class PrayerData {
       ),
     ],
 
-// -------------------------------------------------------------------------
-// 24. PRAYER AFTER RECEIVING HOLY COMMUNION
-// -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // 24. PRAYER AFTER RECEIVING HOLY COMMUNION
+    // -------------------------------------------------------------------------
     'Prayer After Receiving Holy Communion': [
       PrayerStep(
         sectionHeader: 'AFTER HOLY COMMUNION',
@@ -1192,7 +1235,7 @@ class PrayerData {
         titleEn: 'Prayer After Receiving Holy Communion',
         titleAm: 'ከቁርባን በኋላ የሚደገም ጸሎት',
         contentEn:
-        'Jesus, receive my smallest offering.\n'
+            'Jesus, receive my smallest offering.\n'
             'You have given Your whole self to me,\n'
             'and I also offer my whole self to You.\n\n'
             'Cleanse me and make me pure.\n'
@@ -1207,7 +1250,7 @@ class PrayerData {
             'I beg this of You, and I promise it to You.\n'
             'Amen.',
         contentAm:
-        'ኢየሱስ ሆይ፥ የእኔን ትንሿን መስዋእቴን ተቀበል፤\n'
+            'ኢየሱስ ሆይ፥ የእኔን ትንሿን መስዋእቴን ተቀበል፤\n'
             'ሁለንትናህን ለኔ ሰጥተሃልና፥\n'
             'እኔም ሁለንተናዬን ላንተ እስጣለሁ።\n\n'
             'ንጹሕ አድርገህ አንጻኝ።\n'
@@ -1235,15 +1278,17 @@ class PrayerData {
         sectionHeaderAm: 'የመቁጠሪያ ጸሎት አጀማመር',
         titleEn: 'Rosary Introduction',
         titleAm: 'የመቁጠሪያ ጸሎት',
-        contentEn: 'In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n(Apostles\' Creed, Our Father, Three Hail Marys, Glory Be)',
-        contentAm: 'በስብሐተ አብ፣ በወልድ፣ በመንፈስ ቅዱስ በአንድ አምላክ ስም አሜን።\n\n(የሐዋርያት እምነት፣ አባታችን ሆይ፣ ሦስት ጸጋን የሞላብሽ፣ ስብሐት ለአብ)',
+        contentEn:
+            'In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n(Apostles\' Creed, Our Father, Three Hail Marys, Glory Be)',
+        contentAm:
+            'በስብሐተ አብ፣ በወልድ፣ በመንፈስ ቅዱስ በአንድ አምላክ ስም አሜን።\n\n(የሐዋርያት እምነት፣ አባታችን ሆይ፣ ሦስት ጸጋን የሞላብሽ፣ ስብሐት ለአብ)',
         imagePath: 'assets/img_6.png',
       ),
     ],
 
     // -------------------------------------------------------------------------
-// 25. THE MAGNIFICAT
-// -------------------------------------------------------------------------
+    // 25. THE MAGNIFICAT
+    // -------------------------------------------------------------------------
     'The Magnificat': [
       PrayerStep(
         sectionHeader: 'CANTICLE OF MARY',
@@ -1251,7 +1296,7 @@ class PrayerData {
         titleEn: 'The Magnificat',
         titleAm: 'የእመቤታችን ማርያም ምስጋና (ማግኒፊካት)',
         contentEn:
-        'My soul doth magnify the Lord,\n'
+            'My soul doth magnify the Lord,\n'
             'And my spirit hath rejoiced in God my Saviour.\n'
             'For he hath regarded the low estate of his handmaiden:\n'
             'For, behold, from henceforth all generations shall call me blessed.\n'
@@ -1270,7 +1315,7 @@ class PrayerData {
             'As he spake to our fathers,\n'
             'To Abraham, and to his seed for ever.',
         contentAm:
-        'ነፍሴ ጌታን ታከብረዋለች፥\n'
+            'ነፍሴ ጌታን ታከብረዋለች፥\n'
             'መንፈሴም በአምላኬ በመድኃኒቴ ሐሴት ታደርጋለች፤\n'
             'የባሪያይቱን ውርደት ተመልክቶአልና።\n'
             'እነሆም፥ ከዛሬ ጀምሮ ትውልድ ሁሉ ብፅዕት ይሉኛል፤\n'
@@ -1291,9 +1336,9 @@ class PrayerData {
       ),
     ],
 
-// -------------------------------------------------------------------------
-// 26. THE MEMORARE
-// -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // 26. THE MEMORARE
+    // -------------------------------------------------------------------------
     'The Memorare': [
       PrayerStep(
         sectionHeader: 'MARIAN INTERCESSION',
@@ -1301,7 +1346,7 @@ class PrayerData {
         titleEn: 'The Memorare',
         titleAm: 'እጅግ ርህርት የሆንሽ ድንግል ማርያም ሆይ',
         contentEn:
-        'Remember, O most gracious Virgin Mary,\n'
+            'Remember, O most gracious Virgin Mary,\n'
             'that never was it known\n'
             'that anyone who fled to your protection,\n'
             'implored your help, or sought your intercession\n'
@@ -1313,7 +1358,7 @@ class PrayerData {
             'but in your mercy hear and answer me.\n'
             'Amen.',
         contentAm:
-        'ባንቺ ጥበቃ ከተማፀኑ፥ እርዳታሽን ከለመኑ፥ አማለጅነትሽን ከፈለጉ ሰዎች\n'
+            'ባንቺ ጥበቃ ከተማፀኑ፥ እርዳታሽን ከለመኑ፥ አማለጅነትሽን ከፈለጉ ሰዎች\n'
             'አንድስ እንኳን የተኮነነ እንዳልተሰማ አስቢ።\n'
             'የድንግሎች ድንግል የሆንሽ እናቴ ሆይ፤\n'
             'እኔም በዚህ እምነት ተጽናንቼ ወደ አንቺ እሮጣለሁ።\n'
@@ -1325,9 +1370,9 @@ class PrayerData {
       ),
     ],
 
-// -------------------------------------------------------------------------
-// 27. HAIL HOLY QUEEN
-// -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // 27. HAIL HOLY QUEEN
+    // -------------------------------------------------------------------------
     'Hail Holy Queen': [
       PrayerStep(
         sectionHeader: 'SALVE REGINA',
@@ -1335,7 +1380,7 @@ class PrayerData {
         titleEn: 'Hail Holy Queen',
         titleAm: 'የምህረት እናት ንግስት ሆይ',
         contentEn:
-        'Hail, Holy Queen, Mother of Mercy,\n'
+            'Hail, Holy Queen, Mother of Mercy,\n'
             'our life, our sweetness, and our hope.\n'
             'To you do we cry, poor banished children of Eve.\n'
             'To you do we send up our sighs,\n'
@@ -1346,7 +1391,7 @@ class PrayerData {
             'O clement, O loving, O sweet Virgin Mary.\n'
             'Amen.',
         contentAm:
-        'ሰላም ላንቺ ይሁን ሕይወታችን፥ ደስታችን፥ ተስፋችን ሆይ፥ ሰላም ላንቺ ይሁን።\n'
+            'ሰላም ላንቺ ይሁን ሕይወታችን፥ ደስታችን፥ ተስፋችን ሆይ፥ ሰላም ላንቺ ይሁን።\n'
             'እኛ የሔዋን ልጆች ስደተኞች ጩኸታችንን ወዳንቺ እናቀርባለን።\n'
             'በዚህ በለቅሶ ቆላ እተጨነቅንና እያለቀሰን ወደንቺ እንማጠናለን።\n\n'
             'እንግዲህ እባክሽ የኛ ጠበቃ ሆይ፥ በምህረት ዓይኖችሽ ወደ እኛ ተመልከቺ።\n'
@@ -1357,9 +1402,9 @@ class PrayerData {
       ),
     ],
 
-// -------------------------------------------------------------------------
-// 28. REGINA CAELI
-// -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // 28. REGINA CAELI
+    // -------------------------------------------------------------------------
     'Regina Caeli': [
       PrayerStep(
         sectionHeader: 'QUEEN OF HEAVEN',
@@ -1367,21 +1412,21 @@ class PrayerData {
         titleEn: 'Regina Caeli',
         titleAm: 'ንግስተ ሰማይ ደስ ይበልሽ',
         contentEn:
-        'Queen of Heaven, rejoice, alleluia.\n'
+            'Queen of Heaven, rejoice, alleluia.\n'
             'For He whom you did merit to bear, alleluia,\n'
             'has risen, as He said, alleluia.\n'
             'Pray for us to God, alleluia.',
         contentAm:
-        'ንግስተ ሰማይ ሆይ፥ ደስ ይበልሽ፥ አልሉያ፤\n'
+            'ንግስተ ሰማይ ሆይ፥ ደስ ይበልሽ፥ አልሉያ፤\n'
             'የሸከምሽው አምላክ እንደ ተናገረው ተነሥቷልና፥ አልሉያ፤\n'
             'ወደ እግዚአብሔር ለምኝልን፥ አልሉያ።',
         imagePath: 'assets/Mary.jpg',
       ),
     ],
 
-// -------------------------------------------------------------------------
-// 29. SUB TUUM PRAESIDIUM
-// -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // 29. SUB TUUM PRAESIDIUM
+    // -------------------------------------------------------------------------
     'Sub Tuum Praesidium': [
       PrayerStep(
         sectionHeader: 'UNDER THY PROTECTION',
@@ -1389,22 +1434,22 @@ class PrayerData {
         titleEn: 'Sub Tuum Praesidium',
         titleAm: 'በክንፎችሽ ጥላ ሰውሪን',
         contentEn:
-        'We fly to your protection, O Holy Mother of God.\n'
+            'We fly to your protection, O Holy Mother of God.\n'
             'Despise not our petitions in our necessities,\n'
             'but deliver us always from all dangers,\n'
             'O glorious and blessed Virgin Mary.\n'
             'Amen.',
         contentAm:
-        'ቅድስት የአምላክ እናት ሆይ፥ ጸሎታችንን አትናቂ፤\n'
+            'ቅድስት የአምላክ እናት ሆይ፥ ጸሎታችንን አትናቂ፤\n'
             'በተቸገርን ጊዜ ከክፉ ሁሉ ሰውሪን።\n'
             'የተባረክሽ እና የተከበርሽ ድንግል ማርያም ሆይ፥ አሜን።',
         imagePath: 'assets/Mary.jpg',
       ),
     ],
 
-// -------------------------------------------------------------------------
-// 30. PRAYER OF PURITY
-// -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // 30. PRAYER OF PURITY
+    // -------------------------------------------------------------------------
     'Prayer of Purity': [
       PrayerStep(
         sectionHeader: 'PRAYER OF PURITY',
@@ -1412,7 +1457,7 @@ class PrayerData {
         titleEn: 'Prayer of Purity',
         titleAm: 'የንጽህና ፀሎት',
         contentEn:
-        'Holy Virgin Mary, pray for me\n'
+            'Holy Virgin Mary, pray for me\n'
             'that today I may not think any evil thing about Your Son.\n'
             'Guard my heart, and obtain for me the grace of purity.\n\n'
             'Hail Mary, full of grace, the Lord is with thee.\n'
@@ -1434,7 +1479,7 @@ class PrayerData {
             'Holy Mary, Mother of God, pray for us sinners,\n'
             'now and at the hour of our death. Amen.',
         contentAm:
-        'ቅድስት ድንግል ማርያም ሆይ፥ ስለ ልጅሽ ዛሬ እኔ ክፉ ነገር እንዳላስብ\n'
+            'ቅድስት ድንግል ማርያም ሆይ፥ ስለ ልጅሽ ዛሬ እኔ ክፉ ነገር እንዳላስብ\n'
             'ልቤን እንድጠብቅ ፀጋን ለምኝልኝ።\n\n'
             'ፀጋ የመላሽ ማርያም ሆይ…\n\n'
             'ቅድስት ድንግል ማርያም ሆይ፥ ስለ ልጅሽ ዛሬ ክፉ ነገር እንዳልናገር\n'
@@ -1447,9 +1492,9 @@ class PrayerData {
       ),
     ],
 
-// -------------------------------------------------------------------------
-// 31. LITANY OF OUR LADY
-// -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // 31. LITANY OF OUR LADY
+    // -------------------------------------------------------------------------
     'Litany of Our Lady': [
       PrayerStep(
         sectionHeader: 'LITANY OF OUR LADY',
@@ -1457,7 +1502,7 @@ class PrayerData {
         titleEn: 'Litany of Our Lady',
         titleAm: 'የእመቤታችን ሊጣንያ',
         contentEn:
-        'Lord, have mercy on us.\n'
+            'Lord, have mercy on us.\n'
             'Christ, have mercy on us.\n'
             'Lord, have mercy on us.\n'
             'Christ, hear us.\n'
@@ -1525,7 +1570,7 @@ class PrayerData {
             'Through the same Christ our Lord.\n'
             'Amen.',
         contentAm:
-        'ጌታ ሆይ - ማረን\n'
+            'ጌታ ሆይ - ማረን\n'
             'ክርስቶስ ሆይ - ማረን\n'
             'ጌታ ሆይ - ማረን\n'
             'ክርስቶስ ሆይ - ስማን\n'
@@ -1597,7 +1642,7 @@ class PrayerData {
         titleEn: 'Prayer to St. Joseph',
         titleAm: 'ጸሎት ወደ ቅዱስ ዮሴፍ',
         contentEn:
-        'To you, O blessed Joseph, do we come in our afflictions,\n'
+            'To you, O blessed Joseph, do we come in our afflictions,\n'
             'and having implored the help of your most holy Spouse,\n'
             'we confidently invoke your patronage also.\n\n'
             'Through that charity which bound you to the Immaculate Virgin Mother of God,\n'
@@ -1621,7 +1666,7 @@ class PrayerData {
             'Pray for us, O most watchful Guardian of the Holy Family,\n'
             'O chaste guardian of the Virgin Mary, and foster father of Jesus Christ.',
         contentAm:
-        'ቅዱስ ዮሴፍ ሆይ፥ በጭንቃችን ጊዜ ወዳንተ እንማጠናለን።\n'
+            'ቅዱስ ዮሴፍ ሆይ፥ በጭንቃችን ጊዜ ወዳንተ እንማጠናለን።\n'
             'የቅድስት እጮኛህንና ያንተንም እርዳታ እንለምናለን።\n'
             'ከንጽሕት ድንግል የአምላክ እናት ጋር አንተን ባጋጠመና ሕፃኑን ኢየሱስን በወደድህበት በአባትነት ፍቅር፥\n'
             'ኢየሱስ ክርስቶስ በደሙ የገዛትን ርስት፥\n'
@@ -1641,9 +1686,9 @@ class PrayerData {
       ),
     ],
 
-// -------------------------------------------------------------------------
-// 31. THE LITANY OF SAINTS
-// -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // 31. THE LITANY OF SAINTS
+    // -------------------------------------------------------------------------
     'The Litany of Saints': [
       PrayerStep(
         sectionHeader: 'OPENING INVOCATION',
@@ -1651,7 +1696,7 @@ class PrayerData {
         titleEn: 'The Litany of Saints',
         titleAm: 'የቅዱሳን ሊጣንያ',
         contentEn:
-        'Lord, have mercy on us.\n'
+            'Lord, have mercy on us.\n'
             'Christ, have mercy on us.\n'
             'Lord, have mercy on us.\n'
             'Christ, hear us.\n'
@@ -1755,7 +1800,7 @@ class PrayerData {
             'Through our Lord Jesus Christ, Your Son, who lives and reigns with You in the unity of the Holy Spirit, God, forever and ever.\n'
             'Amen.',
         contentAm:
-        'ጌታ ሆይ፥ ማረን።\n'
+            'ጌታ ሆይ፥ ማረን።\n'
             'ክርስቶስ ሆይ፥ ማረን።\n'
             'ጌታ ሆይ፥ ማረን።\n'
             'ክርስቶስ ሆይ፥ ስማን።\n'
@@ -1862,9 +1907,9 @@ class PrayerData {
       ),
     ],
 
-// -------------------------------------------------------------------------
-// 32. PRAYER OF ST. FRANCIS
-// -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // 32. PRAYER OF ST. FRANCIS
+    // -------------------------------------------------------------------------
     'Prayer of St. Francis': [
       PrayerStep(
         sectionHeader: 'PETITION FOR PEACE',
@@ -1872,7 +1917,7 @@ class PrayerData {
         titleEn: 'Prayer of St. Francis',
         titleAm: 'የቅዱስ ፍራንቸስኮስ ጸሎት',
         contentEn:
-        'Lord, make me an instrument of Your peace.\n'
+            'Lord, make me an instrument of Your peace.\n'
             'Where there is hatred, let me sow love;\n'
             'where there is injury, pardon;\n'
             'where there is discord, union;\n'
@@ -1889,7 +1934,7 @@ class PrayerData {
             'and it is in dying that we are born to eternal life.\n'
             'Amen.',
         contentAm:
-        'ጌታ ሆይ የሰላም መሳሪያ እንድሆን አድርገኝ፤\n'
+            'ጌታ ሆይ የሰላም መሳሪያ እንድሆን አድርገኝ፤\n'
             'ጥል ባለበት ፍቅር፣\n'
             'በደል ባለበት ይቅርታ፣\n'
             'ክርክር ባለበት ስምምነት፣\n'
@@ -1910,9 +1955,9 @@ class PrayerData {
       ),
     ],
 
-// -------------------------------------------------------------------------
-// 33. PRAYER FOR THE HOLY FATHER
-// -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // 33. PRAYER FOR THE HOLY FATHER
+    // -------------------------------------------------------------------------
     'Prayer for the Holy Father': [
       PrayerStep(
         sectionHeader: 'PRAYER FOR THE POPE',
@@ -1920,7 +1965,7 @@ class PrayerData {
         titleEn: 'Prayer for the Holy Father',
         titleAm: 'ለርዕሠ ሊቃነ ጳጳሳታችን ጸሎት',
         contentEn:
-        'O God, Shepherd and Ruler of all the faithful,\n'
+            'O God, Shepherd and Ruler of all the faithful,\n'
             'look favorably upon Your servant Leo,\n'
             'whom You have set at the head of Your Church as her shepherd.\n'
             'Grant, we pray, that by word and example\n'
@@ -1929,7 +1974,7 @@ class PrayerData {
             'he may come to everlasting life.\n'
             'Amen.',
         contentAm:
-        'እግዚአብሔር ሆይ፥ የምእመናን ሁሉ እረኛና መሪ፥\n'
+            'እግዚአብሔር ሆይ፥ የምእመናን ሁሉ እረኛና መሪ፥\n'
             'የቤተ ክርስቲያንህ እረኛ አድርገህ በራስነት ባስቀመጥኸው አገልጋይህ ሊዮን ላይ በቸርነት ተመልከት።\n'
             'በቃሉና በምሳሌነቱ\n'
             'በበላይነት ለሚመራቸው ሁሉ አገልግሎት እንዲሰጥ፥\n'
@@ -1940,9 +1985,9 @@ class PrayerData {
       ),
     ],
 
-// -------------------------------------------------------------------------
-// 34. PRAYER TO THE HOLY FAMILY
-// -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // 34. PRAYER TO THE HOLY FAMILY
+    // -------------------------------------------------------------------------
     'Prayer to the Holy Family': [
       PrayerStep(
         sectionHeader: 'CONSECRATION TO THE HOLY FAMILY',
@@ -1950,7 +1995,7 @@ class PrayerData {
         titleEn: 'Prayer to the Holy Family',
         titleAm: 'ወደ ቅድስት ቤተሰብ ጸሎት',
         contentEn:
-        'Jesus, Mary, and Joseph,\n'
+            'Jesus, Mary, and Joseph,\n'
             'I give You my heart, my soul, and my life.\n'
             'Jesus, Mary, and Joseph,\n'
             'help me in my final hour.\n'
@@ -1958,7 +2003,7 @@ class PrayerData {
             'may I breathe forth my soul in peace with You.\n'
             'Amen.',
         contentAm:
-        'ኢየሱስ፥ ማርያም፥ ዮሴፍ፥ ልቤን፥ ነፍሴን፥ ሕይወቴን እሰጣችኋለሁ።\n'
+            'ኢየሱስ፥ ማርያም፥ ዮሴፍ፥ ልቤን፥ ነፍሴን፥ ሕይወቴን እሰጣችኋለሁ።\n'
             'ኢየሱስ፥ ማርያም፥ ዮሴፍ፥ በሞት ጊዜ እርዱኝ።\n'
             'ኢየሱስ፥ ማርያም፥ ዮሴፍ፥ በእጃችሁ በሰላም ልሙት።\n'
             'አሜን።',
@@ -1966,9 +2011,9 @@ class PrayerData {
       ),
     ],
 
-// -------------------------------------------------------------------------
-// 35. ETERNAL REST (PRAYER FOR THE DEAD)
-// -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // 35. ETERNAL REST (PRAYER FOR THE DEAD)
+    // -------------------------------------------------------------------------
     'Eternal Rest (Prayer for the Dead)': [
       PrayerStep(
         sectionHeader: 'PRAYER FOR THE DEPARTED',
@@ -1976,12 +2021,12 @@ class PrayerData {
         titleEn: 'Eternal Rest',
         titleAm: 'የዕረፍተ ነፍስ ጸሎት',
         contentEn:
-        'Eternal rest grant unto them, O Lord,\n'
+            'Eternal rest grant unto them, O Lord,\n'
             'and let perpetual light shine upon them.\n'
             'May they rest in peace.\n'
             'Amen.',
         contentAm:
-        'ጌታ ሆይ፥ ለሙታን የዘላለም ዕረፍት ስጣቸው፤\n'
+            'ጌታ ሆይ፥ ለሙታን የዘላለም ዕረፍት ስጣቸው፤\n'
             'የዘላለምን ብርሃን አብራላቸው፤\n'
             'በሰላም አሳርፋቸው።\n'
             'አሜን።',
@@ -1989,9 +2034,9 @@ class PrayerData {
       ),
     ],
 
-// -------------------------------------------------------------------------
-// 36. PRAYERS TO THE FATHER, JESUS, AND THE HOLY SPIRIT
-// -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // 36. PRAYERS TO THE FATHER, JESUS, AND THE HOLY SPIRIT
+    // -------------------------------------------------------------------------
     'Prayer to Holy Trinity': [
       PrayerStep(
         sectionHeader: 'PRAYER TO THE FATHER',
@@ -1999,7 +2044,7 @@ class PrayerData {
         titleEn: 'Prayer to the Father',
         titleAm: 'ጸሎት ወደ ቅድስት ሥላሴ',
         contentEn:
-        'Eternal Father, wipe away my sins and lighten the trials of the Holy Church -\n'
+            'Eternal Father, wipe away my sins and lighten the trials of the Holy Church -\n'
             'this I beg of You through the precious Blood of our Lord Jesus Christ.\n\n'
             'Eternal Father, for the forgiveness of our sins,\n'
             'for the repose of the souls in purgatory,\n'
@@ -2007,7 +2052,7 @@ class PrayerData {
             'and for the peace of the world,\n'
             'we beseech You through Jesus Christ, by His Blood, His Passion, and His Death.',
         contentAm:
-        'ዘለዓለማዊ አባት ሆይ ኃጥያቶቼን ደምስስልኝ - የቅድስት ቤተ ክርስትያንንም ችግሮች አቃልል እያልኩ በጌታችን በእየሱስ ክርስቶስ ክቡር ደም እለምንሀለሁ። ዘለዓለማዊ አባት ሆይ ስለ ኃጥያታችን ይቅርታ - ስለ ንስሐ ቦታ ነፍሶች ዕረፍት - ስለ ቅድስት ቤተ ክርስትያን ደኅንነት - ስለ ዓለም ሰላም - በእየሱስ ክርስቶስ በደሙ፥ በሕማማቱና በሞቱ እንለምንሃለን።',
+            'ዘለዓለማዊ አባት ሆይ ኃጥያቶቼን ደምስስልኝ - የቅድስት ቤተ ክርስትያንንም ችግሮች አቃልል እያልኩ በጌታችን በእየሱስ ክርስቶስ ክቡር ደም እለምንሀለሁ። ዘለዓለማዊ አባት ሆይ ስለ ኃጥያታችን ይቅርታ - ስለ ንስሐ ቦታ ነፍሶች ዕረፍት - ስለ ቅድስት ቤተ ክርስትያን ደኅንነት - ስለ ዓለም ሰላም - በእየሱስ ክርስቶስ በደሙ፥ በሕማማቱና በሞቱ እንለምንሃለን።',
         imagePath: 'assets/father.jpg',
       ),
       PrayerStep(
@@ -2016,7 +2061,7 @@ class PrayerData {
         titleEn: 'Prayer to Jesus',
         titleAm: 'ጸሎት ወደ እየሱስ',
         contentEn:
-        'My Jesus, have mercy on me.\n'
+            'My Jesus, have mercy on me.\n'
             'Jesus, who were crucified for me, have mercy on me, a sinner.\n'
             'Good Jesus, be my Savior and not my Judge.\n'
             'My Lord, I thank You for dying for me on the cross.\n'
@@ -2025,7 +2070,7 @@ class PrayerData {
             'Give me a heart grieved by sin and filled with humility.\n'
             'Blessed be the holy name of Jesus forever.',
         contentAm:
-        'የኔ እየሱስ ሆይ ማረኝ - ለእኔ ብለህ የተሰቀልህ እየሱስ ሆይ እኔን ኃጢያተኛውን ማረኝ - ደጉ እየሱስ ሆይ መድኃኒቴ እንጂ ፈራጄ አትሁን - ጌታዬ ሆይ በመስቅል ላይ ስለሞትክልኝ አመሰግንንሃለሁ - እየሱስ አምላኬ ሆይ ከሁሉ በላይ አንተን እወዳለሁ - ደጉ እየሱስ ሆይ ሃይማኖት ተስፋ ፍቅር በእኔ ላይ እንዲበዛ አድርግልኝ - በኃጢአቱ ያዘነና በትህትና የትሞላ ልብ ስጠኝ - የእየሱስ ቅዱስ ስም ለዘለዓለም የተመሰገነ ይሁን።',
+            'የኔ እየሱስ ሆይ ማረኝ - ለእኔ ብለህ የተሰቀልህ እየሱስ ሆይ እኔን ኃጢያተኛውን ማረኝ - ደጉ እየሱስ ሆይ መድኃኒቴ እንጂ ፈራጄ አትሁን - ጌታዬ ሆይ በመስቅል ላይ ስለሞትክልኝ አመሰግንንሃለሁ - እየሱስ አምላኬ ሆይ ከሁሉ በላይ አንተን እወዳለሁ - ደጉ እየሱስ ሆይ ሃይማኖት ተስፋ ፍቅር በእኔ ላይ እንዲበዛ አድርግልኝ - በኃጢአቱ ያዘነና በትህትና የትሞላ ልብ ስጠኝ - የእየሱስ ቅዱስ ስም ለዘለዓለም የተመሰገነ ይሁን።',
         imagePath: 'assets/father.jpg',
       ),
       PrayerStep(
@@ -2034,7 +2079,7 @@ class PrayerData {
         titleEn: 'Prayer to the Holy Spirit',
         titleAm: 'ጸሎት ወደ መንፈስ ቅዱስ',
         contentEn:
-        'Come, Holy Spirit, fill the hearts of Your faithful\n'
+            'Come, Holy Spirit, fill the hearts of Your faithful\n'
             'and kindle in them the fire of Your love.\n'
             'Holy Spirit, source of truth, enter into our hearts.\n'
             'Distribute Your light to Your people,\n'
@@ -2054,7 +2099,7 @@ class PrayerData {
             'May the souls of the faithful departed, through the mercy of God, rest in peace.\n'
             'Amen.',
         contentAm:
-        'መንፈስ ቅዱስ ሆይ ና - የምእመናኖችህን ልብ ሙላ - የፍቅርህን እሳት በውስጣቸው አንድድ - የእውተኛነት ምንጭ የሆነህ መንፈስ ቅዱስ ሆይ በልባችን ውስጥ ግባ - የሕዝቦችህ ትሕትና በተሞላበት ሃይማኖት ደስ እንዲያሰኙ ብርሃንህን አድላቸው።\n\n'
+            'መንፈስ ቅዱስ ሆይ ና - የምእመናኖችህን ልብ ሙላ - የፍቅርህን እሳት በውስጣቸው አንድድ - የእውተኛነት ምንጭ የሆነህ መንፈስ ቅዱስ ሆይ በልባችን ውስጥ ግባ - የሕዝቦችህ ትሕትና በተሞላበት ሃይማኖት ደስ እንዲያሰኙ ብርሃንህን አድላቸው።\n\n'
             'እንፀልይ\n'
             'ለምኑ ትቀበላላችሁ - ፈልጉ ታገኛላችሁ - በር ምቱ ይከፈትላችኋል ያልህ ጌታችን እየሱስ ክርስቶስ ሆይ በልባችን በአፋችን በስራችንም አንተን እንድንወድህ - አንትን ከማመስገን ከቶ እንዳናቋርጥ አምላካዊ ፍቅርህን ለእኛ ለምንለምንህ እባክህ ስጠን። ለዘለዓለም የምትኖርና የምትነግስ ጌታ ሆይ በፍቅርህ ጸንተው እንዲኖሩ ያደረካቸውን ከቶ ጥበቃህን አትነፍጋቸውምና እኛም የቅዱስ ስምህ ፍራትና ፍቅር እንዲኖረን አድርግልን አሜን።\n\n'
             'ጌታ ይባርከን - ከክፉ ሁሉ ይጠብቀን - ወደ ዘለዓለማዊው ሕይወት ይምራን - የሞቱትን ሰዎች ነፍሶቻቸው በእግዚአብሔር ምሕረት በሰላም ይረፉ - አሜን።',
@@ -2062,9 +2107,9 @@ class PrayerData {
       ),
     ],
 
-// -------------------------------------------------------------------------
-// 36b. PRAYER OF ABANDONMENT
-// -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // 36b. PRAYER OF ABANDONMENT
+    // -------------------------------------------------------------------------
     'Prayer of Abandonment': [
       PrayerStep(
         sectionHeader: 'SURRENDER TO GOD',
@@ -2072,7 +2117,7 @@ class PrayerData {
         titleEn: 'Prayer of Abandonment',
         titleAm: 'ራስን አሳልፎ የመስጠት ጸሎት',
         contentEn:
-        'Father, I abandon myself into Your hands;\n'
+            'Father, I abandon myself into Your hands;\n'
             'do with me what You will.\n'
             'Whatever You may do, I thank You.\n'
             'I am ready for all; I accept all.\n'
@@ -2087,7 +2132,7 @@ class PrayerData {
             'for You are my Father.\n'
             'Amen.',
         contentAm:
-        'አባት ሆይ፥ ራሴን በእጆችህ ውስጥ አሳልፌ እሰጣለሁ፤\n'
+            'አባት ሆይ፥ ራሴን በእጆችህ ውስጥ አሳልፌ እሰጣለሁ፤\n'
             'የወደድከውን አድርግብኝ።\n'
             'የምታደርገውን ሁሉ አመሰግንሃለሁ።\n'
             'ለሁሉ ዝግጁ ነኝ፤ ሁሉን እቀበላለሁ።\n'
@@ -2104,9 +2149,9 @@ class PrayerData {
       ),
     ],
 
-// -------------------------------------------------------------------------
-// 37. PRAYER OF ST. AUGUSTINE
-// -------------------------------------------------------------------------
+    // -------------------------------------------------------------------------
+    // 37. PRAYER OF ST. AUGUSTINE
+    // -------------------------------------------------------------------------
     'Prayer of St. Augustine': [
       PrayerStep(
         sectionHeader: 'DEVOTION',
@@ -2114,7 +2159,7 @@ class PrayerData {
         titleEn: 'Prayer of St. Augustine',
         titleAm: 'የቅዱስ አውጎስጢኖስ ጸሎት',
         contentEn:
-        'Lord Jesus, let me know myself and know You,\n'
+            'Lord Jesus, let me know myself and know You,\n'
             'and desire nothing save only You.\n'
             'Let me hate myself and love You.\n'
             'Let me do all things for the sake of You,\n'
@@ -2122,7 +2167,7 @@ class PrayerData {
             'because You, and not any other good, are my supreme good.\n'
             'Amen.',
         contentAm:
-        'ጌታ ኢየሱስ ሆይ፥ ራሴን እንድያውቅና አንተን እንድያውቅ፥\n'
+            'ጌታ ኢየሱስ ሆይ፥ ራሴን እንድያውቅና አንተን እንድያውቅ፥\n'
             'ከአንተ በቀር ምንም እንዳልመኝ አድርገኝ።\n'
             'ራሴን እንድጠላና አንተን እንድወድ አድርገኝ።\n'
             'ሁሉንም ሥራ ለአንተ ፈቃድ እንድደርግ፥\n'
@@ -2132,7 +2177,7 @@ class PrayerData {
         imagePath: 'assets/sunrise.jpeg',
       ),
     ],
-};
+  };
 
   /// Retrieves steps for a given prayer key and enforces background image mapping
   static List<PrayerStep> getPrayer(String key) {
@@ -2147,38 +2192,39 @@ class PrayerData {
     }
 
     final entry = masterPrayerDB.entries.firstWhere(
-          (e) =>
-      e.key.trim().toLowerCase() == searchKey ||
-          e.value.any((step) =>
-          step.titleEn.trim().toLowerCase() == searchKey ||
-              step.titleAm.trim().toLowerCase() == searchKey),
-      orElse: () => MapEntry(
-        key,
-        [
-          PrayerStep(
-            sectionHeader: 'PRAYER',
-            sectionHeaderAm: 'ጸሎት',
-            titleEn: key,
-            titleAm: key,
-            contentEn:
-            'Opening prayer for $key...\n\nLord, hear our prayer. Amen.',
-            contentAm: 'የቀን ጸሎት ለ $key...\n\nአምላክ ሆይ፣ ጸሎታችንን ስማ። አሜን።',
-            imagePath: imageAsset,
+      (e) =>
+          e.key.trim().toLowerCase() == searchKey ||
+          e.value.any(
+            (step) =>
+                step.titleEn.trim().toLowerCase() == searchKey ||
+                step.titleAm.trim().toLowerCase() == searchKey,
           ),
-        ],
-      ),
+      orElse: () => MapEntry(key, [
+        PrayerStep(
+          sectionHeader: 'PRAYER',
+          sectionHeaderAm: 'ጸሎት',
+          titleEn: key,
+          titleAm: key,
+          contentEn:
+              'Opening prayer for $key...\n\nLord, hear our prayer. Amen.',
+          contentAm: 'የቀን ጸሎት ለ $key...\n\nአምላክ ሆይ፣ ጸሎታችንን ስማ። አሜን።',
+          imagePath: imageAsset,
+        ),
+      ]),
     );
 
     return entry.value
-        .map((step) => PrayerStep(
-      sectionHeader: step.sectionHeader,
-      sectionHeaderAm: step.sectionHeaderAm,
-      titleEn: step.titleEn,
-      titleAm: step.titleAm,
-      contentEn: step.contentEn,
-      contentAm: step.contentAm,
-      imagePath: imageAsset,
-    ))
+        .map(
+          (step) => PrayerStep(
+            sectionHeader: step.sectionHeader,
+            sectionHeaderAm: step.sectionHeaderAm,
+            titleEn: step.titleEn,
+            titleAm: step.titleAm,
+            contentEn: step.contentEn,
+            contentAm: step.contentAm,
+            imagePath: imageAsset,
+          ),
+        )
         .toList();
   }
 }

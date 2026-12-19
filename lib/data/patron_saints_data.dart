@@ -19,12 +19,12 @@ const List<PatronSaint> patronSaintsList = [
     categoriesEn: [
       'Digital Life, Gaming & Tech Balance',
       'Peace & Mental Health',
-      'Youth & Discernment'
+      'Youth & Discernment',
     ],
     categoriesAm: [
       'ዲጂታል ሕይወት፣ ጌሚንግ እና የቴክኖሎጂ ሚዛን',
       'ሰላምና የአእምሮ መረጋጋት',
-      'ወጣቶችና ማስተዋል'
+      'ወጣቶችና ማስተዋል',
     ],
     situationTagsEn: [
       'gaming balance',
@@ -37,7 +37,7 @@ const List<PatronSaint> patronSaintsList = [
       'eucharistic devotion',
       'digital addiction',
       'gaming overload',
-      'loss of faith in the Eucharist'
+      'loss of faith in the Eucharist',
     ],
     situationTagsAm: [
       'የጌሚንግ ሚዛን',
@@ -50,7 +50,7 @@ const List<PatronSaint> patronSaintsList = [
       'የቁርባን ፍቅር',
       'የዲጂታል ሱስ',
       'ከመጠን በላይ ጌሚንግ',
-      'የቁርባን እምነት ማጣት'
+      'የቁርባን እምነት ማጣት',
     ],
     lifehackEn:
         'A tech-savvy gamer and web creator who documented Eucharistic miracles, Carlo limited his PlayStation time to one hour a week. He famously said, "All people are born as originals, but many die as photocopies." He models balanced digital habits and placing the Eucharist at the center of modern youth life.',
@@ -89,7 +89,14 @@ const List<PatronSaint> patronSaintsList = [
     primaryCategoryAm: 'የዕለት ተዕለት ችግሮች',
     categoriesEn: ['Everyday Problems', 'Urgent Needs'],
     categoriesAm: ['የዕለት ተዕለት ችግሮች', 'አስቸኳይ ጉዳዮች'],
-    situationTagsEn: ['lost items', 'keys', 'phone', 'documents', 'wallet', 'searching'],
+    situationTagsEn: [
+      'lost items',
+      'keys',
+      'phone',
+      'documents',
+      'wallet',
+      'searching',
+    ],
     situationTagsAm: ['የጠፉ ነገሮች', 'ቁልፍ', 'ስልክ', 'ሰነድ', 'ቦርሳ', 'መፈለግ'],
     lifehackEn:
         'A renowned Franciscan preacher and Doctor of the Church, St. Anthony is the classic intercessor invoked when searching for lost or misplaced belongings.',
@@ -112,10 +119,7 @@ const List<PatronSaint> patronSaintsList = [
   PatronSaint(
     id: 'ps_02',
     primaryCategoryId: PatronCategoryId.studyExams,
-    categoryIds: [
-      PatronCategoryId.studyExams,
-      PatronCategoryId.travelSafety,
-    ],
+    categoryIds: [PatronCategoryId.studyExams, PatronCategoryId.travelSafety],
     nameEn: 'St. Joseph of Cupertino',
     nameAm: 'ቅዱስ ዮሴፍ ዘኩፐርቲኖ',
     primaryCategoryEn: 'Study & Exams',
@@ -130,7 +134,7 @@ const List<PatronSaint> patronSaintsList = [
       'test anxiety',
       'flights',
       'aviation',
-      'fear of flying'
+      'fear of flying',
     ],
     situationTagsAm: [
       'ፈተና',
@@ -140,7 +144,7 @@ const List<PatronSaint> patronSaintsList = [
       'የፈተና ጭንቀት',
       'በረራ',
       'አውሮፕላን',
-      'የበረራ ፍርሃት'
+      'የበረራ ፍርሃት',
     ],
     lifehackEn:
         'Struggling intensely with books and exams during his youth before ordination, he is the companion of students carrying academic anxiety. Also invoked by pilots and airline passengers due to his miraculous levitations during prayer.',
@@ -152,7 +156,8 @@ const List<PatronSaint> patronSaintsList = [
         'ቅዱስ ዮሴፍ ዘኩፐርቲኖ ሆይ፣ በፈተናዬና በጉዞዬ ጊዜ ጸልይልኝ። ጥርት ያለ አእምሮ፣ የተረጋጋ ልብ፣ በእግዚአብሔርም ላይ የጸና እምነት ስጠኝ። አሜን።',
     recognitionStatusEn: 'Saint',
     recognitionStatusAm: 'ቅዱስ',
-    recognitionNoteEn: 'Conventual Franciscan mystic and patron of test takers and aviators.',
+    recognitionNoteEn:
+        'Conventual Franciscan mystic and patron of test takers and aviators.',
     recognitionNoteAm: 'የፈተና ተፈታኞችና የአውሮፕላን ተጓዦች ጠባቂ::',
     feastDay: 'September 18',
   ),
@@ -170,7 +175,14 @@ const List<PatronSaint> patronSaintsList = [
     primaryCategoryAm: 'ጥናትና ፈተና',
     categoriesEn: ['Study & Exams', 'Spiritual Warfare & Discernment'],
     categoriesAm: ['ጥናትና ፈተና', 'መንፈሳዊ ተጋድሎና ማስተዋል'],
-    situationTagsEn: ['wisdom', 'research', 'writing', 'teaching', 'understanding', 'theology'],
+    situationTagsEn: [
+      'wisdom',
+      'research',
+      'writing',
+      'teaching',
+      'understanding',
+      'theology',
+    ],
     situationTagsAm: ['ጥበብ', 'ምርምር', 'ጽሑፍ', 'ማስተማር', 'መረዳት', 'ነገረ መለኮት'],
     lifehackEn:
         'Known as the "Angelic Doctor," Thomas harmonized deep faith with rigorous intellect. He composed prayers before study asking for sharpness of understanding and ease in learning without pride.',
@@ -182,7 +194,8 @@ const List<PatronSaint> patronSaintsList = [
         'ቅዱስ ቶማስ አኩዊናስ ሆይ፣ ለማስተዋል ብርሃን፣ ለመማር ትዕግሥት፣ እውቀትንም ለበጎ ዓላማ ለመጠቀም ጥበብ አሰጠኝ። አሜን።',
     recognitionStatusEn: 'Saint',
     recognitionStatusAm: 'ቅዱስ',
-    recognitionNoteEn: 'Doctor of the Church and universal patron of Catholic schools and universities.',
+    recognitionNoteEn:
+        'Doctor of the Church and universal patron of Catholic schools and universities.',
     recognitionNoteAm: 'የካቶሊክ ትምህርት ቤቶችና ዩኒቨርሲቲዎች ዓለም አቀፍ ጠባቂ::',
     feastDay: 'January 28',
   ),
@@ -203,7 +216,13 @@ const List<PatronSaint> patronSaintsList = [
     primaryCategoryAm: 'ጉዞና ደኅንነት',
     categoriesEn: ['Travel & Safety', 'Everyday Problems'],
     categoriesAm: ['ጉዞና ደኅንነት', 'የዕለት ተዕለት ችግሮች'],
-    situationTagsEn: ['road safety', 'driving', 'commuting', 'long journeys', 'traffic'],
+    situationTagsEn: [
+      'road safety',
+      'driving',
+      'commuting',
+      'long journeys',
+      'traffic',
+    ],
     situationTagsAm: ['የመንገድ ደኅንነት', 'መንዳት', 'መመላለስ', 'ረጅም ጉዞ', 'ትራፊክ'],
     lifehackEn:
         'Traditionally honored as the bearer of the Christ Child across dangerous waters, drivers and commuters place medals and prayers in their vehicles for alertness and safe arrival.',
@@ -215,7 +234,8 @@ const List<PatronSaint> patronSaintsList = [
         'ቅዱስ ክርስቶፈር ሆይ፣ ከእኔ ጋር የሚጓዙትን ሁሉ ጠብቅ። መንገዳችንን በደኅንነት ጠብቅ፣ አእምሯችንን ንቁ አድርግ፣ በሰላምም ወደ መድረሻችን አድርሰን። አሜን።',
     recognitionStatusEn: 'Saint',
     recognitionStatusAm: 'ቅዱስ',
-    recognitionNoteEn: 'Ancient martyr and traditional patron of travelers and motorists.',
+    recognitionNoteEn:
+        'Ancient martyr and traditional patron of travelers and motorists.',
     recognitionNoteAm: 'ጥንታዊ ሰማዕትና የመንገደኞችና የአሽከርካሪዎች ባህላዊ ጠባቂ::',
     feastDay: 'July 25',
   ),
@@ -235,7 +255,11 @@ const List<PatronSaint> patronSaintsList = [
     nameAm: 'ቅዱስ ሩፋኤል ሊቀ መልአክ',
     primaryCategoryEn: 'Health & Healing',
     primaryCategoryAm: 'ጤናና ፈውስ',
-    categoriesEn: ['Health & Healing', 'Travel & Safety', 'Family & Relationships'],
+    categoriesEn: [
+      'Health & Healing',
+      'Travel & Safety',
+      'Family & Relationships',
+    ],
     categoriesAm: ['ጤናና ፈውስ', 'ጉዞና ደኅንነት', 'ቤተሰብና ግንኙነት'],
     situationTagsEn: [
       'healing',
@@ -245,7 +269,7 @@ const List<PatronSaint> patronSaintsList = [
       'relocation',
       'pilgrimage',
       'safe travel',
-      'healthy marriage'
+      'healthy marriage',
     ],
     situationTagsAm: [
       'ፈውስ',
@@ -255,7 +279,7 @@ const List<PatronSaint> patronSaintsList = [
       'መዛወር',
       'ስለት ጉዞ',
       'ደኅንነቱ የተጠበቀ ጉዞ',
-      'የጋብቻ ሰላም'
+      'የጋብቻ ሰላም',
     ],
     lifehackEn:
         'His name means "God heals." In the Book of Tobit, Raphael serves both as the faithful guide accompanying young Tobias on an uncertain road and the celestial physician who cures Tobit\'s blindness and delivers Sarah. He is the bridge between safe guidance and bodily/relational healing.',
@@ -267,7 +291,8 @@ const List<PatronSaint> patronSaintsList = [
         'ቅዱስ ሩፋኤል ሆይ፣ የእግዚአብሔር ፈዋሽ መድኃኒትና ታማኝ መሪ፣ የሥጋዬንና የልቤን ቁስል ፈውስ። ጉዞዬን በሰላም ምራ፣ ወደ መልካም ሐኪሞችና ረዳቶች ውሰደኝ፣ የእግዚአብሔርንም ምሕረት እንድናይ ዓይኖቻችንን አብራ። አሜን።',
     recognitionStatusEn: 'Archangel',
     recognitionStatusAm: 'ሊቀ መልአክ',
-    recognitionNoteEn: 'One of the seven archangels standing before the throne of God.',
+    recognitionNoteEn:
+        'One of the seven archangels standing before the throne of God.',
     recognitionNoteAm: 'በእግዚአብሔር ዙፋን ፊት ከሚቆሙት ከሰባቱ ሊቃነ መላእክት አንዱ::',
     feastDay: 'September 29',
   ),
@@ -299,7 +324,7 @@ const List<PatronSaint> patronSaintsList = [
       'loss of inner peace',
       'youth anxiety',
       'youth depression',
-      'youth loneliness'
+      'youth loneliness',
     ],
     situationTagsAm: [
       'ጭንቀት',
@@ -312,7 +337,7 @@ const List<PatronSaint> patronSaintsList = [
       'የውስጥ ሰላም ማጣት',
       'የወጣቶች ጭንቀት',
       'የወጣቶች ድባቴ',
-      'የወጣቶች ብቸኝነት'
+      'የወጣቶች ብቸኝነት',
     ],
     lifehackEn:
         'Honored as the patron of those suffering nervous afflictions and mental exhaustion. The town of Gheel in Belgium, where she is buried, pioneered a compassionate community foster-care model for people living with mental illness.',
@@ -324,7 +349,8 @@ const List<PatronSaint> patronSaintsList = [
         'ቅድስት ዲምፍና ሆይ፣ ለአእምሮዬ ሰላም ጸልይልኝ። ጭንቀት በሚከብደኝ ጊዜ እንድተነፍስ፣ ተገቢ እርዳታ እንድፈልግ፣ በእግዚአብሔር ዘንድ ያለኝም ዋጋ የማይናወጥ መሆኑን እንዳምን እርዳኝ። አሜን።',
     recognitionStatusEn: 'Saint',
     recognitionStatusAm: 'ቅድስት',
-    recognitionNoteEn: 'Virgin and martyr, universal patron of nervous and mental illnesses.',
+    recognitionNoteEn:
+        'Virgin and martyr, universal patron of nervous and mental illnesses.',
     recognitionNoteAm: 'የአእምሮና የስነ-ልቦና ጤና ተጋዳዮች ዓለም አቀፍ ጠባቂ::',
     feastDay: 'May 15',
   ),
@@ -344,20 +370,16 @@ const List<PatronSaint> patronSaintsList = [
     categoriesEn: [
       'Peace & Mental Health',
       'Spiritual Warfare & Discernment',
-      'Youth & Discernment'
+      'Youth & Discernment',
     ],
-    categoriesAm: [
-      'ሰላምና የአእምሮ መረጋጋት',
-      'መንፈሳዊ ተጋድሎና ማስተዋል',
-      'ወጣቶችና ማስተዋል'
-    ],
+    categoriesAm: ['ሰላምና የአእምሮ መረጋጋት', 'መንፈሳዊ ተጋድሎና ማስተዋል', 'ወጣቶችና ማስተዋል'],
     situationTagsEn: [
       'sadness',
       'grief',
       'discouragement',
       'spiritual dryness',
       'heartbreak',
-      'feeling unworthy'
+      'feeling unworthy',
     ],
     situationTagsAm: [
       'ሐዘን',
@@ -365,7 +387,7 @@ const List<PatronSaint> patronSaintsList = [
       'ተስፋ መቁረጥ',
       'መንፈሳዊ ድርቀት',
       'የልብ ስብራት',
-      'ብቃት እንደሌለኝ መሰማት'
+      'ብቃት እንደሌለኝ መሰማት',
     ],
     lifehackEn:
         'Her "Little Way" proves that spiritual greatness does not require extraordinary deeds, but doing ordinary, everyday tasks with deep love and trust in God\'s child-like intimacy.',
@@ -397,7 +419,11 @@ const List<PatronSaint> patronSaintsList = [
     nameAm: 'ቅዱስ ይሁዳ ታዴዎስ',
     primaryCategoryEn: 'Urgent Needs',
     primaryCategoryAm: 'አስቸኳይ ጉዳዮች',
-    categoriesEn: ['Urgent Needs', 'Family & Relationships', 'Peace & Mental Health'],
+    categoriesEn: [
+      'Urgent Needs',
+      'Family & Relationships',
+      'Peace & Mental Health',
+    ],
     categoriesAm: ['አስቸኳይ ጉዳዮች', 'ቤተሰብና ግንኙነት', 'ሰላምና የአእምሮ መረጋጋት'],
     situationTagsEn: [
       'urgent problems',
@@ -408,7 +434,7 @@ const List<PatronSaint> patronSaintsList = [
       'desperate situations',
       'hopelessness',
       'delayed hope',
-      'perseverance'
+      'perseverance',
     ],
     situationTagsAm: [
       'አስቸኳይ ችግር',
@@ -418,7 +444,7 @@ const List<PatronSaint> patronSaintsList = [
       'የማይቻል የሚመስል ነገር',
       'ተስፋ መቁረጥ',
       'የዘገየ ተስፋ',
-      'ጽናት'
+      'ጽናት',
     ],
     lifehackEn:
         'Historically confused with Judas Iscariot, early Christians rarely invoked him until desperately backed into a corner. His reputation grew as the apostle of difficult and seemingly hopeless causes when all human avenues seem exhausted.',
@@ -430,7 +456,8 @@ const List<PatronSaint> patronSaintsList = [
         'ቅዱስ ይሁዳ ሆይ፣ የተስፋ ሐዋርያና በከባድ ጭንቅ ረዳት፣ በዚህ አስቸኳይ ፈተናዬ ውስጥ አማልደኝ። በሮች በተዘጉበት ጊዜ የእግዚአብሔርን እርዳታ አምጣ፣ እንድጸና ድፍረትን ስጠኝ፣ በእግዚአብሔርም ሰዓት እንድታመን አግዘኝ። አሜን።',
     recognitionStatusEn: 'Apostle & Saint',
     recognitionStatusAm: 'ሐዋርያና ቅዱስ',
-    recognitionNoteEn: 'One of the Twelve Apostles; universal patron of hopeless cases and lost causes.',
+    recognitionNoteEn:
+        'One of the Twelve Apostles; universal patron of hopeless cases and lost causes.',
     recognitionNoteAm: 'ከአሥራ ሁለቱ ሐዋርያት አንዱ፤ ተስፋ የጠፋባቸው ከባድ ጉዳዮች ዓለም አቀፍ ጠባቂ::',
     feastDay: 'October 28',
     fullPrayerEn:
@@ -445,17 +472,21 @@ const List<PatronSaint> patronSaintsList = [
   PatronSaint(
     id: 'ps_10',
     primaryCategoryId: PatronCategoryId.techWork,
-    categoryIds: [
-      PatronCategoryId.techWork,
-      PatronCategoryId.studyExams,
-    ],
+    categoryIds: [PatronCategoryId.techWork, PatronCategoryId.studyExams],
     nameEn: 'St. Isidore of Seville',
     nameAm: 'ቅዱስ ኢሲዶረ ዘሴቪላ',
     primaryCategoryEn: 'Tech & Work',
     primaryCategoryAm: 'ቴክኖሎጂና ሥራ',
     categoriesEn: ['Tech & Work', 'Study & Exams'],
     categoriesAm: ['ቴክኖሎጂና ሥራ', 'ጥናትና ፈተና'],
-    situationTagsEn: ['coding', 'programming', 'tech', 'internet', 'computers', 'databases'],
+    situationTagsEn: [
+      'coding',
+      'programming',
+      'tech',
+      'internet',
+      'computers',
+      'databases',
+    ],
     situationTagsAm: ['ኮዲንግ', 'ፕሮግራሚንግ', 'ቴክኖሎጂ', 'ኢንተርኔት', 'ኮምፒውተር', 'ዳታቤዝ'],
     lifehackEn:
         'Compiler of the massive 20-volume "Etymologiae" that served as the foundational encyclopedia of Europe for nearly a millennium. In the late 1990s, the Holy See proposed him as the patron of computer scientists and the internet.',
@@ -467,7 +498,8 @@ const List<PatronSaint> patronSaintsList = [
         'ቅዱስ ኢሲዶረ ሆይ፣ በሶፍትዌር፣ በዳታና በቴክኖሎጂ በምሠራበት ጊዜ አእምሮዬን ምራ። ከባድ ስህተቶችን ለመፍታት ትዕግሥትን፣ የሰው ልጅን ክብር የሚያገለግሉ መተግበሪያዎችን ለመገንባትም ጥበብ ስጠኝ። አሜን።',
     recognitionStatusEn: 'Saint',
     recognitionStatusAm: 'ቅዱስ',
-    recognitionNoteEn: 'Doctor of the Church and patron saint of the internet, programmers, and students.',
+    recognitionNoteEn:
+        'Doctor of the Church and patron saint of the internet, programmers, and students.',
     recognitionNoteAm: 'የቤተክርስቲያን መምህር (ዶክተር) እና የኢንተርኔትና የኮምፒውተር ባለሙያዎች ጠባቂ::',
     feastDay: 'April 4',
   ),
@@ -486,7 +518,13 @@ const List<PatronSaint> patronSaintsList = [
     primaryCategoryAm: 'ቴክኖሎጂና ሥራ',
     categoriesEn: ['Tech & Work', 'Money & Business', 'Family & Relationships'],
     categoriesAm: ['ቴክኖሎጂና ሥራ', 'ገንዘብና ንግድ', 'ቤተሰብና ግንኙነት'],
-    situationTagsEn: ['job search', 'work stress', 'unemployment', 'livelihood', 'career decisions'],
+    situationTagsEn: [
+      'job search',
+      'work stress',
+      'unemployment',
+      'livelihood',
+      'career decisions',
+    ],
     situationTagsAm: ['ሥራ መፈለግ', 'የሥራ ጭንቀት', 'ሥራ ማጣት', 'ኑሮ', 'የሥራ ውሳኔ'],
     lifehackEn:
         'As a craftsman who taught the Creator of the universe how to work with wood, St. Joseph sanctified daily labor and models quiet, resilient provision without complaint.',
@@ -498,7 +536,8 @@ const List<PatronSaint> patronSaintsList = [
         'ቅዱስ ዮሴፍ ሠራተኛው ሆይ፣ ሥራ ለሚፈልጉና በከባድ የሥራ ጫና ውስጥ ላሉት ጸልይላቸው። እጆቼን ባርክ፣ ኑሮዬን ጠብቅ፣ ለዕለት ድካሜም ክብርንና በረከትን ስጠው። አሜን።',
     recognitionStatusEn: 'Saint',
     recognitionStatusAm: 'ቅዱስ',
-    recognitionNoteEn: 'Patron of workers, craftsmen, and the universal Church.',
+    recognitionNoteEn:
+        'Patron of workers, craftsmen, and the universal Church.',
     recognitionNoteAm: 'የሠራተኞች፣ የዕደ-ጥበብ ባለሙያዎችና የዓለም አቀፍ ካቶሊካዊት ቤተክርስቲያን ጠባቂ::',
     feastDay: 'May 1',
   ),
@@ -519,7 +558,15 @@ const List<PatronSaint> patronSaintsList = [
     primaryCategoryAm: 'ገንዘብና ንግድ',
     categoriesEn: ['Money & Business', 'Family & Relationships'],
     categoriesAm: ['ገንዘብና ንግድ', 'ቤተሰብና ግንኙነት'],
-    situationTagsEn: ['finances', 'bills', 'debt', 'generosity', 'provision', 'children', 'parenting'],
+    situationTagsEn: [
+      'finances',
+      'bills',
+      'debt',
+      'generosity',
+      'provision',
+      'children',
+      'parenting',
+    ],
     situationTagsAm: ['ፋይናንስ', 'ክፍያ', 'ዕዳ', 'ልግስና', 'አቅርቦት', 'ልጆች', 'ወላጅነት'],
     lifehackEn:
         'Remembered for anonymously tossing gold bags through windows to rescue impoverished sisters from destitution. Inspires honest financial stewardship and sharing with those in hidden need.',
@@ -531,7 +578,8 @@ const List<PatronSaint> patronSaintsList = [
         'ቅዱስ ኒቆላዎስ ሆይ፣ የድሆች ወዳጅና የሕፃናት ጠባቂ፣ የፋይናንስ ግዴታዎቼን በቅንነት እንድወጣ፣ ሀብቴን በጥበብ እንዳስተዳድር፣ ለተቸገሩትም ልቤን እንድከፍት እርዳኝ። አሜን።',
     recognitionStatusEn: 'Saint',
     recognitionStatusAm: 'ቅዱስ',
-    recognitionNoteEn: 'Bishop of Myra, Council of Nicaea father, patron of children and merchants.',
+    recognitionNoteEn:
+        'Bishop of Myra, Council of Nicaea father, patron of children and merchants.',
     recognitionNoteAm: 'የኒቂያ ጉባኤ አባት፣ የሕፃናትና የነጋዴዎች ጠባቂ::',
     feastDay: 'December 6',
   ),
@@ -539,17 +587,20 @@ const List<PatronSaint> patronSaintsList = [
   PatronSaint(
     id: 'ps_13',
     primaryCategoryId: PatronCategoryId.moneyBusiness,
-    categoryIds: [
-      PatronCategoryId.moneyBusiness,
-      PatronCategoryId.techWork,
-    ],
+    categoryIds: [PatronCategoryId.moneyBusiness, PatronCategoryId.techWork],
     nameEn: 'St. Homobonus',
     nameAm: 'ቅዱስ ሆሞቦነስ',
     primaryCategoryEn: 'Money & Business',
     primaryCategoryAm: 'ገንዘብና ንግድ',
     categoriesEn: ['Money & Business', 'Tech & Work'],
     categoriesAm: ['ገንዘብና ንግድ', 'ቴክኖሎጂና ሥራ'],
-    situationTagsEn: ['business', 'trade', 'workplace ethics', 'honesty', 'fair contracts'],
+    situationTagsEn: [
+      'business',
+      'trade',
+      'workplace ethics',
+      'honesty',
+      'fair contracts',
+    ],
     situationTagsAm: ['ንግድ', 'ግብይት', 'የሥራ ስነምግባር', 'ቅንነት', 'ፍትሐዊ ውል'],
     lifehackEn:
         'A married merchant who proved that one can operate a thriving business without deceit, usury, or exploitation, using his profits to feed orphans and clothe the naked.',
@@ -561,7 +612,8 @@ const List<PatronSaint> patronSaintsList = [
         'ቅዱስ ሆሞቦነስ ሆይ፣ ንግዴንና የሥራ ግንኙነቴን ባርክ። በቅንነት እንድመላለስ አድርገኝ፣ ከስግብግብነት ጠብቀኝ፣ ሥራዬም ለቤተሰቤና ለማኅበረሰቡ በረከት እንዲሆን አድርግ። አሜን።',
     recognitionStatusEn: 'Saint',
     recognitionStatusAm: 'ቅዱስ',
-    recognitionNoteEn: 'Lay cloth merchant, canonized in 1199; patron of entrepreneurs and business leaders.',
+    recognitionNoteEn:
+        'Lay cloth merchant, canonized in 1199; patron of entrepreneurs and business leaders.',
     recognitionNoteAm: 'የነጋዴዎችና የሥራ ፈጣሪዎች ጠባቂ::',
     feastDay: 'November 13',
   ),
@@ -582,7 +634,14 @@ const List<PatronSaint> patronSaintsList = [
     primaryCategoryAm: 'ቤተሰብና ግንኙነት',
     categoriesEn: ['Family & Relationships', 'Peace & Mental Health'],
     categoriesAm: ['ቤተሰብና ግንኙነት', 'ሰላምና የአእምሮ መረጋጋት'],
-    situationTagsEn: ['family', 'marriage', 'home peace', 'parenting', 'refugees', 'unity'],
+    situationTagsEn: [
+      'family',
+      'marriage',
+      'home peace',
+      'parenting',
+      'refugees',
+      'unity',
+    ],
     situationTagsAm: ['ቤተሰብ', 'ጋብቻ', 'የቤት ሰላም', 'ልጅ ማሳደግ', 'ስደት', 'አንድነት'],
     lifehackEn:
         'Facing displacement, refugee flight into Egypt, poverty, and everyday hardships, Nazareth shows that family strength is forged through shared prayer and humble communication.',
@@ -618,7 +677,7 @@ const List<PatronSaint> patronSaintsList = [
       'forgiveness',
       'family feud',
       'loss of love',
-      'heartbreak'
+      'heartbreak',
     ],
     situationTagsAm: [
       'ከባድ የትዳር ፈተና',
@@ -626,7 +685,7 @@ const List<PatronSaint> patronSaintsList = [
       'ይቅርታ',
       'የቤተሰብ ጠብ',
       'የፍቅር መቀዝቀዝ',
-      'የልብ ስብራት'
+      'የልብ ስብራት',
     ],
     lifehackEn:
         'Enduring an abusive marriage for eighteen years before winning her husband\'s conversion, then preventing her sons from violent vengeance. She is invoked by those navigating troubled marriages, divorce grief, and broken trust.',
@@ -638,7 +697,8 @@ const List<PatronSaint> patronSaintsList = [
         'ቅድስት ሪታ ሆይ፣ በከባድ የትዳርና የቤተሰብ ፈተና ውስጥ የምትማልጂ፣ ለግንኙነቴ ፈውስን አምጪ። የደነደነውን ልብ አርኪ፣ ቂም በቀልን አስወግጂ፣ በክብርና በጥበብ የመጓዝ ብርታትን ስጪኝ። አሜን።',
     recognitionStatusEn: 'Saint',
     recognitionStatusAm: 'ቅድስት',
-    recognitionNoteEn: 'Augustinian nun, patroness of impossible marriages and heartbreaks.',
+    recognitionNoteEn:
+        'Augustinian nun, patroness of impossible marriages and heartbreaks.',
     recognitionNoteAm: 'የአውግስቲናውያን ማኅበር አባል፤ የከበዱ ትዳሮችና የልብ ስብራት ጠባቂ::',
     feastDay: 'May 22',
   ),
@@ -656,7 +716,13 @@ const List<PatronSaint> patronSaintsList = [
     primaryCategoryAm: 'ቤተሰብና ግንኙነት',
     categoriesEn: ['Family & Relationships', 'Peace & Mental Health'],
     categoriesAm: ['ቤተሰብና ግንኙነት', 'ሰላምና የአእምሮ መረጋጋት'],
-    situationTagsEn: ['friendship', 'loneliness', 'community', 'brotherhood', 'loyalty'],
+    situationTagsEn: [
+      'friendship',
+      'loneliness',
+      'community',
+      'brotherhood',
+      'loyalty',
+    ],
     situationTagsAm: ['ወዳጅነት', 'ብቸኝነት', 'ማኅበረሰብ', 'ወንድማማችነት', 'ታማኝነት'],
     lifehackEn:
         'The disciple who reclined on Jesus\' bosom at the Last Supper and stood loyal beneath the Cross. He reminds us that authentic spiritual friendship is grounded in Christ\'s sacrificial love.',
@@ -668,7 +734,8 @@ const List<PatronSaint> patronSaintsList = [
         'ቅዱስ ዮሐንስ ወንጌላዊ ሆይ፣ በብቸኝነት ጊዜ አጽናናኝ። ታማኝና ክርስቲያናዊ ወዳጆችን በሕይወቴ አብዛልኝ፣ እኔም ለሌሎች ቅንና መስዋዕትነት ያለው እውነተኛ ወዳጅ እንድሆን እርዳኝ። አሜን።',
     recognitionStatusEn: 'Apostle & Evangelist',
     recognitionStatusAm: 'ሐዋርያና ወንጌላዊ',
-    recognitionNoteEn: 'Author of the Fourth Gospel, three epistles, and Revelation.',
+    recognitionNoteEn:
+        'Author of the Fourth Gospel, three epistles, and Revelation.',
     recognitionNoteAm: 'የአራተኛው ወንጌል፣ የሦስቱ መልእክታትና የራእይ ጸሐፊ::',
     feastDay: 'December 27',
   ),
@@ -689,7 +756,14 @@ const List<PatronSaint> patronSaintsList = [
     primaryCategoryAm: 'ጤናና ፈውስ',
     categoriesEn: ['Health & Healing', 'Spiritual Warfare & Discernment'],
     categoriesAm: ['ጤናና ፈውስ', 'መንፈሳዊ ተጋድሎና ማስተዋል'],
-    situationTagsEn: ['healing', 'illness', 'recovery', 'suffering', 'confession', 'worry'],
+    situationTagsEn: [
+      'healing',
+      'illness',
+      'recovery',
+      'suffering',
+      'confession',
+      'worry',
+    ],
     situationTagsAm: ['ፈውስ', 'ሕመም', 'ማገገም', 'መከራ', 'ንስሐ', 'ጭንቀት'],
     lifehackEn:
         'Founder of the "Home for the Relief of Suffering" hospital in San Giovanni Rotondo. His motto "Pray, hope, and don\'t worry" anchors those bearing bodily pain and spiritual burdens.',
@@ -709,17 +783,20 @@ const List<PatronSaint> patronSaintsList = [
   PatronSaint(
     id: 'ps_20',
     primaryCategoryId: PatronCategoryId.healthHealing,
-    categoryIds: [
-      PatronCategoryId.healthHealing,
-      PatronCategoryId.urgentNeeds,
-    ],
+    categoryIds: [PatronCategoryId.healthHealing, PatronCategoryId.urgentNeeds],
     nameEn: 'St. Peregrine Laziosi',
     nameAm: 'ቅዱስ ፔሬግሪን ላዚዮሲ',
     primaryCategoryEn: 'Health & Healing',
     primaryCategoryAm: 'ጤናና ፈውስ',
     categoriesEn: ['Health & Healing', 'Urgent Needs'],
     categoriesAm: ['ጤናና ፈውስ', 'አስቸኳይ ጉዳዮች'],
-    situationTagsEn: ['cancer', 'serious illness', 'chemotherapy', 'tumors', 'chronic pain'],
+    situationTagsEn: [
+      'cancer',
+      'serious illness',
+      'chemotherapy',
+      'tumors',
+      'chronic pain',
+    ],
     situationTagsAm: ['ካንሰር', 'ከባድ ሕመም', 'ኬሞቴራፒ', 'ዕጢ', 'ሥር የሰደደ ሕመም'],
     lifehackEn:
         'Cured of advanced leg cancer on the eve of his scheduled amputation through an overnight vision of Christ on the cross touching his limb, making him the premier companion for cancer patients.',
@@ -731,7 +808,8 @@ const List<PatronSaint> patronSaintsList = [
         'ቅዱስ ፔሬግሪን ሆይ፣ የሕሙማን አጽናኝ፣ በዚህ የሕመም ፈተናዬ ከእኔ ጋር ሁን። ሥጋዬን አበርታ፣ ሐኪሞቼን ምራ፣ ለቤተሰቤ ትዕግሥትን ለልቤም ተስፋን ስጥ። አሜን።',
     recognitionStatusEn: 'Saint',
     recognitionStatusAm: 'ቅዱስ',
-    recognitionNoteEn: 'Servite friar, universal patron of cancer and chronic illness sufferers.',
+    recognitionNoteEn:
+        'Servite friar, universal patron of cancer and chronic illness sufferers.',
     recognitionNoteAm: 'የካንሰርና የከባድ ሥር-ሰደድ ሕመምተኞች ዓለም አቀፍ ጠባቂ::',
     feastDay: 'May 4',
   ),
@@ -749,7 +827,13 @@ const List<PatronSaint> patronSaintsList = [
     primaryCategoryAm: 'ጤናና ፈውስ',
     categoriesEn: ['Health & Healing', 'Travel & Safety'],
     categoriesAm: ['ጤናና ፈውስ', 'ጉዞና ደኅንነት'],
-    situationTagsEn: ['athletes', 'physical injury', 'surgery recovery', 'plague', 'courage'],
+    situationTagsEn: [
+      'athletes',
+      'physical injury',
+      'surgery recovery',
+      'plague',
+      'courage',
+    ],
     situationTagsAm: ['ስፖርተኞች', 'አካላዊ ጉዳት', 'የቀዶ-ሕክምና ማገገም', 'ወረርሽኝ', 'ድፍረት'],
     lifehackEn:
         'Surviving arrows by the care of St. Irene before his final martyrdom, soldiers and athletes admire his legendary endurance, physical recovery, and moral fortitude.',
@@ -761,7 +845,8 @@ const List<PatronSaint> patronSaintsList = [
         'ቅዱስ ሴባስቲያን ሆይ፣ የክርስቶስ ደፋር ወታደር፣ አካላዊ ብርታቴን አጠንክርልኝ፣ ከጉዳትም ጠብቀኝ። በማገገም ጊዜ ትዕግሥትን፣ በማንኛውም የሥጋ ፈተና ውስጥም ጽናትን ስጠኝ። አሜን።',
     recognitionStatusEn: 'Saint & Martyr',
     recognitionStatusAm: 'ቅዱስና ሰማዕት',
-    recognitionNoteEn: 'Roman martyr and patron saint of athletes, soldiers, and archers.',
+    recognitionNoteEn:
+        'Roman martyr and patron saint of athletes, soldiers, and archers.',
     recognitionNoteAm: 'የሮማ ሰማዕት፤ የስፖርተኞችና የወታደሮች ጠባቂ::',
     feastDay: 'January 20',
   ),
@@ -781,7 +866,11 @@ const List<PatronSaint> patronSaintsList = [
     nameAm: 'ቅዱስ ሚካኤል ሊቀ መልአክ',
     primaryCategoryEn: 'Spiritual Warfare & Discernment',
     primaryCategoryAm: 'መንፈሳዊ ተጋድሎና ማስተዋል',
-    categoriesEn: ['Spiritual Warfare & Discernment', 'Travel & Safety', 'Justice & Peace'],
+    categoriesEn: [
+      'Spiritual Warfare & Discernment',
+      'Travel & Safety',
+      'Justice & Peace',
+    ],
     categoriesAm: ['መንፈሳዊ ተጋድሎና ማስተዋል', 'ጉዞና ደኅንነት', 'ፍትሕና ሰላም'],
     situationTagsEn: [
       'protection',
@@ -792,7 +881,7 @@ const List<PatronSaint> patronSaintsList = [
       'crime safety',
       'crime victims',
       'injustice',
-      'courage'
+      'courage',
     ],
     situationTagsAm: [
       'ጥበቃ',
@@ -803,7 +892,7 @@ const List<PatronSaint> patronSaintsList = [
       'የወንጀል ደኅንነት',
       'የወንጀል ሰለባዎች',
       'ግፍ',
-      'ድፍረት'
+      'ድፍረት',
     ],
     lifehackEn:
         'Whose name is the battle cry "Who is like God?" Invoked at the close of Mass and in moments of grave temptation, fear, and exposure to crime or oppression.',
@@ -815,7 +904,8 @@ const List<PatronSaint> patronSaintsList = [
         'ቅዱስ ሚካኤል ሊቀ መልአክ ሆይ፣ በሰልፍ ጊዜ ጠብቀን። ከዲያብሎስ ክፋትና ወጥመድ መከለያ ሁነን፤ እግዚአብሔር ይገስጸው ዘንድ በትህትና እንለምናለን። አንተም የሰማይ ሠራዊት አለቃ ሆይ፣ ሰይጣንንና ክፉ መናፍስትን በእግዚአብሔር ኃይል ወደ ሲኦል ጣላቸው። አሜን።',
     recognitionStatusEn: 'Archangel',
     recognitionStatusAm: 'ሊቀ መልአክ',
-    recognitionNoteEn: 'Prince of the Heavenly Host and defender of the Church.',
+    recognitionNoteEn:
+        'Prince of the Heavenly Host and defender of the Church.',
     recognitionNoteAm: 'የሰማይ ሠራዊት አለቃና የቤተክርስቲያን ጠባቂ::',
     feastDay: 'September 29',
   ),
@@ -833,7 +923,14 @@ const List<PatronSaint> patronSaintsList = [
     primaryCategoryAm: 'መንፈሳዊ ተጋድሎና ማስተዋል',
     categoriesEn: ['Spiritual Warfare & Discernment', 'Study & Exams'],
     categoriesAm: ['መንፈሳዊ ተጋድሎና ማስተዋል', 'ጥናትና ፈተና'],
-    situationTagsEn: ['discernment', 'decisions', 'vocation', 'clarity', 'consolation', 'desolation'],
+    situationTagsEn: [
+      'discernment',
+      'decisions',
+      'vocation',
+      'clarity',
+      'consolation',
+      'desolation',
+    ],
     situationTagsAm: ['ማስተዋል', 'ውሳኔ', 'ጥሪ', 'ግልጽነት', 'መጽናናት', 'መንፈሳዊ ድቀት'],
     lifehackEn:
         'Founder of the Jesuits and author of the Spiritual Exercises. Formulated the rules for discernment of spirits, teaching how to recognize God\'s gentle peace versus the restless deception of the enemy.',
@@ -845,7 +942,8 @@ const List<PatronSaint> patronSaintsList = [
         'ቅዱስ ኢግናቲየስ ሆይ፣ በሁሉ ነገር ውስጥ እግዚአብሔርን መፈለግና ማግኘት አስተምረኝ። ውሳኔዬን ምራ፣ ከንቱ ጭንቀትን አረጋግ፣ ለእግዚአብሔር ታላቅ ክብር የሚበጀውን እንድመርጥም ድፍረትን ስጠኝ። አሜን።',
     recognitionStatusEn: 'Saint',
     recognitionStatusAm: 'ቅዱስ',
-    recognitionNoteEn: 'Founder of the Society of Jesus (Jesuits) and master of spiritual retreats.',
+    recognitionNoteEn:
+        'Founder of the Society of Jesus (Jesuits) and master of spiritual retreats.',
     recognitionNoteAm: 'የኢየሱሳውያን ማኅበር መሥራችና የመንፈሳዊ ሱባኤዎች መምህር::',
     feastDay: 'July 31',
   ),
@@ -869,16 +967,9 @@ const List<PatronSaint> patronSaintsList = [
       'addictions',
       'sexual purity',
       'doubt',
-      'starting over'
+      'starting over',
     ],
-    situationTagsAm: [
-      'መመለስ',
-      'መጥፎ ልማድ',
-      'ሱሶች',
-      'ንጽሕና',
-      'ጥርጣሬ',
-      'አዲስ ጅማሬ'
-    ],
+    situationTagsAm: ['መመለስ', 'መጥፎ ልማድ', 'ሱሶች', 'ንጽሕና', 'ጥርጣሬ', 'አዲስ ጅማሬ'],
     lifehackEn:
         'Having battled lust, ambition, and heresy for decades before his baptism, Augustine wrote, "You have made us for Yourself, O Lord, and our hearts are restless until they rest in You." The patron of those breaking addictions and turning over a new leaf.',
     lifehackAm:
@@ -913,7 +1004,7 @@ const List<PatronSaint> patronSaintsList = [
       'spiritual dryness',
       'frustration with Church',
       'loss of faith in the Church',
-      'perseverance'
+      'perseverance',
     ],
     situationTagsAm: [
       'የነፍስ ጨለማ ሌሊት',
@@ -921,7 +1012,7 @@ const List<PatronSaint> patronSaintsList = [
       'መንፈሳዊ ድርቀት',
       'በቤተክርስቲያን መከፋት',
       'በቤተክርስቲያን ላይ እምነት ማጣት',
-      'ጽናት'
+      'ጽናት',
     ],
     lifehackEn:
         'Imprisoned in a tiny dark cell by his own religious brethren, he penned sublime mystical poetry on the "Dark Night." He teaches that when emotional consolations disappear, God is purifying our faith to love Him for who He is, not for the gifts He gives.',
@@ -961,7 +1052,7 @@ const List<PatronSaint> patronSaintsList = [
       'guilt',
       'unplanned pregnancy',
       'single mothers',
-      'mercy'
+      'mercy',
     ],
     situationTagsAm: [
       'ውርጃ የፈጠረው ኀዘን',
@@ -970,7 +1061,7 @@ const List<PatronSaint> patronSaintsList = [
       'የጥፋተኝነት ስሜት',
       'ያልታሰበ እርግዝና',
       'ብቸኛ እናቶች',
-      'ምሕረት'
+      'ምሕረት',
     ],
     lifehackEn:
         'Having known traumatic heartbreak, unwed motherhood, and deep sorrow, she found complete renewal in Franciscan penance and became a vessel of Christ\'s healing mercy for women wounded by guilt, loss, and societal shame.',
@@ -982,7 +1073,8 @@ const List<PatronSaint> patronSaintsList = [
         'ቅድስት ማርጋሬት ዘኮርቶና ሆይ፣ በውርጃ፣ በኀዘንና ባለፈው ጥፋት ጸጸት ውስጥ ላሉት ሁሉ ጸልዪ። የተሰበረውን ልባችንን በክርስቶስ ይቅርታ ፍቅር አጽናኝ፣ የጥፋተኝነትን ፍርሃት አስወግጂ፣ ሰላማችንንም መልሺልን። አሜን።',
     recognitionStatusEn: 'Saint',
     recognitionStatusAm: 'ቅድስት',
-    recognitionNoteEn: 'Franciscan tertiary, patroness of the falsely accused, single mothers, and penitent souls.',
+    recognitionNoteEn:
+        'Franciscan tertiary, patroness of the falsely accused, single mothers, and penitent souls.',
     recognitionNoteAm: 'የፍራንቸስካውያን ማኅበር አባል፤ የብቸኛ እናቶችና የንስሐ ነፍሳት ጠባቂ::',
     feastDay: 'February 22',
   ),
@@ -1007,17 +1099,9 @@ const List<PatronSaint> patronSaintsList = [
       'peace',
       'reconciliation',
       'poverty',
-      'refugees'
+      'refugees',
     ],
-    situationTagsAm: [
-      'ጦርነት',
-      'ጥቃት',
-      'መፈናቀል',
-      'ሰላም',
-      'እርቅ',
-      'ድህነት',
-      'ስደተኞች'
-    ],
+    situationTagsAm: ['ጦርነት', 'ጥቃት', 'መፈናቀል', 'ሰላም', 'እርቅ', 'ድህነት', 'ስደተኞች'],
     lifehackEn:
         'Crossing the frontline unarmed during the Fifth Crusade to speak peace with Sultan al-Kamil, Francis shows that true peace begins by disarming our own hearts and becoming instruments of reconciliation amid armed conflict and displacement.',
     lifehackAm:
@@ -1028,7 +1112,8 @@ const List<PatronSaint> patronSaintsList = [
         'አቤቱ የሰላምህ መሣሪያ አድርገኝ። ቅዱስ ፍራንቸስኮስ ሆይ፣ በጦርነት ለሚሰቃዩ ሕዝቦች፣ ለተፈናቀሉ ቤተሰቦችና ስደተኞች ጸልይላቸው፤ የጥቃትና የጦርነት መሣሪያዎችን በክርስቶስ ፍቅር ዝም አሰኛቸው። አሜን።',
     recognitionStatusEn: 'Saint',
     recognitionStatusAm: 'ቅዱስ',
-    recognitionNoteEn: 'Founder of the Franciscan Order; patron of peace, ecology, and Italy.',
+    recognitionNoteEn:
+        'Founder of the Franciscan Order; patron of peace, ecology, and Italy.',
     recognitionNoteAm: 'የፍራንቸስካውያን ማኅበር መሥራች፤ የሰላምና የተፈጥሮ ጠባቂ::',
     feastDay: 'October 4',
     fullPrayerEn:
@@ -1055,12 +1140,12 @@ const List<PatronSaint> patronSaintsList = [
     categoriesEn: [
       'Ethiopian Catholic & Christian Witness',
       'Spiritual Warfare & Discernment',
-      'Study & Exams'
+      'Study & Exams',
     ],
     categoriesAm: [
       'የኢትዮጵያ ካቶሊካዊና ክርስቲያናዊ ምስክርነት',
       'መንፈሳዊ ተጋድሎና ማስተዋል',
-      'ጥናትና ፈተና'
+      'ጥናትና ፈተና',
     ],
     situationTagsEn: [
       'perseverance in faith',
@@ -1071,7 +1156,7 @@ const List<PatronSaint> patronSaintsList = [
       'theological study',
       'faithfulness to truth',
       'intercessory prayer',
-      'witness of faith'
+      'witness of faith',
     ],
     situationTagsAm: [
       'በእምነት መጽናት',
@@ -1082,7 +1167,7 @@ const List<PatronSaint> patronSaintsList = [
       'የነገረ መለኮት ጥናት',
       'ለእውነት መቆም',
       'የምልጃ ጸሎት',
-      'የእምነት ምስክርነት'
+      'የእምነት ምስክርነት',
     ],
     lifehackEn:
         'A distinguished Ethiopian scholar and monk who sought spiritual truth with rigorous integrity, led to full communion with the Catholic Church alongside St. Justin de Jacobis. Chained and marched for months under intense interrogation, he refused to renounce his faith, declaring: "I will not change my faith, which is the faith of Christ." His steadfast witness anchors Ethiopian Catholics facing intellectual doubts, persecution, and social pressure.',
@@ -1116,12 +1201,12 @@ const List<PatronSaint> patronSaintsList = [
     categoriesEn: [
       'Ethiopian Catholic & Christian Witness',
       'Travel & Safety',
-      'Spiritual Warfare & Discernment'
+      'Spiritual Warfare & Discernment',
     ],
     categoriesAm: [
       'የኢትዮጵያ ካቶሊካዊና ክርስቲያናዊ ምስክርነት',
       'ጉዞና ደኅንነት',
-      'መንፈሳዊ ተጋድሎና ማስተዋል'
+      'መንፈሳዊ ተጋድሎና ማስተዋል',
     ],
     situationTagsEn: [
       'courage',
@@ -1129,16 +1214,9 @@ const List<PatronSaint> patronSaintsList = [
       'protection',
       'safety',
       'fearlessness',
-      'overcoming injustice'
+      'overcoming injustice',
     ],
-    situationTagsAm: [
-      'ድፍረት',
-      'መጽናት',
-      'ጥበቃ',
-      'ደኅንነት',
-      'ፍርሃት ማጣት',
-      'ግፍን ማሸነፍ'
-    ],
+    situationTagsAm: ['ድፍረት', 'መጽናት', 'ጥበቃ', 'ደኅንነት', 'ፍርሃት ማጣት', 'ግፍን ማሸነፍ'],
     lifehackEn:
         'Venerated deeply across Ethiopia as the Megalo-martyr (ታላቁ ሰማዕት), George laid down his Roman military armor rather than obey the imperial edict to sacrifice to idols, teaching us that fidelity to Christ supersedes all worldly commands.',
     lifehackAm:
@@ -1149,7 +1227,8 @@ const List<PatronSaint> patronSaintsList = [
         'የክርስቶስ ታላቅ ሰማዕት ቅዱስ ጊዮርጊስ ሆይ፣ የመንፈስ ቅዱስን የጦር ትጥቅ አልብሰኝ። ፈሪነትን ከልቤ አስወግድ፣ ለእውነት እንድቆምና አቅመ-ደካሞችን እንድከላከል ድፍረትን ስጠኝ። አሜን።',
     recognitionStatusEn: 'Saint & Great Martyr',
     recognitionStatusAm: 'ቅዱስ ታላቅ ሰማዕት',
-    recognitionNoteEn: 'Great martyr venerated throughout Eastern and Western Christendom.',
+    recognitionNoteEn:
+        'Great martyr venerated throughout Eastern and Western Christendom.',
     recognitionNoteAm: 'በምሥራቅና በምዕራብ ቤተክርስቲያን ሁሉ በታላቅ ክብር የሚታወቅ ሰማዕት::',
     feastDay: 'April 23 (ሚያዝያ 23)',
   ),
@@ -1172,13 +1251,9 @@ const List<PatronSaint> patronSaintsList = [
     categoriesEn: [
       'Universal Intercession',
       'Family & Relationships',
-      'Peace & Mental Health'
+      'Peace & Mental Health',
     ],
-    categoriesAm: [
-      'አጠቃላይ ምልጃ',
-      'ቤተሰብና ግንኙነት',
-      'ሰላምና የአእምሮ መረጋጋት'
-    ],
+    categoriesAm: ['አጠቃላይ ምልጃ', 'ቤተሰብና ግንኙነት', 'ሰላምና የአእምሮ መረጋጋት'],
     situationTagsEn: [
       'every intention',
       'daily prayer',
@@ -1186,7 +1261,7 @@ const List<PatronSaint> patronSaintsList = [
       'gratitude',
       'motherly care',
       'heartbreak',
-      'hope'
+      'hope',
     ],
     situationTagsAm: [
       'ማንኛውም ፍላጎት',
@@ -1195,7 +1270,7 @@ const List<PatronSaint> patronSaintsList = [
       'ምስጋና',
       'የእናትነት እንክብካቤ',
       'የልብ ስብራት',
-      'ተስፋ'
+      'ተስፋ',
     ],
     lifehackEn:
         'At Cana, she told the servants, "Do whatever He tells you." In all human trials, joys, and uncertainties, our Lady does not keep us focused on herself, but gently takes our hand and guides us straight to the Heart of her divine Son.',
@@ -1224,12 +1299,12 @@ const List<PatronSaint> patronSaintsList = [
     nameAm: 'ቅዱስ ዮሐንስ ቦስኮ',
     primaryCategoryEn: 'Youth & Discernment',
     primaryCategoryAm: 'ወጣቶችና ማስተዋል',
-    categoriesEn: ['Youth & Discernment', 'Peace & Mental Health', 'Study & Exams'],
-    categoriesAm: [
-      'ወጣቶችና ማስተዋል',
-      'ሰላምና የአእምሮ መረጋጋት',
-      'ጥናትና ፈተና'
+    categoriesEn: [
+      'Youth & Discernment',
+      'Peace & Mental Health',
+      'Study & Exams',
     ],
+    categoriesAm: ['ወጣቶችና ማስተዋል', 'ሰላምና የአእምሮ መረጋጋት', 'ጥናትና ፈተና'],
     situationTagsEn: [
       'youth',
       'youth anxiety',
@@ -1238,7 +1313,7 @@ const List<PatronSaint> patronSaintsList = [
       'teenagers',
       'friendship',
       'education',
-      'joy'
+      'joy',
     ],
     situationTagsAm: [
       'ወጣቶች',
@@ -1248,7 +1323,7 @@ const List<PatronSaint> patronSaintsList = [
       'ታዳጊዎች',
       'ወዳጅነት',
       'ትምህርት',
-      'ደስታ'
+      'ደስታ',
     ],
     lifehackEn:
         'Known as the father of youth, Don Bosco built schools and workshops where lonely, anxious boys found belonging, practical skills, and joyful spirituality. His approach relied on reason, religion, and loving kindness rather than punishment.',
@@ -1262,8 +1337,7 @@ const List<PatronSaint> patronSaintsList = [
     recognitionStatusAm: 'ቅዱስ',
     recognitionNoteEn:
         'Founder of the Salesians; patron of youth, teachers, and apprentices.',
-    recognitionNoteAm:
-        'የሳሌዚያኖች ማኅበር መሥራች፤ የወጣቶች፣ የመምህራንና የአፕሬንቲሶች ጠባቂ::',
+    recognitionNoteAm: 'የሳሌዚያኖች ማኅበር መሥራች፤ የወጣቶች፣ የመምህራንና የአፕሬንቲሶች ጠባቂ::',
     feastDay: 'January 31',
   ),
 
@@ -1282,13 +1356,9 @@ const List<PatronSaint> patronSaintsList = [
     categoriesEn: [
       'Spiritual Warfare & Discernment',
       'Universal Intercession',
-      'Peace & Mental Health'
+      'Peace & Mental Health',
     ],
-    categoriesAm: [
-      'መንፈሳዊ ተጋድሎና ማስተዋል',
-      'አጠቃላይ ምልጃ',
-      'ሰላምና የአእምሮ መረጋጋት'
-    ],
+    categoriesAm: ['መንፈሳዊ ተጋድሎና ማስተዋል', 'አጠቃላይ ምልጃ', 'ሰላምና የአእምሮ መረጋጋት'],
     situationTagsEn: [
       'loss of faith in the Eucharist',
       'Eucharistic devotion',
@@ -1296,7 +1366,7 @@ const List<PatronSaint> patronSaintsList = [
       'Real Presence',
       'adoration',
       'spiritual dryness',
-      'humility'
+      'humility',
     ],
     situationTagsAm: [
       'የቁርባን እምነት ማጣት',
@@ -1305,7 +1375,7 @@ const List<PatronSaint> patronSaintsList = [
       'የእውነተኛ መገኘት እምነት',
       'አምልኮተ ቁርባን',
       'መንፈሳዊ ድርቀት',
-      'ትህትና'
+      'ትህትና',
     ],
     lifehackEn:
         'An unlettered Franciscan lay brother who spent long hours in adoration and defended the Real Presence with clarity. He is invoked when the Eucharist feels ordinary, doubtful, or distant, helping believers rediscover wonder at Christ truly present in the Host.',
@@ -1319,8 +1389,7 @@ const List<PatronSaint> patronSaintsList = [
     recognitionStatusAm: 'ቅዱስ',
     recognitionNoteEn:
         'Franciscan lay brother and Doctor of the Church; patron of Eucharistic devotion.',
-    recognitionNoteAm:
-        'የፍራንቸስካውያን ዓለማዊ ወንድምና የቤተክርስቲያን መምህር፤ የቁርባን አምልኮ ጠባቂ::',
+    recognitionNoteAm: 'የፍራንቸስካውያን ዓለማዊ ወንድምና የቤተክርስቲያን መምህር፤ የቁርባን አምልኮ ጠባቂ::',
     feastDay: 'May 17',
     fullPrayerEn:
         'O Lord Jesus Christ, who in this wonderful Sacrament left us a memorial of Your Passion, grant that we may so venerate the sacred mysteries of Your Body and Blood that we may ever perceive the fruit of Your redemption. Amen.',
@@ -1343,13 +1412,9 @@ const List<PatronSaint> patronSaintsList = [
     categoriesEn: [
       'Spiritual Warfare & Discernment',
       'Justice & Peace',
-      'Universal Intercession'
+      'Universal Intercession',
     ],
-    categoriesAm: [
-      'መንፈሳዊ ተጋድሎና ማስተዋል',
-      'ፍትሕና ሰላም',
-      'አጠቃላይ ምልጃ'
-    ],
+    categoriesAm: ['መንፈሳዊ ተጋድሎና ማስተዋል', 'ፍትሕና ሰላም', 'አጠቃላይ ምልጃ'],
     situationTagsEn: [
       'loss of faith in the Church',
       'Church renewal',
@@ -1358,7 +1423,7 @@ const List<PatronSaint> patronSaintsList = [
       'prayer',
       'dialogue',
       'reform',
-      'peace'
+      'peace',
     ],
     situationTagsAm: [
       'በቤተክርስቲያን ላይ እምነት ማጣት',
@@ -1368,7 +1433,7 @@ const List<PatronSaint> patronSaintsList = [
       'ጸሎት',
       'ንግግር',
       'ማሻሻል',
-      'ሰላም'
+      'ሰላም',
     ],
     lifehackEn:
         'A lay Dominican mystic who wrote fearlessly to popes and rulers, urging reform and peace while remaining deeply loyal to the Church she loved. Her example holds honest critique and faithful love together when the Church feels broken or disappointing.',

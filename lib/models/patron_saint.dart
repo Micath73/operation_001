@@ -190,8 +190,8 @@ class PatronSaint {
     this.feastDay,
     String? primaryCategoryId,
     List<String>? categoryIds,
-  })  : _primaryCategoryId = primaryCategoryId,
-        _categoryIds = categoryIds;
+  }) : _primaryCategoryId = primaryCategoryId,
+       _categoryIds = categoryIds;
 
   String get primaryCategoryId =>
       _primaryCategoryId ?? categoryIdForName(primaryCategoryEn);
@@ -227,8 +227,12 @@ class PatronSaint {
       nameAm: _asString(json['nameAm']),
       primaryCategoryEn: catEn,
       primaryCategoryAm: catAm,
-      categoriesEn: catsEn.isEmpty && catEn.isNotEmpty ? <String>[catEn] : catsEn,
-      categoriesAm: catsAm.isEmpty && catAm.isNotEmpty ? <String>[catAm] : catsAm,
+      categoriesEn: catsEn.isEmpty && catEn.isNotEmpty
+          ? <String>[catEn]
+          : catsEn,
+      categoriesAm: catsAm.isEmpty && catAm.isNotEmpty
+          ? <String>[catAm]
+          : catsAm,
       situationTagsEn: _asStringList(json['situationTagsEn']),
       situationTagsAm: _asStringList(json['situationTagsAm']),
       lifehackEn: _asString(json['lifehackEn']),

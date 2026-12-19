@@ -130,8 +130,7 @@ class LessonNote {
     final label = referenceLabel?.trim();
     if (label != null && label.isNotEmpty) return label;
 
-    final book =
-        (bibleBookName?.trim().isNotEmpty ?? false)
+    final book = (bibleBookName?.trim().isNotEmpty ?? false)
         ? bibleBookName!.trim()
         : (bibleBookId?.trim() ?? '');
     if (book.isEmpty) return '';

@@ -625,10 +625,7 @@ class _NovenaSectionState extends State<NovenaSection> {
       );
       if (!launched && context.mounted) {
         final l10n = AppLocalizations.of(context);
-        AppToast.error(
-          context,
-          l10n.couldNotOpenLink(item.text),
-        );
+        AppToast.error(context, l10n.couldNotOpenLink(item.text));
       }
       return;
     }
@@ -681,10 +678,11 @@ class _NovenaSectionState extends State<NovenaSection> {
         final l10n = AppLocalizations.of(context);
         final lessonsRowH = folioRowHeight(context, isAmharic: isAmharic);
         final novenaRowH = _novenaRowHeight(context, isAmharic: isAmharic);
-        final novenaTitleH = 2 *
-            MediaQuery.textScalerOf(context).scale(
-              12.0 * (isAmharic ? 1.5 : 1.3),
-            );
+        final novenaTitleH =
+            2 *
+            MediaQuery.textScalerOf(
+              context,
+            ).scale(12.0 * (isAmharic ? 1.5 : 1.3));
 
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -905,15 +903,19 @@ class _NovenaSectionState extends State<NovenaSection> {
                                         Navigator.push(
                                           context,
                                           MaterialPageRoute(
-                                            builder: (context) => SeeAllGridPage(
-                                              title: isAmharic
-                                                  ? 'መንፈሳዊ ትምህርቶች'
-                                                  : 'Spiritual Lessons',
-                                              items: filteredLessons,
-                                              cardHeight: 220,
-                                              onItemTap: (item) =>
-                                                  _handleItemTap(context, item),
-                                            ),
+                                            builder: (context) =>
+                                                SeeAllGridPage(
+                                                  title: isAmharic
+                                                      ? 'መንፈሳዊ ትምህርቶች'
+                                                      : 'Spiritual Lessons',
+                                                  items: filteredLessons,
+                                                  cardHeight: 220,
+                                                  onItemTap: (item) =>
+                                                      _handleItemTap(
+                                                        context,
+                                                        item,
+                                                      ),
+                                                ),
                                           ),
                                         );
                                       },
@@ -940,7 +942,10 @@ class _NovenaSectionState extends State<NovenaSection> {
                                       isAmharic: isAmharic,
                                       isOnline: pray.isOnline,
                                       ethiopicFallbacks: _kEthiopicFallbacks,
-                                      category: localized(categoryLabel, pray.categoryAm),
+                                      category: localized(
+                                        categoryLabel,
+                                        pray.categoryAm,
+                                      ),
                                       title: localized(pray.text, pray.titleAm),
                                       imagePath: pray.imagePath,
                                     ),
@@ -1031,8 +1036,8 @@ class _NovenaSectionState extends State<NovenaSection> {
                           Image.asset(
                             item.imagePath,
                             fit: BoxFit.cover,
-                            errorBuilder:
-                                (context, error, stackTrace) => Container(
+                            errorBuilder: (context, error, stackTrace) =>
+                                Container(
                                   color: context.cs.surfaceContainerHighest,
                                   child: Icon(
                                     Icons.image_not_supported_rounded,
@@ -1149,80 +1154,81 @@ class SeeAllGridPage extends StatelessWidget {
             scrolledUnderElevation: 2,
           ),
           body: GridView.builder(
-        padding: const EdgeInsets.all(16),
-        physics: const BouncingScrollPhysics(),
-        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          crossAxisSpacing: 16,
-          mainAxisSpacing: 16,
-          childAspectRatio: 0.75,
-        ),
-        itemCount: items.length,
-        itemBuilder: (context, index) {
-          final item = items[index];
-          return InkWell(
-            borderRadius: BorderRadius.circular(15),
-            onTap: () => onItemTap(item),
-            child: Column(
-              children: [
-                Expanded(
-                  child: Container(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(15),
-                      boxShadow: [
-                        BoxShadow(
-                          color: theme.colorScheme.shadow.withValues(
-                            alpha: 0.1,
-                          ),
-                          blurRadius: 6,
-                          offset: const Offset(0, 3),
-                        ),
-                      ],
-                    ),
-                    child: Stack(
-                      children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(15),
-                          child: Image.asset(
-                            item.imagePath,
-                            fit: BoxFit.cover,
-                            width: double.infinity,
-                            height: double.infinity,
-                            errorBuilder: (context, error, stackTrace) =>
-                                Container(
-                                  color:
-                                      theme.colorScheme.surfaceContainerHighest,
-                                  child: Icon(
-                                    Icons.image_not_supported_rounded,
-                                    color: theme.colorScheme.onSurface
-                                        .withValues(alpha: 0.4),
-                                  ),
-                                ),
-                          ),
-                        ),
-                        if (item.isOnline) const _OnlineIndicatorBadge(),
-                      ],
-                    ),
-                  ),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  localized(item.text, item.titleAm),
-                  textAlign: TextAlign.center,
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: theme.colorScheme.onSurface,
-                  ),
-                ),
-              ],
+            padding: const EdgeInsets.all(16),
+            physics: const BouncingScrollPhysics(),
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              crossAxisSpacing: 16,
+              mainAxisSpacing: 16,
+              childAspectRatio: 0.75,
             ),
-          );
-        },
-      ),
-    );
+            itemCount: items.length,
+            itemBuilder: (context, index) {
+              final item = items[index];
+              return InkWell(
+                borderRadius: BorderRadius.circular(15),
+                onTap: () => onItemTap(item),
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: Container(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(15),
+                          boxShadow: [
+                            BoxShadow(
+                              color: theme.colorScheme.shadow.withValues(
+                                alpha: 0.1,
+                              ),
+                              blurRadius: 6,
+                              offset: const Offset(0, 3),
+                            ),
+                          ],
+                        ),
+                        child: Stack(
+                          children: [
+                            ClipRRect(
+                              borderRadius: BorderRadius.circular(15),
+                              child: Image.asset(
+                                item.imagePath,
+                                fit: BoxFit.cover,
+                                width: double.infinity,
+                                height: double.infinity,
+                                errorBuilder: (context, error, stackTrace) =>
+                                    Container(
+                                      color: theme
+                                          .colorScheme
+                                          .surfaceContainerHighest,
+                                      child: Icon(
+                                        Icons.image_not_supported_rounded,
+                                        color: theme.colorScheme.onSurface
+                                            .withValues(alpha: 0.4),
+                                      ),
+                                    ),
+                              ),
+                            ),
+                            if (item.isOnline) const _OnlineIndicatorBadge(),
+                          ],
+                        ),
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      localized(item.text, item.titleAm),
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: theme.colorScheme.onSurface,
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        );
       },
     );
   }

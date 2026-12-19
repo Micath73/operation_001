@@ -40,9 +40,9 @@ final List<RosaryItem> defaultRosaryList = [
     daysEn: 'Mondays & Saturdays',
     daysAm: 'ሰኞ እና ቅዳሜ',
     quoteEn:
-    '"The Joyful Mysteries are indeed a weekly meditation on the joy of human salvation, beginning with the Annunciation where heaven and earth unite."\n— Pope St. John Paul II',
+        '"The Joyful Mysteries are indeed a weekly meditation on the joy of human salvation, beginning with the Annunciation where heaven and earth unite."\n— Pope St. John Paul II',
     quoteAm:
-    '"የደስታ ምስጢር፤ ሰማይና ምድር ከተዋሃዱበት ከብስራት ጀምሮ ባለው፤ የሰው ልጆች ደኅንነት ታሪክ በየሳምንቱ የምናሰላስልበት ምስጢር ነው።"\n— ፖፕ ቅዱስ ዮሐንስ ጳውሎስ ፪ኛ',
+        '"የደስታ ምስጢር፤ ሰማይና ምድር ከተዋሃዱበት ከብስራት ጀምሮ ባለው፤ የሰው ልጆች ደኅንነት ታሪክ በየሳምንቱ የምናሰላስልበት ምስጢር ነው።"\n— ፖፕ ቅዱስ ዮሐንስ ጳውሎስ ፪ኛ',
     image: 'assets/wmremove-transformed (3).jpeg',
     targetBuilder: (context) => const JoyfulScreen(),
   ),
@@ -52,9 +52,9 @@ final List<RosaryItem> defaultRosaryList = [
     daysEn: 'Tuesdays & Fridays',
     daysAm: 'ማክሰኞ እና አርብ',
     quoteEn:
-    '"By His wounds we are healed. In the Sorrowful Mysteries, we accompany Christ through His agony, scourging, and crucifixion, finding infinite mercy in His suffering."\n— St. Alphonsus Liguori',
+        '"By His wounds we are healed. In the Sorrowful Mysteries, we accompany Christ through His agony, scourging, and crucifixion, finding infinite mercy in His suffering."\n— St. Alphonsus Liguori',
     quoteAm:
-    '"በቁስሎቹ እኛ ተፈወስን። በሐዘን ምስጢር ክርስቶስን በህማሙ፣ በግርፋቱና በስቅለቱ እንከተለዋለን፤ በመከራውም ማለቂያ የሌለው ምሕረትን እናገኛለን።"\n— ቅዱስ አልፎንሶ ሊጉዎሪ',
+        '"በቁስሎቹ እኛ ተፈወስን። በሐዘን ምስጢር ክርስቶስን በህማሙ፣ በግርፋቱና በስቅለቱ እንከተለዋለን፤ በመከራውም ማለቂያ የሌለው ምሕረትን እናገኛለን።"\n— ቅዱስ አልፎንሶ ሊጉዎሪ',
     image: 'assets/wmremove-transformed (6).jpeg',
     targetBuilder: (context) => const SorrowfulScreen(),
   ),
@@ -64,9 +64,9 @@ final List<RosaryItem> defaultRosaryList = [
     daysEn: 'Wednesdays & Sundays',
     daysAm: 'ዕሮብ እና እሑድ',
     quoteEn:
-    '"Christ is risen! The Glorious Mysteries open our eyes to eternal life and the ultimate triumph of love over death."\n— Pope Benedict XVI',
+        '"Christ is risen! The Glorious Mysteries open our eyes to eternal life and the ultimate triumph of love over death."\n— Pope Benedict XVI',
     quoteAm:
-    '"ክርስቶስ ተነሥቷል! የክብር ምስጢር ወደ ዘላለም ሕይወትና፤ ፍቅር በሞት ላይ ላደረገው ፍጹም ድል ዓይኖቻችንን ይከፍትልናል።"\n— ፖፕ በነዲክቶስ ፲፮ኛ',
+        '"ክርስቶስ ተነሥቷል! የክብር ምስጢር ወደ ዘላለም ሕይወትና፤ ፍቅር በሞት ላይ ላደረገው ፍጹም ድል ዓይኖቻችንን ይከፍትልናል።"\n— ፖፕ በነዲክቶስ ፲፮ኛ',
     image: 'assets/wmremove-transformed (9).jpeg',
     targetBuilder: (context) => const GloriousScreen(),
   ),
@@ -76,9 +76,9 @@ final List<RosaryItem> defaultRosaryList = [
     daysEn: 'Thursdays',
     daysAm: 'ሐሙስ',
     quoteEn:
-    '"The Luminous Mysteries reveal Christ as the ultimate light of the world, illuminating our path from His baptism in the Jordan to the institution of the Holy Eucharist."\n— Pope St. John Paul II',
+        '"The Luminous Mysteries reveal Christ as the ultimate light of the world, illuminating our path from His baptism in the Jordan to the institution of the Holy Eucharist."\n— Pope St. John Paul II',
     quoteAm:
-    '"የብርሃን ምስጢር ክርስቶስን የዓለም ብርሃን አድርጎ ያሳየናል፤ ከዮርዳኖስ ጥምቀቱ አንስቶ፤ ምሥጢረ ቁርባንን እስከ መሰረተበት ድረስ መንገዳችንን ያበራል።"\n— ፖፕ ቅዱስ ዮሐንስ ጳውሎስ ፪ኛ',
+        '"የብርሃን ምስጢር ክርስቶስን የዓለም ብርሃን አድርጎ ያሳየናል፤ ከዮርዳኖስ ጥምቀቱ አንስቶ፤ ምሥጢረ ቁርባንን እስከ መሰረተበት ድረስ መንገዳችንን ያበራል።"\n— ፖፕ ቅዱስ ዮሐንስ ጳውሎስ ፪ኛ',
     image: 'assets/wmremove-transformed (10).png',
     targetBuilder: (context) => const LuminousScreen(),
   ),
@@ -106,9 +106,7 @@ class RosaryDetailScreen extends StatelessWidget {
 
         return Scaffold(
           backgroundColor: theme.colorScheme.surface,
-          appBar: AppBar(
-            title: Text(screenTitle),
-          ),
+          appBar: AppBar(title: Text(screenTitle)),
           body: ListView.builder(
             padding: const EdgeInsets.all(16),
             itemCount: steps.length,
@@ -122,7 +120,9 @@ class RosaryDetailScreen extends StatelessWidget {
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16),
                   side: BorderSide(
-                    color: theme.colorScheme.outlineVariant.withValues(alpha: 0.5),
+                    color: theme.colorScheme.outlineVariant.withValues(
+                      alpha: 0.5,
+                    ),
                   ),
                 ),
                 child: InkWell(
@@ -144,15 +144,16 @@ class RosaryDetailScreen extends StatelessWidget {
                             width: 90,
                             height: 110,
                             fit: BoxFit.cover,
-                            errorBuilder: (context, error, stackTrace) => Container(
-                              width: 90,
-                              height: 110,
-                              color: theme.colorScheme.primaryContainer,
-                              child: Icon(
-                                Icons.image_not_supported_rounded,
-                                color: theme.colorScheme.onPrimaryContainer,
-                              ),
-                            ),
+                            errorBuilder: (context, error, stackTrace) =>
+                                Container(
+                                  width: 90,
+                                  height: 110,
+                                  color: theme.colorScheme.primaryContainer,
+                                  child: Icon(
+                                    Icons.image_not_supported_rounded,
+                                    color: theme.colorScheme.onPrimaryContainer,
+                                  ),
+                                ),
                           ),
                         ),
                         const SizedBox(width: 14),

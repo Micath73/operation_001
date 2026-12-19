@@ -8,11 +8,7 @@ class SaintOfDayCard extends StatelessWidget {
   final SaintOfTheDayController? controller;
   final SaintModel? saint;
 
-  const SaintOfDayCard({
-    super.key,
-    this.controller,
-    this.saint,
-  });
+  const SaintOfDayCard({super.key, this.controller, this.saint});
 
   @override
   Widget build(BuildContext context) {
@@ -105,7 +101,9 @@ class SaintOfDayCard extends StatelessWidget {
                               Row(
                                 children: [
                                   Text(
-                                    primary.isSolemnity ? 'SOLEMNITY' : 'SAINT OF THE DAY',
+                                    primary.isSolemnity
+                                        ? 'SOLEMNITY'
+                                        : 'SAINT OF THE DAY',
                                     style: TextStyle(
                                       color: colorScheme.onSurfaceVariant,
                                       fontSize: 10.5,
@@ -127,7 +125,8 @@ class SaintOfDayCard extends StatelessWidget {
                                       child: Text(
                                         '+$extraCount More',
                                         style: TextStyle(
-                                          color: colorScheme.onSecondaryContainer,
+                                          color:
+                                              colorScheme.onSecondaryContainer,
                                           fontSize: 9.5,
                                           fontWeight: FontWeight.bold,
                                         ),
@@ -195,7 +194,10 @@ class SaintOfDayCard extends StatelessWidget {
   }
 
   void _handleTap(
-      BuildContext context, SaintOfTheDayController ctrl, SaintModel primary) {
+    BuildContext context,
+    SaintOfTheDayController ctrl,
+    SaintModel primary,
+  ) {
     final saints = ctrl.allTodaySaints;
 
     if (saints.length <= 1) {
@@ -242,25 +244,31 @@ class SaintOfDayCard extends StatelessWidget {
                     alignment: Alignment.centerLeft,
                     child: Text(
                       'Commemorated Today',
-                      style: Theme.of(sheetContext).textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
+                      style: Theme.of(sheetContext).textTheme.titleMedium
+                          ?.copyWith(fontWeight: FontWeight.bold),
                     ),
                   ),
                 ),
                 Flexible(
                   child: ListView.separated(
                     shrinkWrap: true,
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 12,
+                      vertical: 4,
+                    ),
                     itemCount: saints.length,
                     separatorBuilder: (_, _) => const Divider(height: 1),
                     itemBuilder: (_, index) {
                       final s = saints[index];
                       return ListTile(
                         leading: CircleAvatar(
-                          backgroundColor: Theme.of(sheetContext).colorScheme.surfaceContainerHigh,
+                          backgroundColor: Theme.of(
+                            sheetContext,
+                          ).colorScheme.surfaceContainerHigh,
                           foregroundImage: AssetImage(
-                            s.imagePath.isNotEmpty ? s.imagePath : 'assets/saints/placeholder.jpg',
+                            s.imagePath.isNotEmpty
+                                ? s.imagePath
+                                : 'assets/saints/placeholder.jpg',
                           ),
                           child: Icon(
                             Icons.church,

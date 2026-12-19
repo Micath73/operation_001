@@ -78,10 +78,7 @@ void main() {
 
       // The lesson title appears once as the group header; the card leads
       // with the note body because the note has no title.
-      expect(
-        find.text(amharic ? 'ትምህርት አንድ' : 'Lesson One'),
-        findsOneWidget,
-      );
+      expect(find.text(amharic ? 'ትምህርት አንድ' : 'Lesson One'), findsOneWidget);
       expect(find.text('Note body 0'), findsOneWidget);
       expect(find.text(l10n.notesSearchHint), findsOneWidget);
       expect(tester.takeException(), isNull);

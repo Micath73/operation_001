@@ -17,8 +17,7 @@ class Dailyprayer extends StatefulWidget {
   const Dailyprayer({super.key, this.initialPrayerTitle});
 
   @Deprecated('Use PrayerLibrary.anchorsOfTheDay instead')
-  static const List<NovenaCombo> morningPrayers =
-      PrayerLibrary.anchorsOfTheDay;
+  static const List<NovenaCombo> morningPrayers = PrayerLibrary.anchorsOfTheDay;
 
   @override
   State<Dailyprayer> createState() => _DailyprayerState();
@@ -49,7 +48,7 @@ class _DailyprayerState extends State<Dailyprayer> {
 
   NovenaCombo _resolvePrayer(String title) {
     return PrayerLibrary.all.firstWhere(
-          (p) => p.text.toLowerCase() == title.toLowerCase(),
+      (p) => p.text.toLowerCase() == title.toLowerCase(),
       orElse: () => NovenaCombo(
         text: title,
         imagePath: 'assets/sunrise.jpeg',
@@ -59,9 +58,10 @@ class _DailyprayerState extends State<Dailyprayer> {
   }
 
   void _openAngelus() {
-    Navigator.of(context, rootNavigator: true).push(
-      MaterialPageRoute(builder: (context) => const AngelusScreen()),
-    );
+    Navigator.of(
+      context,
+      rootNavigator: true,
+    ).push(MaterialPageRoute(builder: (context) => const AngelusScreen()));
   }
 
   void _openRosary() {
@@ -76,9 +76,10 @@ class _DailyprayerState extends State<Dailyprayer> {
   }
 
   void _openChaplet() {
-    Navigator.of(context, rootNavigator: true).push(
-      MaterialPageRoute(builder: (context) => const ChapletScreen()),
-    );
+    Navigator.of(
+      context,
+      rootNavigator: true,
+    ).push(MaterialPageRoute(builder: (context) => const ChapletScreen()));
   }
 
   void _openTargetPrayer(String title) {

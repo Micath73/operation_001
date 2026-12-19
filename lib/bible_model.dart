@@ -28,10 +28,16 @@ class BibleVerse {
 
   factory BibleVerse.fromMap(Map<String, dynamic> map) {
     String rawVerseText =
-        map['text'] ?? map['text_en'] ?? map['text_am'] ?? map['verse_text'] ?? '';
+        map['text'] ??
+        map['text_en'] ??
+        map['text_am'] ??
+        map['verse_text'] ??
+        '';
 
     return BibleVerse(
-      id: map['id'] is int ? map['id'] : int.tryParse(map['id'].toString()) ?? 0,
+      id: map['id'] is int
+          ? map['id']
+          : int.tryParse(map['id'].toString()) ?? 0,
       bookId: map['book_id'] is int
           ? map['book_id']
           : int.tryParse(map['book_id'].toString()) ?? 0,

@@ -19,7 +19,10 @@ import 'package:operation_001/novena_combo.dart';
 import 'package:operation_001/lesson_navigator.dart';
 import 'package:operation_001/widgets/app_drawer.dart';
 import 'package:operation_001/widgets/app_toast.dart';
+import 'package:operation_001/widgets/home_hero_wave.dart';
+import 'package:operation_001/theme/home_palette.dart';
 import 'package:operation_001/theme.dart';
+import 'package:operation_001/theme_tokens.dart';
 
 class ActiveNovena {
   final String title;
@@ -84,6 +87,12 @@ class UserHomeState extends State<UserHome>
     activeTargetPrayerTitle = widget.targetPrayerTitle;
     _todayGospelFuture = _readingsService.getReadingForDate(DateTime.now());
     _loadInitialData();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    precacheImage(const AssetImage('assets/images/hero_dome.jpg'), context);
   }
 
   @override
@@ -184,6 +193,7 @@ class UserHomeState extends State<UserHome>
         cleanDb.contains(cleanLib);
   }
 
+  // ignore: unused_element
   String _getQuoteBackgroundImagePath() {
     int imageIndex = 1;
 
@@ -289,7 +299,6 @@ class UserHomeState extends State<UserHome>
 
     final days = NovenaData.getDaysForTitle(novena.title);
 
-    // FIXED: Removed the obsolete 'storyText' parameter
     await Navigator.push(
       context,
       MaterialPageRoute(
@@ -321,7 +330,7 @@ class UserHomeState extends State<UserHome>
     if (items.isEmpty) return const SizedBox.shrink();
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 6.0),
+      padding: const EdgeInsets.fromLTRB(20, 24, 20, 12),
       child: Card(
         elevation: 0,
         clipBehavior: Clip.antiAlias,
@@ -329,7 +338,7 @@ class UserHomeState extends State<UserHome>
           borderRadius: BorderRadius.circular(16),
           side: BorderSide(color: theme.colorScheme.outline),
         ),
-        color: theme.colorScheme.surface,
+        color: HomePalette.card(context),
         child: Theme(
           data: theme.copyWith(dividerColor: Colors.transparent),
           child: ExpansionTile(
@@ -339,7 +348,7 @@ class UserHomeState extends State<UserHome>
             title: Text(
               '$title (${items.length})',
               style: TextStyle(
-                fontSize: 16,
+                fontSize: 20,
                 fontWeight: FontWeight.bold,
                 color: theme.colorScheme.onSurface,
               ),
@@ -371,8 +380,23 @@ class UserHomeState extends State<UserHome>
     final theme = Theme.of(context);
     final ac = AppColors.of(context);
     final l10n = AppLocalizations.of(context);
+    final isDark = theme.brightness == Brightness.dark;
+
+    final heroBottomColor = isDark
+        ? const Color(0xFF12263F)
+        : const Color(0xFF1F4A75);
+
+    final heroExpandedHeight = (MediaQuery.sizeOf(context).height * 0.35)
+        .clamp(270.0, 310.0)
+        .toDouble();
+
+    final isAmharic = LanguageController.instance.isAmharic;
+
+    // Single source of truth for the sheet/seam color.
+    final Color sheet = HomePalette.page(context);
 
     return Scaffold(
+      backgroundColor: sheet,
       drawer: AppNavigationDrawer(
         isDarkMode: widget.isDarkMode,
         onThemeChanged: widget.onThemeChanged,
@@ -394,6 +418,16 @@ class UserHomeState extends State<UserHome>
                   onPressed: () {
                     Scaffold.of(context).openDrawer();
                   },
+                ),
+              ),
+              title: Text(
+                l10n.appTitle,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: theme.textTheme.titleMedium?.copyWith(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w700,
+                  letterSpacing: 0.2,
                 ),
               ),
               actions: [
@@ -419,155 +453,354 @@ class UserHomeState extends State<UserHome>
                   onPressed: _toggleBookmark,
                 ),
               ],
-              expandedHeight: MediaQuery.of(context).size.height * 0.4,
-              backgroundColor: Color.alphaBlend(
-                ac.scrimColor.withValues(alpha: 0.35),
-                theme.colorScheme.primary,
-              ),
+              expandedHeight: heroExpandedHeight,
+              backgroundColor: context.cs.primary,
+              foregroundColor: Colors.white,
               surfaceTintColor: Colors.transparent,
+              elevation: 0,
               scrolledUnderElevation: 0,
               pinned: true,
               stretch: true,
-              bottom: PreferredSize(
-                preferredSize: const Size.fromHeight(60),
-                child: TabBar(
-                  controller: _tabController,
-                  labelColor: ac.onImage,
-                  unselectedLabelColor: ac.onImage.withValues(alpha: 0.7),
-                  indicatorColor: ac.goldDecorative,
-                  indicatorWeight: 3,
-                  dividerColor: Colors.transparent,
-                  tabs: const [
-                    Tab(icon: Icon(Icons.church)),
-                    Tab(icon: Icon(Icons.wb_sunny)),
-                  ],
+              flexibleSpace: Stack(
+                fit: StackFit.expand,
+                children: [
+                  FlexibleSpaceBar(
+                    collapseMode: CollapseMode.none,
+                    stretchModes: const [StretchMode.zoomBackground],
+                    background: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        // (1) Solid base color
+                        Container(color: heroBottomColor),
+                        // (2) hero_dome.jpg photo asset
+                        Image.asset(
+                          'assets/images/hero_dome.jpg',
+                          fit: BoxFit.cover,
+                          alignment: Alignment.bottomRight,
+                          cacheWidth: 1170,
+                          errorBuilder: (context, error, stackTrace) =>
+                              Container(color: heroBottomColor),
+                        ),
+                        // (3) Left-to-right gradient #16385C at 0.92 (or +0.1 if text scale > 1.3) at 0%, 0.75 at 38%, 0.0 at 72%
+                        IgnorePointer(
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.centerLeft,
+                                end: Alignment.centerRight,
+                                colors: [
+                                  const Color(0xFF16385C).withValues(
+                                    alpha:
+                                        (0.92 +
+                                                (MediaQuery.textScalerOf(
+                                                          context,
+                                                        ).scale(1.0) >
+                                                        1.3
+                                                    ? 0.1
+                                                    : 0.0))
+                                            .clamp(0.0, 1.0),
+                                  ),
+                                  const Color(0xFF16385C).withValues(
+                                    alpha:
+                                        (0.75 +
+                                                (MediaQuery.textScalerOf(
+                                                          context,
+                                                        ).scale(1.0) >
+                                                        1.3
+                                                    ? 0.1
+                                                    : 0.0))
+                                            .clamp(0.0, 1.0),
+                                  ),
+                                  const Color(
+                                    0xFF16385C,
+                                  ).withValues(alpha: 0.0),
+                                  const Color(
+                                    0xFF16385C,
+                                  ).withValues(alpha: 0.0),
+                                ],
+                                stops: const [0.0, 0.38, 0.72, 1.0],
+                              ),
+                            ),
+                          ),
+                        ),
+                        // (4) Top-to-bottom gradient #16385C at 0.70 at 0%, 0.0 at 35%
+                        IgnorePointer(
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: LinearGradient(
+                                begin: Alignment.topCenter,
+                                end: Alignment.bottomCenter,
+                                colors: [
+                                  const Color(
+                                    0xFF16385C,
+                                  ).withValues(alpha: 0.70),
+                                  const Color(
+                                    0xFF16385C,
+                                  ).withValues(alpha: 0.0),
+                                ],
+                                stops: const [0.0, 0.35],
+                              ),
+                            ),
+                          ),
+                        ),
+                        // (6) In dark mode add a black overlay at 0.25
+                        if (isDark)
+                          IgnorePointer(
+                            child: DecoratedBox(
+                              decoration: BoxDecoration(
+                                color: Colors.black.withValues(alpha: 0.25),
+                              ),
+                            ),
+                          ),
+                        Positioned.fill(
+                          child: Builder(
+                            builder: (context) {
+                              final settings = context
+                                  .dependOnInheritedWidgetOfExactType<
+                                    FlexibleSpaceBarSettings
+                                  >();
+                              final t = settings != null
+                                  ? ((settings.maxExtent -
+                                                settings.currentExtent) /
+                                            (settings.maxExtent -
+                                                settings.minExtent))
+                                        .clamp(0.0, 1.0)
+                                  : 0.0;
+                              final quoteOpacity =
+                                  (1.0 -
+                                          const Interval(
+                                            0.0,
+                                            0.45,
+                                            curve: Curves.easeIn,
+                                          ).transform(t))
+                                      .clamp(0.0, 1.0);
+                              return Opacity(
+                                opacity: quoteOpacity,
+                                child: Padding(
+                                  padding: EdgeInsets.fromLTRB(
+                                    24,
+                                    MediaQuery.paddingOf(context).top + 44,
+                                    24,
+                                    72,
+                                  ),
+                                  child: Align(
+                                    alignment: Alignment.centerLeft,
+                                    child: ConstrainedBox(
+                                      constraints: BoxConstraints(
+                                        maxWidth:
+                                            MediaQuery.sizeOf(context).width *
+                                            0.60,
+                                      ),
+                                      child: todayQuote == null
+                                          ? Align(
+                                              alignment: Alignment.centerLeft,
+                                              child: SizedBox(
+                                                width: 20,
+                                                height: 20,
+                                                child:
+                                                    CircularProgressIndicator(
+                                                      strokeWidth: 2,
+                                                      color: Colors.white,
+                                                    ),
+                                              ),
+                                            )
+                                          : ListenableBuilder(
+                                              listenable:
+                                                  LanguageController.instance,
+                                              builder: (context, _) {
+                                                final isAmharicLang =
+                                                    LanguageController
+                                                        .instance
+                                                        .isAmharic;
+                                                final eyebrow = _getHeaderTitle(
+                                                  context,
+                                                );
+                                                final textScale =
+                                                    MediaQuery.textScalerOf(
+                                                      context,
+                                                    ).scale(1.0);
+                                                final quoteFontSize =
+                                                    textScale > 1.3
+                                                    ? 15.0
+                                                    : 17.0;
+
+                                                return SingleChildScrollView(
+                                                  physics:
+                                                      const NeverScrollableScrollPhysics(),
+                                                  child: Column(
+                                                    mainAxisSize:
+                                                        MainAxisSize.min,
+                                                    crossAxisAlignment:
+                                                        CrossAxisAlignment
+                                                            .start,
+                                                    children: [
+                                                      Row(
+                                                        mainAxisSize:
+                                                            MainAxisSize.min,
+                                                        children: [
+                                                          Container(
+                                                            width: 16,
+                                                            height: 2,
+                                                            color: const Color(
+                                                              0xFFC9A24A,
+                                                            ),
+                                                          ),
+                                                          const SizedBox(
+                                                            width: 8,
+                                                          ),
+                                                          Flexible(
+                                                            child: Text(
+                                                              isAmharicLang
+                                                                  ? eyebrow
+                                                                  : eyebrow
+                                                                        .toUpperCase(),
+                                                              maxLines: 1,
+                                                              overflow:
+                                                                  TextOverflow
+                                                                      .ellipsis,
+                                                              style: theme.textTheme.labelSmall?.copyWith(
+                                                                color:
+                                                                    const Color(
+                                                                      0xFFC9A24A,
+                                                                    ),
+                                                                fontWeight:
+                                                                    FontWeight
+                                                                        .w700,
+                                                                fontSize: 11.0,
+                                                                letterSpacing:
+                                                                    isAmharicLang
+                                                                    ? 0
+                                                                    : 1.4,
+                                                                shadows: const [
+                                                                  Shadow(
+                                                                    blurRadius:
+                                                                        4,
+                                                                    color: Colors
+                                                                        .black45,
+                                                                    offset:
+                                                                        Offset(
+                                                                          0,
+                                                                          1,
+                                                                        ),
+                                                                  ),
+                                                                ],
+                                                              ),
+                                                            ),
+                                                          ),
+                                                        ],
+                                                      ),
+                                                      const SizedBox(height: 6),
+                                                      Text(
+                                                        '"${todayQuote!.getText(isAmharicLang)}"',
+                                                        maxLines: 4,
+                                                        overflow: TextOverflow
+                                                            .ellipsis,
+                                                        style: theme
+                                                            .textTheme
+                                                            .bodyLarge
+                                                            ?.copyWith(
+                                                              height: 1.5,
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w500,
+                                                              fontSize:
+                                                                  quoteFontSize,
+                                                              color:
+                                                                  Colors.white,
+                                                              fontStyle:
+                                                                  isAmharicLang
+                                                                  ? FontStyle
+                                                                        .normal
+                                                                  : FontStyle
+                                                                        .italic,
+                                                              shadows: const [
+                                                                Shadow(
+                                                                  blurRadius:
+                                                                      6.0,
+                                                                  color: Colors
+                                                                      .black54,
+                                                                  offset:
+                                                                      Offset(
+                                                                        0,
+                                                                        1.5,
+                                                                      ),
+                                                                ),
+                                                              ],
+                                                            ),
+                                                      ),
+                                                      const SizedBox(height: 8),
+                                                      Text(
+                                                        '— ${todayQuote!.getAuthor(isAmharicLang)}',
+                                                        maxLines: 1,
+                                                        overflow: TextOverflow
+                                                            .ellipsis,
+                                                        style: theme
+                                                            .textTheme
+                                                            .labelLarge
+                                                            ?.copyWith(
+                                                              fontWeight:
+                                                                  FontWeight
+                                                                      .w600,
+                                                              fontSize: 13.5,
+                                                              color:
+                                                                  const Color(
+                                                                    0xFFC9A24A,
+                                                                  ),
+                                                              shadows: const [
+                                                                Shadow(
+                                                                  blurRadius:
+                                                                      4.0,
+                                                                  color: Colors
+                                                                      .black45,
+                                                                  offset:
+                                                                      Offset(
+                                                                        0,
+                                                                        1,
+                                                                      ),
+                                                                ),
+                                                              ],
+                                                            ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                );
+                                              },
+                                            ),
+                                    ),
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    bottom: 0,
+                    height: 56,
+                    child: HomeHeroWave(height: 56, sheetColor: sheet),
+                  ),
+                ],
+              ),
+            ),
+            SliverToBoxAdapter(
+              child: Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: GospelOfTheDayCard(
+                  readingFuture: _todayGospelFuture,
+                  onOpen: _openGospelReader,
                 ),
               ),
-              flexibleSpace: FlexibleSpaceBar(
-                titlePadding: const EdgeInsets.only(bottom: 70),
-                centerTitle: true,
-                title: Text(
-                  _getHeaderTitle(context),
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    color: ac.onImage,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 19,
-                    shadows: [
-                      Shadow(
-                        blurRadius: 6.0,
-                        color: ac.scrimColor.withValues(alpha: 0.8),
-                        offset: const Offset(0, 2),
-                      ),
-                    ],
-                  ),
-                ),
-                background: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 800),
-                      switchInCurve: Curves.easeIn,
-                      switchOutCurve: Curves.easeOut,
-                      child: ArtworkDim(
-                        child: Image.asset(
-                          _getQuoteBackgroundImagePath(),
-                          key: ValueKey<String>(_getQuoteBackgroundImagePath()),
-                          fit: BoxFit.cover,
-                          width: double.infinity,
-                          height: double.infinity,
-                          errorBuilder: (context, error, stackTrace) {
-                            debugPrint(
-                              '⚠️ Quote background asset missing: $error',
-                            );
-                            return Container(
-                              decoration: BoxDecoration(
-                                gradient: LinearGradient(
-                                  begin: Alignment.topCenter,
-                                  end: Alignment.bottomCenter,
-                                  colors: [ac.containerHigh, ac.background],
-                                ),
-                              ),
-                            );
-                          },
-                        ),
-                      ),
-                    ),
-                    Container(
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topCenter,
-                          end: Alignment.bottomCenter,
-                          colors: [
-                            ac.scrimColor.withValues(alpha: 0.40),
-                            ac.scrimColor.withValues(alpha: 0.55),
-                            ac.scrimColor.withValues(alpha: 0.75),
-                          ],
-                        ),
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(25, 40, 25, 100),
-                      child: Center(
-                        child: todayQuote == null
-                            ? CircularProgressIndicator(color: ac.onImage)
-                            : ListenableBuilder(
-                                listenable: LanguageController.instance,
-                                builder: (context, _) {
-                                  final isAmharic =
-                                      LanguageController.instance.isAmharic;
-                                  return SingleChildScrollView(
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                          '"${todayQuote!.getText(isAmharic)}"',
-                                          textAlign: TextAlign.center,
-                                          style: theme.textTheme.bodyLarge
-                                              ?.copyWith(
-                                                height: 1.5,
-                                                fontWeight: FontWeight.w500,
-                                                fontSize: 17.0,
-                                                color: ac.onImage,
-                                                fontStyle: isAmharic
-                                                    ? FontStyle.normal
-                                                    : FontStyle.italic,
-                                                shadows: [
-                                                  Shadow(
-                                                    blurRadius: 6.0,
-                                                    color: ac.scrimColor,
-                                                    offset: Offset(0, 2),
-                                                  ),
-                                                ],
-                                              ),
-                                        ),
-                                        const SizedBox(height: 12),
-                                        Text(
-                                          '— ${todayQuote!.getAuthor(isAmharic)}',
-                                          style: theme.textTheme.labelLarge
-                                              ?.copyWith(
-                                                fontWeight: FontWeight.w600,
-                                                fontSize: 14.0,
-                                                color: ac.goldDecorative,
-                                                shadows: [
-                                                  Shadow(
-                                                    blurRadius: 4.0,
-                                                    color: ac.scrimColor
-                                                        .withValues(alpha: 0.8),
-                                                    offset: const Offset(0, 1),
-                                                  ),
-                                                ],
-                                              ),
-                                        ),
-                                      ],
-                                    ),
-                                  );
-                                },
-                              ),
-                      ),
-                    ),
-                  ],
-                ),
+            ),
+            SliverPersistentHeader(
+              pinned: true,
+              delegate: _SegmentedTabControlDelegate(
+                tabController: _tabController,
+                isAmharic: isAmharic,
+                isDark: isDark,
               ),
             ),
             SliverToBoxAdapter(
@@ -579,7 +812,7 @@ class UserHomeState extends State<UserHome>
 
                   return Column(
                     children: [
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 16),
                       if (isFirstTab) ...[
                         if (!isLoading) ...[
                           _buildNovenaAccordion(
@@ -601,19 +834,14 @@ class UserHomeState extends State<UserHome>
                         ],
                         const SizedBox(height: 12),
                         NovenaSection(onNovenaChanged: _fetchAllNovenas),
-                        const SizedBox(height: 25),
-                        GospelOfTheDayCard(
-                          readingFuture: _todayGospelFuture,
-                          onOpen: _openGospelReader,
-                        ),
                       ] else ...[
-                        const SizedBox(height: 50),
+                        const SizedBox(height: 20),
                         Dailyprayer(
                           initialPrayerTitle: activeTargetPrayerTitle,
                         ),
-                        const SizedBox(height: 50),
+                        const SizedBox(height: 40),
                       ],
-                      const SizedBox(height: 20),
+                      const SizedBox(height: 24),
                       const DashboardSection(),
                       const SizedBox(height: 100),
                     ],
@@ -625,5 +853,194 @@ class UserHomeState extends State<UserHome>
         ),
       ),
     );
+  }
+}
+
+class _SegmentedTabControlDelegate extends SliverPersistentHeaderDelegate {
+  final TabController tabController;
+  final bool isAmharic;
+  final bool isDark;
+
+  _SegmentedTabControlDelegate({
+    required this.tabController,
+    required this.isAmharic,
+    required this.isDark,
+  });
+
+  @override
+  double get minExtent => 68.0;
+
+  @override
+  double get maxExtent => 68.0;
+
+  @override
+  Widget build(
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) {
+    final isPinned = shrinkOffset > 0 || overlapsContent;
+
+    final trackColor = HomePalette.track(context);
+    final trackBorderColor = const Color(0xFFC9A24A).withValues(alpha: 0.4);
+    final hairlineColor = const Color(0xFFC9A24A).withValues(alpha: 0.3);
+
+    return Container(
+      height: 68.0,
+      decoration: BoxDecoration(
+        color: isPinned ? HomePalette.page(context) : Colors.transparent,
+        border: isPinned
+            ? Border(bottom: BorderSide(color: hairlineColor, width: 1.0))
+            : null,
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 8.0),
+      child: Container(
+        height: 52.0,
+        decoration: BoxDecoration(
+          color: trackColor,
+          borderRadius: BorderRadius.circular(26),
+          border: Border.all(color: trackBorderColor, width: 1.0),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: AnimatedBuilder(
+          animation: tabController.animation!,
+          builder: (context, _) {
+            final animationValue = tabController.animation!.value;
+            return LayoutBuilder(
+              builder: (context, constraints) {
+                final trackWidth = constraints.maxWidth;
+                final segmentWidth = trackWidth / 2;
+                final indicatorLeft = animationValue * segmentWidth;
+
+                return Stack(
+                  children: [
+                    Positioned(
+                      left: indicatorLeft,
+                      top: 0,
+                      bottom: 0,
+                      width: segmentWidth,
+                      child: Container(
+                        decoration: BoxDecoration(
+                          gradient: const LinearGradient(
+                            begin: Alignment.topLeft,
+                            end: Alignment.bottomRight,
+                            colors: [Color(0xFF1F4A75), Color(0xFF2E5C8A)],
+                          ),
+                          borderRadius: BorderRadius.circular(25),
+                          boxShadow: [
+                            BoxShadow(
+                              color: const Color(
+                                0xFF1F4A75,
+                              ).withValues(alpha: 0.25),
+                              blurRadius: 10,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
+                          border: const Border(
+                            bottom: BorderSide(
+                              color: Color(0xFFC9A24A),
+                              width: 2.0,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: _buildSegmentButton(
+                            context: context,
+                            index: 0,
+                            icon: Icons.church_rounded,
+                            label: isAmharic ? "መንፈሳዊ" : "Spiritual",
+                            isSelected: animationValue < 0.5,
+                            isSun: false,
+                          ),
+                        ),
+                        Expanded(
+                          child: _buildSegmentButton(
+                            context: context,
+                            index: 1,
+                            icon: Icons.wb_sunny_rounded,
+                            label: isAmharic ? "ጸሎቶች" : "Prayers",
+                            isSelected: animationValue >= 0.5,
+                            isSun: true,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                );
+              },
+            );
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _buildSegmentButton({
+    required BuildContext context,
+    required int index,
+    required IconData icon,
+    required String label,
+    required bool isSelected,
+    required bool isSun,
+  }) {
+    final unselectedTextColor = isDark
+        ? const Color(0xFFF1ECDF)
+        : const Color(0xFF1F4A75);
+
+    final iconColor = isSelected
+        ? Colors.white
+        : (isSun ? const Color(0xFFC9A24A) : unselectedTextColor);
+
+    final textColor = isSelected ? Colors.white : unselectedTextColor;
+
+    return Semantics(
+      selected: isSelected,
+      label: label,
+      button: true,
+      child: InkWell(
+        onTap: () {
+          tabController.animateTo(
+            index,
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOutCubic,
+          );
+        },
+        borderRadius: BorderRadius.circular(25),
+        child: Container(
+          height: 52.0,
+          constraints: const BoxConstraints(minHeight: 48),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 20, color: iconColor),
+              const SizedBox(width: 8),
+              Flexible(
+                child: Text(
+                  label,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    color: textColor,
+                    fontSize: 15,
+                    fontWeight: isSelected ? FontWeight.bold : FontWeight.w600,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  bool shouldRebuild(covariant _SegmentedTabControlDelegate oldDelegate) {
+    return oldDelegate.tabController != tabController ||
+        oldDelegate.isAmharic != isAmharic ||
+        oldDelegate.isDark != isDark;
   }
 }

@@ -198,9 +198,7 @@ class _NotesViewState extends State<NotesView> {
           }
         }).toList();
 
-        final visible = byFilter
-            .where((note) => _matches(note, query))
-            .toList()
+        final visible = byFilter.where((note) => _matches(note, query)).toList()
           ..sort(_compare);
 
         return Column(
@@ -362,10 +360,7 @@ class _NotesViewState extends State<NotesView> {
       value: value,
       child: Row(
         children: [
-          Icon(
-            _sort == value ? Icons.check_rounded : null,
-            size: 18,
-          ),
+          Icon(_sort == value ? Icons.check_rounded : null, size: 18),
           const SizedBox(width: 8),
           Text(label),
         ],
@@ -409,21 +404,13 @@ class _NotesViewState extends State<NotesView> {
     void addGroups(List<_Group> groups) {
       for (final group in groups) {
         final index = groupIndex++;
-        final expanded = _isExpanded(
-          group.key,
-          index,
-          searching: searching,
-        );
+        final expanded = _isExpanded(group.key, index, searching: searching);
         children.add(
           _groupHeader(
             context,
             group,
             expanded: expanded,
-            onTap: () => _toggleGroup(
-              group.key,
-              index,
-              searching: searching,
-            ),
+            onTap: () => _toggleGroup(group.key, index, searching: searching),
           ),
         );
         if (expanded) {
@@ -434,8 +421,8 @@ class _NotesViewState extends State<NotesView> {
                 onTap: () => _editNote(note),
                 onEdit: () => _editNote(note),
                 onDelete: () => _deleteWithUndo(note),
-                onOpenReference: note.isBible &&
-                        note.referenceDisplay.trim().isNotEmpty
+                onOpenReference:
+                    note.isBible && note.referenceDisplay.trim().isNotEmpty
                     ? () => _openVerse(note)
                     : null,
               ),
@@ -465,13 +452,9 @@ class _NotesViewState extends State<NotesView> {
         addGroups(bible);
       }
     } else if (_filter == NotesFilter.lessons) {
-      addGroups(
-        _group(notes, bible: false, isAmharic: isAmharic),
-      );
+      addGroups(_group(notes, bible: false, isAmharic: isAmharic));
     } else {
-      addGroups(
-        _group(notes, bible: true, isAmharic: isAmharic),
-      );
+      addGroups(_group(notes, bible: true, isAmharic: isAmharic));
     }
     return children;
   }
@@ -508,24 +491,26 @@ class _NotesViewState extends State<NotesView> {
           : note.lessonId;
       map.putIfAbsent(rawKey, () => <LessonNote>[]).add(note);
     }
-    return map.entries.map((entry) {
-      final first = entry.value.first;
-      final String title;
-      if (bible) {
-        final book = first.bibleBookName?.trim() ?? '';
-        title = book.isNotEmpty
-            ? book
-            : first.referenceDisplay.split(' ').first;
-      } else {
-        title = first.titleFor(isAmharic);
-      }
-      return _Group(
-        key: '${bible ? 'b' : 'l'}:${entry.key}',
-        title: title,
-        notes: entry.value,
-        isBible: bible,
-      );
-    }).toList(growable: false);
+    return map.entries
+        .map((entry) {
+          final first = entry.value.first;
+          final String title;
+          if (bible) {
+            final book = first.bibleBookName?.trim() ?? '';
+            title = book.isNotEmpty
+                ? book
+                : first.referenceDisplay.split(' ').first;
+          } else {
+            title = first.titleFor(isAmharic);
+          }
+          return _Group(
+            key: '${bible ? 'b' : 'l'}:${entry.key}',
+            title: title,
+            notes: entry.value,
+            isBible: bible,
+          );
+        })
+        .toList(growable: false);
   }
 
   Widget _groupHeader(
@@ -681,9 +666,7 @@ class _NoteCard extends StatelessWidget {
                       Text(
                         dateText,
                         style: theme.textTheme.labelSmall?.copyWith(
-                          color: scheme.onSurfaceVariant.withValues(
-                            alpha: 0.8,
-                          ),
+                          color: scheme.onSurfaceVariant.withValues(alpha: 0.8),
                         ),
                       ),
                     ],
@@ -766,7 +749,9 @@ class _NoteCard extends StatelessWidget {
                       IconButton(
                         key: ValueKey('lesson-note-edit-$cardId'),
                         onPressed: onEdit,
-                        tooltip: AppLocalizations.of(context).noteEditorEditTitle,
+                        tooltip: AppLocalizations.of(
+                          context,
+                        ).noteEditorEditTitle,
                         icon: const Icon(Icons.edit_outlined, size: 20),
                         visualDensity: VisualDensity.compact,
                       ),
@@ -774,7 +759,10 @@ class _NoteCard extends StatelessWidget {
                         key: ValueKey('lesson-note-delete-$cardId'),
                         onPressed: onDelete,
                         tooltip: AppLocalizations.of(context).delete,
-                        icon: const Icon(Icons.delete_outline_rounded, size: 20),
+                        icon: const Icon(
+                          Icons.delete_outline_rounded,
+                          size: 20,
+                        ),
                         visualDensity: VisualDensity.compact,
                       ),
                     ],
@@ -810,11 +798,7 @@ class _EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              icon,
-              size: 64,
-              color: scheme.primary.withValues(alpha: 0.55),
-            ),
+            Icon(icon, size: 64, color: scheme.primary.withValues(alpha: 0.55)),
             const SizedBox(height: 16),
             Text(
               title,

@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:operation_001/repositories/saints_repository.dart';
 import 'package:operation_001/models/saint_model.dart';
 
-class SaintOfTheDayController extends ChangeNotifier with WidgetsBindingObserver {
-  static final SaintOfTheDayController instance = SaintOfTheDayController._internal();
+class SaintOfTheDayController extends ChangeNotifier
+    with WidgetsBindingObserver {
+  static final SaintOfTheDayController instance =
+      SaintOfTheDayController._internal();
   factory SaintOfTheDayController() => instance;
 
   SaintOfTheDayController._internal() {

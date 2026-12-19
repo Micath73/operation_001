@@ -133,7 +133,7 @@ class _AngelusPrayerSessionState extends State<AngelusPrayerSession> {
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment:
-                                    CrossAxisAlignment.start,
+                                        CrossAxisAlignment.start,
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Row(
@@ -161,7 +161,8 @@ class _AngelusPrayerSessionState extends State<AngelusPrayerSession> {
                                               _isPlaying
                                                   ? Icons.pause_circle_filled
                                                   : Icons.play_circle_fill,
-                                              color: theme.colorScheme.secondary,
+                                              color:
+                                                  theme.colorScheme.secondary,
                                               size: 32,
                                             ),
                                           ),
@@ -181,24 +182,22 @@ class _AngelusPrayerSessionState extends State<AngelusPrayerSession> {
                                           ),
                                           Expanded(
                                             child: SliderTheme(
-                                              data: SliderTheme.of(
-                                                context,
-                                              ).copyWith(
+                                              data: SliderTheme.of(context).copyWith(
                                                 trackHeight: 3,
                                                 activeTrackColor:
-                                                theme.colorScheme.secondary,
+                                                    theme.colorScheme.secondary,
                                                 inactiveTrackColor: Colors.white
                                                     .withValues(alpha: 0.2),
                                                 thumbColor:
-                                                theme.colorScheme.secondary,
+                                                    theme.colorScheme.secondary,
                                                 thumbShape:
-                                                const RoundSliderThumbShape(
-                                                  enabledThumbRadius: 6,
-                                                ),
+                                                    const RoundSliderThumbShape(
+                                                      enabledThumbRadius: 6,
+                                                    ),
                                                 overlayShape:
-                                                const RoundSliderOverlayShape(
-                                                  overlayRadius: 14,
-                                                ),
+                                                    const RoundSliderOverlayShape(
+                                                      overlayRadius: 14,
+                                                    ),
                                               ),
                                               child: Slider(
                                                 value: _currentPosition,
@@ -324,10 +323,18 @@ class _AngelusPrayerSessionState extends State<AngelusPrayerSession> {
                           onPressed: () {
                             Navigator.of(context).pushReplacement(
                               PageRouteBuilder(
-                                transitionDuration: const Duration(milliseconds: 650),
-                                reverseTransitionDuration: const Duration(milliseconds: 400),
-                                pageBuilder: (context, animation, secondaryAnimation) =>
-                                    PrayerCompletionScreen(
+                                transitionDuration: const Duration(
+                                  milliseconds: 650,
+                                ),
+                                reverseTransitionDuration: const Duration(
+                                  milliseconds: 400,
+                                ),
+                                pageBuilder:
+                                    (
+                                      context,
+                                      animation,
+                                      secondaryAnimation,
+                                    ) => PrayerCompletionScreen(
                                       isAmharic: isAmharic,
                                       detailValue: l10n.angelusTitle,
                                       // Updated to explicitly match PrayerType enum's dbValue
@@ -336,34 +343,43 @@ class _AngelusPrayerSessionState extends State<AngelusPrayerSession> {
                                       detailLabelAm: l10n.devotionalLabelAm,
                                       titleEn: l10n.angelusCompletedTitleEn,
                                       titleAm: l10n.angelusCompletedTitleAm,
-                                      subtitleEn: l10n.angelusCompletedSubtitleEn,
-                                      subtitleAm: l10n.angelusCompletedSubtitleAm,
+                                      subtitleEn:
+                                          l10n.angelusCompletedSubtitleEn,
+                                      subtitleAm:
+                                          l10n.angelusCompletedSubtitleAm,
                                       bgImagePath: 'assets/img_19.png',
                                     ),
-                                transitionsBuilder: (context, animation, secondaryAnimation, child) {
-                                  final fadeAnimation = CurvedAnimation(
-                                    parent: animation,
-                                    curve: Curves.easeOutCubic,
-                                  );
+                                transitionsBuilder:
+                                    (
+                                      context,
+                                      animation,
+                                      secondaryAnimation,
+                                      child,
+                                    ) {
+                                      final fadeAnimation = CurvedAnimation(
+                                        parent: animation,
+                                        curve: Curves.easeOutCubic,
+                                      );
 
-                                  final scaleAnimation = Tween<double>(
-                                    begin: 0.95,
-                                    end: 1.0,
-                                  ).animate(
-                                    CurvedAnimation(
-                                      parent: animation,
-                                      curve: Curves.easeOutCubic,
-                                    ),
-                                  );
+                                      final scaleAnimation =
+                                          Tween<double>(
+                                            begin: 0.95,
+                                            end: 1.0,
+                                          ).animate(
+                                            CurvedAnimation(
+                                              parent: animation,
+                                              curve: Curves.easeOutCubic,
+                                            ),
+                                          );
 
-                                  return FadeTransition(
-                                    opacity: fadeAnimation,
-                                    child: ScaleTransition(
-                                      scale: scaleAnimation,
-                                      child: child,
-                                    ),
-                                  );
-                                },
+                                      return FadeTransition(
+                                        opacity: fadeAnimation,
+                                        child: ScaleTransition(
+                                          scale: scaleAnimation,
+                                          child: child,
+                                        ),
+                                      );
+                                    },
                               ),
                             );
                           },

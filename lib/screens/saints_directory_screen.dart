@@ -49,9 +49,7 @@ class _SaintsDirectoryScreenState extends State<SaintsDirectoryScreen> {
     final theme = Theme.of(context);
 
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Saints Directory'),
-      ),
+      appBar: AppBar(title: const Text('Saints Directory')),
       body: Column(
         children: [
           // SEARCH BAR
@@ -65,12 +63,12 @@ class _SaintsDirectoryScreenState extends State<SaintsDirectoryScreen> {
                 prefixIcon: const Icon(Icons.search_rounded),
                 suffixIcon: _searchController.text.isNotEmpty
                     ? IconButton(
-                  icon: const Icon(Icons.clear_rounded),
-                  onPressed: () {
-                    _searchController.clear();
-                    _onSearchChanged('');
-                  },
-                )
+                        icon: const Icon(Icons.clear_rounded),
+                        onPressed: () {
+                          _searchController.clear();
+                          _onSearchChanged('');
+                        },
+                      )
                     : null,
                 filled: true,
                 fillColor: theme.colorScheme.surfaceContainerLow,
@@ -89,105 +87,112 @@ class _SaintsDirectoryScreenState extends State<SaintsDirectoryScreen> {
                 ? const Center(child: CircularProgressIndicator())
                 : _displayedSaints.isEmpty
                 ? Center(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.search_off_rounded,
-                    size: 64,
-                    color: theme.colorScheme.outline,
-                  ),
-                  const SizedBox(height: 12),
-                  Text(
-                    'No saints found',
-                    style: TextStyle(
-                      fontSize: 16,
-                      color: theme.colorScheme.outline,
-                    ),
-                  ),
-                ],
-              ),
-            )
-                : ListView.separated(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-              itemCount: _displayedSaints.length,
-              separatorBuilder: (_, __) => const SizedBox(height: 12),
-              itemBuilder: (context, index) {
-                final saint = _displayedSaints[index];
-                final imagePath = saint.imagePath.isNotEmpty
-                    ? saint.imagePath
-                    : 'assets/saints/placeholder.jpg';
-
-                return Card(
-                  elevation: 0,
-                  color: theme.colorScheme.surface,
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                    side: BorderSide(color: theme.colorScheme.outline),
-                  ),
-                  child: ListTile(
-                    contentPadding: const EdgeInsets.all(12),
-                    leading: ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
-                      child: Image.asset(
-                        imagePath,
-                        width: 56,
-                        height: 56,
-                        fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) => Container(
-                          width: 56,
-                          height: 56,
-                          color: theme.colorScheme.surfaceContainerHighest,
-                          child: Icon(
-                            Icons.person_rounded,
-                            color: theme.colorScheme.onSurfaceVariant,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Icon(
+                          Icons.search_off_rounded,
+                          size: 64,
+                          color: theme.colorScheme.outline,
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          'No saints found',
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: theme.colorScheme.outline,
                           ),
                         ),
-                      ),
-                    ),
-                    title: Text(
-                      saint.name,
-                      style: const TextStyle(fontWeight: FontWeight.bold),
-                    ),
-                    subtitle: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        if (saint.liturgicalRank.isNotEmpty) ...[
-                          const SizedBox(height: 2),
-                          Text(
-                            'Feast: ${saint.feastDate} • ${saint.liturgicalRank.toUpperCase()}',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: theme.colorScheme.outline,
-                            ),
-                          ),
-                        ],
-                        if (saint.patronage.isNotEmpty) ...[
-                          const SizedBox(height: 2),
-                          Text(
-                            'Patron of: ${saint.patronage.join(", ")}',
-                            style: TextStyle(
-                              fontSize: 12,
-                              color: theme.colorScheme.primary,
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ],
                       ],
                     ),
-                    onTap: () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (context) => SaintDetailScreen(saint: saint),
+                  )
+                : ListView.separated(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 8,
+                    ),
+                    itemCount: _displayedSaints.length,
+                    separatorBuilder: (_, __) => const SizedBox(height: 12),
+                    itemBuilder: (context, index) {
+                      final saint = _displayedSaints[index];
+                      final imagePath = saint.imagePath.isNotEmpty
+                          ? saint.imagePath
+                          : 'assets/saints/placeholder.jpg';
+
+                      return Card(
+                        elevation: 0,
+                        color: theme.colorScheme.surface,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(16),
+                          side: BorderSide(color: theme.colorScheme.outline),
+                        ),
+                        child: ListTile(
+                          contentPadding: const EdgeInsets.all(12),
+                          leading: ClipRRect(
+                            borderRadius: BorderRadius.circular(12),
+                            child: Image.asset(
+                              imagePath,
+                              width: 56,
+                              height: 56,
+                              fit: BoxFit.cover,
+                              errorBuilder: (context, error, stackTrace) =>
+                                  Container(
+                                    width: 56,
+                                    height: 56,
+                                    color: theme
+                                        .colorScheme
+                                        .surfaceContainerHighest,
+                                    child: Icon(
+                                      Icons.person_rounded,
+                                      color: theme.colorScheme.onSurfaceVariant,
+                                    ),
+                                  ),
+                            ),
+                          ),
+                          title: Text(
+                            saint.name,
+                            style: const TextStyle(fontWeight: FontWeight.bold),
+                          ),
+                          subtitle: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              if (saint.liturgicalRank.isNotEmpty) ...[
+                                const SizedBox(height: 2),
+                                Text(
+                                  'Feast: ${saint.feastDate} • ${saint.liturgicalRank.toUpperCase()}',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: theme.colorScheme.outline,
+                                  ),
+                                ),
+                              ],
+                              if (saint.patronage.isNotEmpty) ...[
+                                const SizedBox(height: 2),
+                                Text(
+                                  'Patron of: ${saint.patronage.join(", ")}',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    color: theme.colorScheme.primary,
+                                  ),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ],
+                            ],
+                          ),
+                          onTap: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    SaintDetailScreen(saint: saint),
+                              ),
+                            );
+                          },
                         ),
                       );
                     },
                   ),
-                );
-              },
-            ),
           ),
         ],
       ),

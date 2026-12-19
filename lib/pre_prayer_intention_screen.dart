@@ -6,13 +6,19 @@ import 'package:operation_001/theme.dart';
 
 /// Dynamic theme-aware palette for pre-prayer intention modal overlays.
 class _Overlay {
-  static Color bg(BuildContext context) => Theme.of(context).scaffoldBackgroundColor;
-  static Color surface(BuildContext context) => Theme.of(context).colorScheme.surface;
-  static Color card(BuildContext context) => Theme.of(context).colorScheme.surfaceContainerHigh;
+  static Color bg(BuildContext context) =>
+      Theme.of(context).scaffoldBackgroundColor;
+  static Color surface(BuildContext context) =>
+      Theme.of(context).colorScheme.surface;
+  static Color card(BuildContext context) =>
+      Theme.of(context).colorScheme.surfaceContainerHigh;
   static Color gold(BuildContext context) => AppColors.of(context).goldReadable;
-  static Color textLight(BuildContext context) => Theme.of(context).colorScheme.onSurface;
-  static Color textMuted(BuildContext context) => Theme.of(context).colorScheme.onSurfaceVariant;
-  static Color marianBlue(BuildContext context) => Theme.of(context).colorScheme.primary;
+  static Color textLight(BuildContext context) =>
+      Theme.of(context).colorScheme.onSurface;
+  static Color textMuted(BuildContext context) =>
+      Theme.of(context).colorScheme.onSurfaceVariant;
+  static Color marianBlue(BuildContext context) =>
+      Theme.of(context).colorScheme.primary;
 }
 
 class PrePrayerIntentionScreen extends StatefulWidget {
@@ -165,7 +171,7 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
       PageRouteBuilder(
         transitionDuration: const Duration(milliseconds: 300),
         pageBuilder: (context, animation, secondaryAnimation) =>
-        widget.targetPrayerPage,
+            widget.targetPrayerPage,
         transitionsBuilder: (context, animation, secondaryAnimation, child) {
           return FadeTransition(opacity: animation, child: child);
         },
@@ -203,9 +209,7 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
           Positioned.fill(
             child: BackdropFilter(
               filter: ImageFilter.blur(sigmaX: 18.0, sigmaY: 18.0),
-              child: Container(
-                color: Colors.black.withValues(alpha: 0.72),
-              ),
+              child: Container(color: Colors.black.withValues(alpha: 0.72)),
             ),
           ),
           SafeArea(
@@ -260,10 +264,14 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
                             vertical: 8,
                           ),
                           decoration: BoxDecoration(
-                            color: _Overlay.gold(context).withValues(alpha: 0.15),
+                            color: _Overlay.gold(
+                              context,
+                            ).withValues(alpha: 0.15),
                             borderRadius: BorderRadius.circular(20),
                             border: Border.all(
-                              color: _Overlay.gold(context).withValues(alpha: 0.5),
+                              color: _Overlay.gold(
+                                context,
+                              ).withValues(alpha: 0.5),
                             ),
                           ),
                           child: Row(
@@ -290,7 +298,10 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
                     ],
                   ),
                 ),
-                Divider(color: Theme.of(context).colorScheme.outlineVariant, height: 1),
+                Divider(
+                  color: Theme.of(context).colorScheme.outlineVariant,
+                  height: 1,
+                ),
                 Expanded(
                   child: SingleChildScrollView(
                     physics: const BouncingScrollPhysics(),
@@ -326,27 +337,28 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
                         const SizedBox(height: 12),
                         _isLoading
                             ? Center(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 30),
-                            child: CircularProgressIndicator(
-                              color: _Overlay.gold(context),
-                            ),
-                          ),
-                        )
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    vertical: 30,
+                                  ),
+                                  child: CircularProgressIndicator(
+                                    color: _Overlay.gold(context),
+                                  ),
+                                ),
+                              )
                             : _intentions.isEmpty
                             ? _buildEmptyState(context)
                             : ListView.builder(
-                          shrinkWrap: true,
-                          physics:
-                          const NeverScrollableScrollPhysics(),
-                          itemCount: _intentions.length,
-                          itemBuilder: (context, index) {
-                            return _buildIntentionTile(
-                              context,
-                              _intentions[index],
-                            );
-                          },
-                        ),
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                itemCount: _intentions.length,
+                                itemBuilder: (context, index) {
+                                  return _buildIntentionTile(
+                                    context,
+                                    _intentions[index],
+                                  );
+                                },
+                              ),
                       ],
                     ),
                   ),
@@ -453,7 +465,10 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
             const SizedBox(height: 10),
             TextField(
               controller: _titleController,
-              style: TextStyle(color: _Overlay.textLight(context), fontSize: 14),
+              style: TextStyle(
+                color: _Overlay.textLight(context),
+                fontSize: 14,
+              ),
               decoration: InputDecoration(
                 hintText: widget.isAmharic
                     ? 'ርዕስ (ለምሳሌ፦ ስለ ቤተሰብ ሰላም)'
@@ -463,7 +478,9 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
                   fontSize: 13,
                 ),
                 filled: true,
-                fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+                fillColor: Theme.of(
+                  context,
+                ).colorScheme.surfaceContainerHighest,
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 14,
                   vertical: 12,
@@ -490,7 +507,10 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
             TextField(
               controller: _detailsController,
               maxLines: 3,
-              style: TextStyle(color: _Overlay.textLight(context), fontSize: 13),
+              style: TextStyle(
+                color: _Overlay.textLight(context),
+                fontSize: 13,
+              ),
               decoration: InputDecoration(
                 hintText: widget.isAmharic
                     ? 'ዝርዝር መግለጫ ወይም የልብዎን ሀሳብ ይጻፉ (አማራጭ)...'
@@ -500,7 +520,9 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
                   fontSize: 12,
                 ),
                 filled: true,
-                fillColor: Theme.of(context).colorScheme.surfaceContainerHighest,
+                fillColor: Theme.of(
+                  context,
+                ).colorScheme.surfaceContainerHighest,
                 contentPadding: const EdgeInsets.all(14),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(12),
@@ -534,13 +556,13 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
                 onPressed: _isSubmitting ? null : _addIntention,
                 icon: _isSubmitting
                     ? SizedBox(
-                  width: 18,
-                  height: 18,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    color: Theme.of(context).colorScheme.onSecondary,
-                  ),
-                )
+                        width: 18,
+                        height: 18,
+                        child: CircularProgressIndicator(
+                          strokeWidth: 2,
+                          color: Theme.of(context).colorScheme.onSecondary,
+                        ),
+                      )
                     : const Icon(Icons.check_rounded, size: 18),
                 label: Text(
                   widget.isAmharic ? 'መዝግብ' : 'Save Petition',
@@ -586,7 +608,11 @@ class _PrePrayerIntentionScreenState extends State<PrePrayerIntentionScreen> {
           color: Theme.of(context).colorScheme.error,
           borderRadius: BorderRadius.circular(14),
         ),
-        child: Icon(Icons.delete_outline, color: Theme.of(context).colorScheme.onError, size: 24),
+        child: Icon(
+          Icons.delete_outline,
+          color: Theme.of(context).colorScheme.onError,
+          size: 24,
+        ),
       ),
       child: Container(
         margin: const EdgeInsets.only(bottom: 12),

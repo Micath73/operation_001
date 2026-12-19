@@ -153,8 +153,9 @@ class OpenBookSpreadCard extends StatelessWidget {
                                       fontSize: 11,
                                       fontWeight: FontWeight.w600,
                                       color: goldColor,
-                                      fontFamilyFallback:
-                                          isAmharic ? ethiopicFallbacks : null,
+                                      fontFamilyFallback: isAmharic
+                                          ? ethiopicFallbacks
+                                          : null,
                                     ),
                                   ),
                                   const SizedBox(height: 3),
@@ -167,17 +168,18 @@ class OpenBookSpreadCard extends StatelessWidget {
                                         textAlign: TextAlign.center,
                                         maxLines: 3,
                                         overflow: TextOverflow.ellipsis,
-                                        style: (context.tt.bodyMedium ??
-                                                const TextStyle())
-                                            .copyWith(
-                                              fontSize: 14,
-                                              height: 1.35,
-                                              fontWeight: FontWeight.w600,
-                                              color: context.cs.onSurface,
-                                              fontFamilyFallback: isAmharic
-                                                  ? ethiopicFallbacks
-                                                  : null,
-                                            ),
+                                        style:
+                                            (context.tt.bodyMedium ??
+                                                    const TextStyle())
+                                                .copyWith(
+                                                  fontSize: 14,
+                                                  height: 1.35,
+                                                  fontWeight: FontWeight.w600,
+                                                  color: context.cs.onSurface,
+                                                  fontFamilyFallback: isAmharic
+                                                      ? ethiopicFallbacks
+                                                      : null,
+                                                ),
                                       ),
                                     ),
                                   ),

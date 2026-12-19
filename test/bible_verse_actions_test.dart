@@ -64,35 +64,36 @@ void main() {
     );
   }
 
-  testWidgets('action panel never overflows at 320/360/411, EN/AM, scale 1-1.5', (
-    tester,
-  ) async {
-    for (final width in [320.0, 360.0, 411.0]) {
-      for (final amharic in [false, true]) {
-        for (final textScale in [1.0, 1.3, 1.5]) {
-          await tester.pumpWidget(
-            host(width: width, amharic: amharic, textScale: textScale),
-          );
-          await tester.pumpAndSettle();
-          expect(
-            tester.takeException(),
-            isNull,
-            reason: 'width=$width amharic=$amharic scale=$textScale',
-          );
-          expect(
-            find.byKey(const ValueKey('bible-action-panel')),
-            findsOneWidget,
-          );
-          for (final color in VerseHighlightPalette.all) {
+  testWidgets(
+    'action panel never overflows at 320/360/411, EN/AM, scale 1-1.5',
+    (tester) async {
+      for (final width in [320.0, 360.0, 411.0]) {
+        for (final amharic in [false, true]) {
+          for (final textScale in [1.0, 1.3, 1.5]) {
+            await tester.pumpWidget(
+              host(width: width, amharic: amharic, textScale: textScale),
+            );
+            await tester.pumpAndSettle();
             expect(
-              find.byKey(ValueKey('bible-highlight-color-${color.key}')),
+              tester.takeException(),
+              isNull,
+              reason: 'width=$width amharic=$amharic scale=$textScale',
+            );
+            expect(
+              find.byKey(const ValueKey('bible-action-panel')),
               findsOneWidget,
             );
+            for (final color in VerseHighlightPalette.all) {
+              expect(
+                find.byKey(ValueKey('bible-highlight-color-${color.key}')),
+                findsOneWidget,
+              );
+            }
           }
         }
       }
-    }
-  });
+    },
+  );
 
   testWidgets('Note, Save, Copy, Share and Close callbacks fire', (
     tester,
@@ -130,39 +131,44 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('tapping a color applies it and tapping the active one removes it', (
-    tester,
-  ) async {
-    final applied = <String>[];
-    final removed = <String>[];
-    await tester.pumpWidget(
-      host(
-        width: 411,
-        amharic: false,
-        selected: const {1, 2},
-        highlights: const {1: 'gold', 2: 'gold'},
-        onApplyColor: applied.add,
-        onRemoveColor: removed.add,
-      ),
-    );
-    await tester.pumpAndSettle();
+  testWidgets(
+    'tapping a color applies it and tapping the active one removes it',
+    (tester) async {
+      final applied = <String>[];
+      final removed = <String>[];
+      await tester.pumpWidget(
+        host(
+          width: 411,
+          amharic: false,
+          selected: const {1, 2},
+          highlights: const {1: 'gold', 2: 'gold'},
+          onApplyColor: applied.add,
+          onRemoveColor: removed.add,
+        ),
+      );
+      await tester.pumpAndSettle();
 
-    expect(checkOn('gold'), findsOneWidget);
-    expect(checkOn('sage'), findsNothing);
+      expect(checkOn('gold'), findsOneWidget);
+      expect(checkOn('sage'), findsNothing);
 
-    // Active color removes the highlight.
-    await tester.tap(find.byKey(const ValueKey('bible-highlight-color-gold')));
-    await tester.pump();
-    expect(removed, ['gold']);
-    expect(applied, isEmpty);
+      // Active color removes the highlight.
+      await tester.tap(
+        find.byKey(const ValueKey('bible-highlight-color-gold')),
+      );
+      await tester.pump();
+      expect(removed, ['gold']);
+      expect(applied, isEmpty);
 
-    // Another color applies to the whole selection.
-    await tester.tap(find.byKey(const ValueKey('bible-highlight-color-rose')));
-    await tester.pump();
-    expect(applied, ['rose']);
-    expect(removed, ['gold']);
-    expect(tester.takeException(), isNull);
-  });
+      // Another color applies to the whole selection.
+      await tester.tap(
+        find.byKey(const ValueKey('bible-highlight-color-rose')),
+      );
+      await tester.pump();
+      expect(applied, ['rose']);
+      expect(removed, ['gold']);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('mixed highlight colors show no active check', (tester) async {
     await tester.pumpWidget(
@@ -249,18 +255,9 @@ void main() {
       'rose',
       'lavender',
     ]);
-    expect(
-      lightTint,
-      VerseHighlightPalette.gold.base.withValues(alpha: 0.35),
-    );
-    expect(
-      darkTint,
-      VerseHighlightPalette.gold.base.withValues(alpha: 0.30),
-    );
+    expect(lightTint, VerseHighlightPalette.gold.base.withValues(alpha: 0.35));
+    expect(darkTint, VerseHighlightPalette.gold.base.withValues(alpha: 0.30));
     expect(noneTint, Colors.transparent);
-    expect(
-      VerseHighlightPalette.byKey('unknown'),
-      isNull,
-    );
+    expect(VerseHighlightPalette.byKey('unknown'), isNull);
   });
 }

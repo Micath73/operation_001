@@ -6,7 +6,8 @@ class PrayerLibrary {
   // 1. EVERYDAY ESSENTIALS
   static const List<NovenaCombo> everydayEssentials = [
     NovenaCombo(
-      text: 'Basic Prayers (Sign of the Cross, Our Father, Hail Mary, Glory Be)',
+      text:
+          'Basic Prayers (Sign of the Cross, Our Father, Hail Mary, Glory Be)',
       imagePath: 'assets/sunrise.jpeg', // Replace with your asset
       category: 'Everyday Essentials',
       intentions: ['Everyday Essentials'],

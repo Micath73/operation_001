@@ -163,7 +163,8 @@ class LessonNavigator {
     final asset = resolved.jsonAsset?.trim() ?? '';
     return asset.isNotEmpty &&
         allKnownLessons.any(
-          (item) => (item.jsonAsset?.trim().toLowerCase() ?? '') ==
+          (item) =>
+              (item.jsonAsset?.trim().toLowerCase() ?? '') ==
               asset.toLowerCase(),
         );
   }
@@ -217,7 +218,8 @@ class LessonNavigator {
       if (targetTitleLower.isNotEmpty) {
         for (final candidate in known) {
           final candidateTitle = candidate.text.trim().toLowerCase();
-          final candidateTitleAm = candidate.titleAm?.trim().toLowerCase() ?? '';
+          final candidateTitleAm =
+              candidate.titleAm?.trim().toLowerCase() ?? '';
           if (candidateTitle == targetTitleLower ||
               (candidateTitleAm.isNotEmpty &&
                   candidateTitleAm == targetTitleLower)) {
@@ -268,7 +270,8 @@ class LessonNavigator {
 
         for (final candidate in known) {
           final candidateTitle = candidate.text.trim().toLowerCase();
-          final candidateTitleAm = candidate.titleAm?.trim().toLowerCase() ?? '';
+          final candidateTitleAm =
+              candidate.titleAm?.trim().toLowerCase() ?? '';
           if (candidateTitle == queryLower ||
               (candidateTitleAm.isNotEmpty && candidateTitleAm == queryLower)) {
             return candidate;

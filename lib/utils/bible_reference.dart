@@ -12,9 +12,11 @@ class BibleReference {
     this.translation,
   });
 
-  int? get verseStart => verses.isEmpty ? null : verses.reduce((a, b) => a < b ? a : b);
+  int? get verseStart =>
+      verses.isEmpty ? null : verses.reduce((a, b) => a < b ? a : b);
 
-  int? get verseEnd => verses.isEmpty ? null : verses.reduce((a, b) => a > b ? a : b);
+  int? get verseEnd =>
+      verses.isEmpty ? null : verses.reduce((a, b) => a > b ? a : b);
 }
 
 final RegExp _referencePattern = RegExp(
@@ -94,8 +96,7 @@ String cleanSavedVerseText(String text, String reference) {
   }
   return cleaned
       .map(
-        (line) =>
-            line.replaceFirstMapped(numberedPattern, (m) => '${m[1]}  '),
+        (line) => line.replaceFirstMapped(numberedPattern, (m) => '${m[1]}  '),
       )
       .join('\n')
       .trim();

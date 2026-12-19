@@ -51,10 +51,10 @@ class _DivineMercyChapletState extends State<DivineMercyChaplet> {
   }
 
   Widget _buildScaffold(
-      BuildContext context,
-      ThemeData theme,
-      AppLocalizations l10n,
-      ) {
+    BuildContext context,
+    ThemeData theme,
+    AppLocalizations l10n,
+  ) {
     return Scaffold(
       backgroundColor: Colors.black, // Hardcoded dark base
       extendBodyBehindAppBar: true,
@@ -86,9 +86,7 @@ class _DivineMercyChapletState extends State<DivineMercyChaplet> {
             child: ClipRect(
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 15.0, sigmaY: 15.0),
-                child: Container(
-                  color: Colors.black.withValues(alpha: 0.55),
-                ),
+                child: Container(color: Colors.black.withValues(alpha: 0.55)),
               ),
             ),
           ),
@@ -142,7 +140,7 @@ class _DivineMercyChapletState extends State<DivineMercyChaplet> {
                                 Expanded(
                                   child: Column(
                                     crossAxisAlignment:
-                                    CrossAxisAlignment.start,
+                                        CrossAxisAlignment.start,
                                     mainAxisAlignment: MainAxisAlignment.center,
                                     children: [
                                       Row(
@@ -171,7 +169,7 @@ class _DivineMercyChapletState extends State<DivineMercyChaplet> {
                                                   ? Icons.pause_circle_filled
                                                   : Icons.play_circle_fill,
                                               color:
-                                              theme.colorScheme.secondary,
+                                                  theme.colorScheme.secondary,
                                               size: 32,
                                             ),
                                           ),
@@ -191,24 +189,22 @@ class _DivineMercyChapletState extends State<DivineMercyChaplet> {
                                           ),
                                           Expanded(
                                             child: SliderTheme(
-                                              data: SliderTheme.of(
-                                                context,
-                                              ).copyWith(
+                                              data: SliderTheme.of(context).copyWith(
                                                 trackHeight: 3,
                                                 activeTrackColor:
-                                                theme.colorScheme.secondary,
+                                                    theme.colorScheme.secondary,
                                                 inactiveTrackColor: Colors.white
                                                     .withValues(alpha: 0.2),
                                                 thumbColor:
-                                                theme.colorScheme.secondary,
+                                                    theme.colorScheme.secondary,
                                                 thumbShape:
-                                                const RoundSliderThumbShape(
-                                                  enabledThumbRadius: 6,
-                                                ),
+                                                    const RoundSliderThumbShape(
+                                                      enabledThumbRadius: 6,
+                                                    ),
                                                 overlayShape:
-                                                const RoundSliderOverlayShape(
-                                                  overlayRadius: 14,
-                                                ),
+                                                    const RoundSliderOverlayShape(
+                                                      overlayRadius: 14,
+                                                    ),
                                               ),
                                               child: Slider(
                                                 value: _currentPosition,
@@ -295,12 +291,20 @@ class _DivineMercyChapletState extends State<DivineMercyChaplet> {
                           onPressed: () {
                             Navigator.of(context).pushReplacement(
                               PageRouteBuilder(
-                                transitionDuration: const Duration(milliseconds: 650),
-                                reverseTransitionDuration: const Duration(milliseconds: 400),
-                                pageBuilder: (context, animation, secondaryAnimation) =>
-                                    PrayerCompletionScreen(
+                                transitionDuration: const Duration(
+                                  milliseconds: 650,
+                                ),
+                                reverseTransitionDuration: const Duration(
+                                  milliseconds: 400,
+                                ),
+                                pageBuilder:
+                                    (
+                                      context,
+                                      animation,
+                                      secondaryAnimation,
+                                    ) => PrayerCompletionScreen(
                                       isAmharic:
-                                      LanguageController.instance.isAmharic,
+                                          LanguageController.instance.isAmharic,
                                       detailValue: l10n.chapletTitle,
                                       // Updated to match PrayerType.chaplet.dbValue
                                       prayerType: 'chaplet',
@@ -315,30 +319,37 @@ class _DivineMercyChapletState extends State<DivineMercyChaplet> {
                                       subtitleAm: l10n.chapletCompletedSubtitle,
                                       bgImagePath: 'assets/img_3.png',
                                     ),
-                                transitionsBuilder: (context, animation, secondaryAnimation, child) {
-                                  final fadeAnimation = CurvedAnimation(
-                                    parent: animation,
-                                    curve: Curves.easeOutCubic,
-                                  );
+                                transitionsBuilder:
+                                    (
+                                      context,
+                                      animation,
+                                      secondaryAnimation,
+                                      child,
+                                    ) {
+                                      final fadeAnimation = CurvedAnimation(
+                                        parent: animation,
+                                        curve: Curves.easeOutCubic,
+                                      );
 
-                                  final scaleAnimation = Tween<double>(
-                                    begin: 0.95,
-                                    end: 1.0,
-                                  ).animate(
-                                    CurvedAnimation(
-                                      parent: animation,
-                                      curve: Curves.easeOutCubic,
-                                    ),
-                                  );
+                                      final scaleAnimation =
+                                          Tween<double>(
+                                            begin: 0.95,
+                                            end: 1.0,
+                                          ).animate(
+                                            CurvedAnimation(
+                                              parent: animation,
+                                              curve: Curves.easeOutCubic,
+                                            ),
+                                          );
 
-                                  return FadeTransition(
-                                    opacity: fadeAnimation,
-                                    child: ScaleTransition(
-                                      scale: scaleAnimation,
-                                      child: child,
-                                    ),
-                                  );
-                                },
+                                      return FadeTransition(
+                                        opacity: fadeAnimation,
+                                        child: ScaleTransition(
+                                          scale: scaleAnimation,
+                                          child: child,
+                                        ),
+                                      );
+                                    },
                               ),
                             );
                           },
@@ -455,8 +466,7 @@ class GradientBorderPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     final Rect rect = Offset.zero & size;
     final RRect rrect = RRect.fromRectAndRadius(rect, Radius.circular(radius));
-    final Paint paint =
-    Paint()
+    final Paint paint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth
       ..shader = gradient.createShader(rect);

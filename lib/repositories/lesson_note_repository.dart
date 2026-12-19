@@ -53,17 +53,19 @@ class LessonNoteRepository extends ChangeNotifier {
     required int chapter,
     int? verse,
   }) {
-    return _notes.where((note) {
-      if (!note.isBible) return false;
-      if (note.bibleBookId != bookId) return false;
-      if (note.bibleChapter != chapter) return false;
-      if (verse == null) return true;
-      final start = note.verseStart;
-      final end = note.verseEnd ?? start;
-      if (start == null) return true;
-      final upper = end ?? start;
-      return start <= verse && upper >= verse;
-    }).toList(growable: false);
+    return _notes
+        .where((note) {
+          if (!note.isBible) return false;
+          if (note.bibleBookId != bookId) return false;
+          if (note.bibleChapter != chapter) return false;
+          if (verse == null) return true;
+          final start = note.verseStart;
+          final end = note.verseEnd ?? start;
+          if (start == null) return true;
+          final upper = end ?? start;
+          return start <= verse && upper >= verse;
+        })
+        .toList(growable: false);
   }
 
   /// The most recent whole-lesson note for [lessonId], if one exists.

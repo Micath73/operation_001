@@ -22,27 +22,22 @@ void main() {
     LessonNoteRepository.instance.debugSeed(const []);
   });
 
-  test(
-    'LessonNavigator resolves Trinity lesson by asset path and bare id',
-    () {
-      const lessonAsset =
-          'assets/json/lessons/trinity_one_god_three_persons.json';
+  test('LessonNavigator resolves Trinity lesson by asset path and bare id', () {
+    const lessonAsset =
+        'assets/json/lessons/trinity_one_god_three_persons.json';
 
-      final byAsset = LessonNavigator.resolveLesson(lessonAsset);
-      expect(byAsset.imagePath, 'assets/Catechism/ethio_holy.jpg');
-      expect(byAsset.titleAm, isNotNull);
-      expect(byAsset.titleAm, isNotEmpty);
-      expect(byAsset.category, 'Catechism');
-      expect(byAsset.jsonAsset, lessonAsset);
+    final byAsset = LessonNavigator.resolveLesson(lessonAsset);
+    expect(byAsset.imagePath, 'assets/Catechism/ethio_holy.jpg');
+    expect(byAsset.titleAm, isNotNull);
+    expect(byAsset.titleAm, isNotEmpty);
+    expect(byAsset.category, 'Catechism');
+    expect(byAsset.jsonAsset, lessonAsset);
 
-      final byId = LessonNavigator.resolveLesson(
-        'trinity_one_god_three_persons',
-      );
-      expect(byId.imagePath, 'assets/Catechism/ethio_holy.jpg');
-      expect(byId.jsonAsset, lessonAsset);
-      expect(byId.text, byAsset.text);
-    },
-  );
+    final byId = LessonNavigator.resolveLesson('trinity_one_god_three_persons');
+    expect(byId.imagePath, 'assets/Catechism/ethio_holy.jpg');
+    expect(byId.jsonAsset, lessonAsset);
+    expect(byId.text, byAsset.text);
+  });
 
   test('LessonNavigator enriches partial NovenaCombo and Eucharist lesson', () {
     const partial = NovenaCombo(
@@ -133,11 +128,7 @@ void main() {
                     context,
                     // No JSON asset: the lesson cannot be resolved or loaded,
                     // so the fallback header must render.
-                    const NovenaCombo(
-                      text: '',
-                      imagePath: '',
-                      category: '',
-                    ),
+                    const NovenaCombo(text: '', imagePath: '', category: ''),
                     fallbackTitle: 'Test Unresolved Lesson',
                   ),
                   child: const Text('Open'),

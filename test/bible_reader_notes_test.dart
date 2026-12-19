@@ -108,10 +108,7 @@ const _context = BibleNoteContext(
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  Widget host(
-    LessonNoteRepository repository, {
-    VoidCallback? onViewNotes,
-  }) {
+  Widget host(LessonNoteRepository repository, {VoidCallback? onViewNotes}) {
     return MaterialApp(
       locale: const Locale('en'),
       supportedLocales: AppLocalizations.supportedLocales,

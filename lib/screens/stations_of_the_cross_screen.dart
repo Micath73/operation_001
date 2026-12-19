@@ -44,9 +44,8 @@ class _StationsOfTheCrossScreenState extends State<StationsOfTheCrossScreen> {
   bool get _isFirst => _groupIndex == 0;
   bool get _isLast => _groupIndex == _groups.length - 1;
 
-  bool get _hasAlternatives => _current.lines.any(
-        (l) => l.alternativeGroup != null,
-      );
+  bool get _hasAlternatives =>
+      _current.lines.any((l) => l.alternativeGroup != null);
 
   /// Lines to display — strips out the alternative not currently selected
   List<StationLine> get _visibleLines {
@@ -141,7 +140,9 @@ class _StationsOfTheCrossScreenState extends State<StationsOfTheCrossScreen> {
                     _buildGroupHeader(cs, isAmharic),
                     if (_hasAlternatives) _buildAltToggle(cs, isAmharic),
                     const SizedBox(height: 8),
-                    ..._visibleLines.map((line) => _buildLine(line, cs, isAmharic)),
+                    ..._visibleLines.map(
+                      (line) => _buildLine(line, cs, isAmharic),
+                    ),
                   ],
                 ),
               ),
@@ -270,23 +271,19 @@ class _StationsOfTheCrossScreenState extends State<StationsOfTheCrossScreen> {
             children: [
               // Badge with Roman numeral & Cross icon
               Container(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: cs.primary.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(20),
-                  border: Border.all(
-                    color: cs.primary.withValues(alpha: 0.25),
-                  ),
+                  border: Border.all(color: cs.primary.withValues(alpha: 0.25)),
                 ),
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Icon(
-                      Icons.church_rounded,
-                      size: 15,
-                      color: cs.primary,
-                    ),
+                    Icon(Icons.church_rounded, size: 15, color: cs.primary),
                     const SizedBox(width: 6),
                     Text(
                       roman,
@@ -341,7 +338,7 @@ class _StationsOfTheCrossScreenState extends State<StationsOfTheCrossScreen> {
       'XI',
       'XII',
       'XIII',
-      'XIV'
+      'XIV',
     ];
     if (n >= 1 && n <= numerals.length) return numerals[n - 1];
     return '$n';
@@ -357,18 +354,14 @@ class _StationsOfTheCrossScreenState extends State<StationsOfTheCrossScreen> {
       decoration: BoxDecoration(
         color: cs.primaryContainer.withValues(alpha: 0.35),
         borderRadius: BorderRadius.circular(14),
-        border: Border.all(
-          color: cs.primary.withValues(alpha: 0.2),
-        ),
+        border: Border.all(color: cs.primary.withValues(alpha: 0.2)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (isStation)
             Text(
-              isAmharic
-                  ? '${g.number}ኛ ማረፊያ'
-                  : 'Station ${g.number} of 14',
+              isAmharic ? '${g.number}ኛ ማረፊያ' : 'Station ${g.number} of 14',
               style: GoogleFonts.notoSans(
                 fontSize: 11,
                 fontWeight: FontWeight.w600,
@@ -453,8 +446,8 @@ class _StationsOfTheCrossScreenState extends State<StationsOfTheCrossScreen> {
                 color: line.role == 'PE'
                     ? cs.primary
                     : line.role == 'ALL'
-                        ? cs.tertiary
-                        : cs.onSurface,
+                    ? cs.tertiary
+                    : cs.onSurface,
                 height: 1.65,
               ),
             ),
@@ -468,7 +461,9 @@ class _StationsOfTheCrossScreenState extends State<StationsOfTheCrossScreen> {
     return Container(
       decoration: BoxDecoration(
         color: cs.surface,
-        border: Border(top: BorderSide(color: cs.outline.withValues(alpha: 0.3))),
+        border: Border(
+          top: BorderSide(color: cs.outline.withValues(alpha: 0.3)),
+        ),
         boxShadow: [
           BoxShadow(
             blurRadius: 12,
@@ -498,7 +493,10 @@ class _StationsOfTheCrossScreenState extends State<StationsOfTheCrossScreen> {
               const SizedBox(width: 8),
               // Station count pill
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 8,
+                ),
                 decoration: BoxDecoration(
                   color: cs.primaryContainer.withValues(alpha: 0.5),
                   borderRadius: BorderRadius.circular(20),
@@ -528,7 +526,10 @@ class _StationsOfTheCrossScreenState extends State<StationsOfTheCrossScreen> {
                       )
                     : ElevatedButton.icon(
                         onPressed: _next,
-                        icon: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
+                        icon: const Icon(
+                          Icons.arrow_forward_ios_rounded,
+                          size: 16,
+                        ),
                         label: Text(isAmharic ? 'ቀጣይ' : 'Next'),
                         style: ElevatedButton.styleFrom(
                           backgroundColor: cs.primary,
@@ -595,7 +596,9 @@ class _StationsOfTheCrossScreenState extends State<StationsOfTheCrossScreen> {
                     final isCurrent = i == _groupIndex;
                     return ListTile(
                       selected: isCurrent,
-                      selectedTileColor: cs.primaryContainer.withValues(alpha: 0.3),
+                      selectedTileColor: cs.primaryContainer.withValues(
+                        alpha: 0.3,
+                      ),
                       leading: CircleAvatar(
                         radius: 16,
                         backgroundColor: isCurrent
@@ -605,12 +608,13 @@ class _StationsOfTheCrossScreenState extends State<StationsOfTheCrossScreen> {
                           g.type == 'station'
                               ? '${g.number}'
                               : g.type == 'opening'
-                                  ? '✦'
-                                  : '✝',
+                              ? '✦'
+                              : '✝',
                           style: TextStyle(
                             fontSize: 12,
-                            color:
-                                isCurrent ? cs.onPrimary : cs.onSurfaceVariant,
+                            color: isCurrent
+                                ? cs.onPrimary
+                                : cs.onSurfaceVariant,
                             fontWeight: FontWeight.w700,
                           ),
                         ),
@@ -619,8 +623,9 @@ class _StationsOfTheCrossScreenState extends State<StationsOfTheCrossScreen> {
                         isAmharic ? g.titleAm : g.titleEn,
                         style: GoogleFonts.notoSerif(
                           fontSize: 14,
-                          fontWeight:
-                              isCurrent ? FontWeight.w700 : FontWeight.w400,
+                          fontWeight: isCurrent
+                              ? FontWeight.w700
+                              : FontWeight.w400,
                           color: isCurrent ? cs.primary : cs.onSurface,
                         ),
                       ),
@@ -687,21 +692,19 @@ class _HymnCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: cs.secondaryContainer.withValues(alpha: 0.3),
         borderRadius: BorderRadius.circular(12),
-        border: Border.all(
-          color: cs.secondary.withValues(alpha: 0.25),
-        ),
+        border: Border.all(color: cs.secondary.withValues(alpha: 0.25)),
         boxShadow: [
-          BoxShadow(
-            blurRadius: 6,
-            color: cs.secondary.withValues(alpha: 0.08),
-          ),
+          BoxShadow(blurRadius: 6, color: cs.secondary.withValues(alpha: 0.08)),
         ],
       ),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(Icons.music_note_rounded,
-              size: 16, color: cs.secondary.withValues(alpha: 0.7)),
+          Icon(
+            Icons.music_note_rounded,
+            size: 16,
+            color: cs.secondary.withValues(alpha: 0.7),
+          ),
           const SizedBox(width: 10),
           Expanded(
             child: Text(

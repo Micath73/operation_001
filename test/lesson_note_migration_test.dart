@@ -73,35 +73,37 @@ void main() {
     await old.close();
   }
 
-  test('v7 rows migrate to v8 intact, with null titles and lesson source',
-      () async {
-    await createV7DatabaseWithOldRows();
+  test(
+    'v7 rows migrate to v8 intact, with null titles and lesson source',
+    () async {
+      await createV7DatabaseWithOldRows();
 
-    final rows = await DatabaseHelper.instance.getLessonNotes();
-    expect(rows, hasLength(2));
+      final rows = await DatabaseHelper.instance.getLessonNotes();
+      expect(rows, hasLength(2));
 
-    final trinity = rows.firstWhere(
-      (row) => row['lesson_id'] == 'assets/json/lessons/trinity.json',
-    );
-    expect(trinity['lesson_title'], 'The Trinity');
-    expect(trinity['lesson_title_am'], 'ቅድስት ሥላሴ');
-    expect(trinity['block_index'], 3);
-    expect(trinity['quoted_text'], 'In the beginning');
-    expect(trinity['body'], 'Old reflection');
-    expect(trinity['created_at'], '2025-01-01T00:00:00.000');
-    // New columns default safely for pre-v8 rows.
-    expect(trinity['title'], isNull);
-    expect(trinity['source_type'], 'lesson');
-    expect(trinity['bible_book_id'], isNull);
-    expect(trinity['bible_chapter'], isNull);
-    expect(trinity['reference_label'], isNull);
+      final trinity = rows.firstWhere(
+        (row) => row['lesson_id'] == 'assets/json/lessons/trinity.json',
+      );
+      expect(trinity['lesson_title'], 'The Trinity');
+      expect(trinity['lesson_title_am'], 'ቅድስት ሥላሴ');
+      expect(trinity['block_index'], 3);
+      expect(trinity['quoted_text'], 'In the beginning');
+      expect(trinity['body'], 'Old reflection');
+      expect(trinity['created_at'], '2025-01-01T00:00:00.000');
+      // New columns default safely for pre-v8 rows.
+      expect(trinity['title'], isNull);
+      expect(trinity['source_type'], 'lesson');
+      expect(trinity['bible_book_id'], isNull);
+      expect(trinity['bible_chapter'], isNull);
+      expect(trinity['reference_label'], isNull);
 
-    final byLesson = await DatabaseHelper.instance.getLessonNotesByLesson(
-      'assets/json/lessons/trinity.json',
-    );
-    expect(byLesson, hasLength(1));
-    expect(byLesson.single['body'], 'Old reflection');
-  });
+      final byLesson = await DatabaseHelper.instance.getLessonNotesByLesson(
+        'assets/json/lessons/trinity.json',
+      );
+      expect(byLesson, hasLength(1));
+      expect(byLesson.single['body'], 'Old reflection');
+    },
+  );
 
   test('v8 supports Bible notes and reruns without duplicating rows', () async {
     await createV7DatabaseWithOldRows();

@@ -168,9 +168,7 @@ class _AngelusScreenState extends State<AngelusScreen> {
                               backgroundColor: theme.colorScheme.primary,
                               foregroundColor: theme.colorScheme.onPrimary,
                               elevation: 6,
-                              padding: const EdgeInsets.symmetric(
-                                vertical: 14,
-                              ),
+                              padding: const EdgeInsets.symmetric(vertical: 14),
                               shape: RoundedRectangleBorder(
                                 borderRadius: BorderRadius.circular(30),
                               ),
@@ -185,25 +183,27 @@ class _AngelusScreenState extends State<AngelusScreen> {
                                   reverseTransitionDuration: const Duration(
                                     milliseconds: 400,
                                   ),
-                                  pageBuilder: (
-                                      context,
-                                      animation,
-                                      secondaryAnimation,
+                                  pageBuilder:
+                                      (
+                                        context,
+                                        animation,
+                                        secondaryAnimation,
                                       ) => const AngelusPrayerSession(),
-                                  transitionsBuilder: (
-                                      context,
-                                      animation,
-                                      secondaryAnimation,
-                                      child,
+                                  transitionsBuilder:
+                                      (
+                                        context,
+                                        animation,
+                                        secondaryAnimation,
+                                        child,
                                       ) {
-                                    return FadeTransition(
-                                      opacity: CurvedAnimation(
-                                        parent: animation,
-                                        curve: Curves.easeInOut,
-                                      ),
-                                      child: child,
-                                    );
-                                  },
+                                        return FadeTransition(
+                                          opacity: CurvedAnimation(
+                                            parent: animation,
+                                            curve: Curves.easeInOut,
+                                          ),
+                                          child: child,
+                                        );
+                                      },
                                 ),
                               );
                             },

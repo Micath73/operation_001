@@ -9,10 +9,7 @@ import 'package:operation_001/theme.dart';
 class DoctorsOfChurchSheet extends StatelessWidget {
   final VoidCallback? onOpenSaintsHub;
 
-  const DoctorsOfChurchSheet({
-    super.key,
-    this.onOpenSaintsHub,
-  });
+  const DoctorsOfChurchSheet({super.key, this.onOpenSaintsHub});
 
   static void show(BuildContext context, {VoidCallback? onOpenSaintsHub}) {
     showModalBottomSheet(
@@ -23,7 +20,8 @@ class DoctorsOfChurchSheet extends StatelessWidget {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      builder: (context) => DoctorsOfChurchSheet(onOpenSaintsHub: onOpenSaintsHub),
+      builder: (context) =>
+          DoctorsOfChurchSheet(onOpenSaintsHub: onOpenSaintsHub),
     );
   }
 
@@ -34,7 +32,7 @@ class DoctorsOfChurchSheet extends StatelessWidget {
       title: 'Doctor of Grace',
       dates: '354 – 430 AD',
       description:
-      'One of the most significant theologians in Church history. Author of Confessions and The City of God, defining Christian doctrines on grace, original sin, and the Church.',
+          'One of the most significant theologians in Church history. Author of Confessions and The City of God, defining Christian doctrines on grace, original sin, and the Church.',
       lesson: NovenaCombo(
         text: 'St. Augustine of Hippo',
         imagePath: 'assets/saints/st_augustine.jpg',
@@ -49,7 +47,7 @@ class DoctorsOfChurchSheet extends StatelessWidget {
       title: 'The Honey-Tongued Preacher',
       dates: '340 – 397 AD',
       description:
-      'Bishop of Milan who stood firm against imperial overreach, transformed Western liturgical music, and whose eloquent preaching brought St. Augustine to the faith.',
+          'Bishop of Milan who stood firm against imperial overreach, transformed Western liturgical music, and whose eloquent preaching brought St. Augustine to the faith.',
       lesson: NovenaCombo(
         text: 'St. Ambrose of Milan',
         imagePath: 'assets/saints/placeholder.jpg',
@@ -64,7 +62,7 @@ class DoctorsOfChurchSheet extends StatelessWidget {
       title: 'Doctor of Sacred Scripture',
       dates: '347 – 420 AD',
       description:
-      'Scholarly hermit who spent decades in Bethlehem translating the Bible from Hebrew and Greek into Latin (The Vulgate). Famously noted: "Ignorance of Scripture is ignorance of Christ."',
+          'Scholarly hermit who spent decades in Bethlehem translating the Bible from Hebrew and Greek into Latin (The Vulgate). Famously noted: "Ignorance of Scripture is ignorance of Christ."',
       lesson: NovenaCombo(
         text: 'St. Jerome',
         imagePath: 'assets/saints/st_jerome.jpg',
@@ -79,7 +77,7 @@ class DoctorsOfChurchSheet extends StatelessWidget {
       title: 'The Father of Christian Worship',
       dates: '540 – 604 AD',
       description:
-      'Pope who reformed Church administration, codified liturgical worship, revitalized missionary work across Europe, and standardized Gregorian Chant.',
+          'Pope who reformed Church administration, codified liturgical worship, revitalized missionary work across Europe, and standardized Gregorian Chant.',
       lesson: NovenaCombo(
         text: 'St. Gregory the Great',
         imagePath: 'assets/saints/placeholder.jpg',
@@ -206,9 +204,13 @@ class DoctorsOfChurchSheet extends StatelessWidget {
                           style: ElevatedButton.styleFrom(
                             elevation: 0,
                             padding: const EdgeInsets.symmetric(
-                                horizontal: 14, vertical: 8),
+                              horizontal: 14,
+                              vertical: 8,
+                            ),
                             textStyle: const TextStyle(
-                                fontSize: 13, fontWeight: FontWeight.w600),
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                       ),

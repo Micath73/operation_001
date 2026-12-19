@@ -12,10 +12,10 @@ class LiturgicalSeasonSheet extends StatelessWidget {
   });
 
   static void show(
-      BuildContext context, {
-        required VoidCallback onOpenLentLesson,
-        required VoidCallback onOpenActOfContrition,
-      }) {
+    BuildContext context, {
+    required VoidCallback onOpenLentLesson,
+    required VoidCallback onOpenActOfContrition,
+  }) {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -57,7 +57,9 @@ class LiturgicalSeasonSheet extends StatelessWidget {
                 width: 40,
                 height: 4,
                 decoration: BoxDecoration(
-                  color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.35),
+                  color: theme.colorScheme.onSurfaceVariant.withValues(
+                    alpha: 0.35,
+                  ),
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -115,19 +117,22 @@ class LiturgicalSeasonSheet extends StatelessWidget {
               context,
               icon: Icons.volunteer_activism_rounded,
               title: '1. Prayer',
-              description: 'Deepening our personal relationship with Christ through silent meditation and Scripture.',
+              description:
+                  'Deepening our personal relationship with Christ through silent meditation and Scripture.',
             ),
             _buildPillarTile(
               context,
               icon: Icons.restaurant_rounded,
               title: '2. Fasting',
-              description: 'Denying earthly cravings on Ash Wednesday and Good Friday to hunger more for God.',
+              description:
+                  'Denying earthly cravings on Ash Wednesday and Good Friday to hunger more for God.',
             ),
             _buildPillarTile(
               context,
               icon: Icons.handshake_rounded,
               title: '3. Almsgiving',
-              description: 'Sharing our material resources and time with the poor and vulnerable.',
+              description:
+                  'Sharing our material resources and time with the poor and vulnerable.',
             ),
 
             const SizedBox(height: 24),
@@ -159,7 +164,9 @@ class LiturgicalSeasonSheet extends StatelessWidget {
                   'Lent: Conversion & Fasting',
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
-                subtitle: const Text('Read the complete theological lesson on the Lenten season.'),
+                subtitle: const Text(
+                  'Read the complete theological lesson on the Lenten season.',
+                ),
                 trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
                 onTap: onOpenLentLesson,
               ),
@@ -169,7 +176,9 @@ class LiturgicalSeasonSheet extends StatelessWidget {
             // BUTTON 2: ACT OF CONTRITION (SWITCHES TO DAILY PRAYERS TAB)
             Card(
               elevation: 0,
-              color: theme.colorScheme.secondaryContainer.withValues(alpha: 0.5),
+              color: theme.colorScheme.secondaryContainer.withValues(
+                alpha: 0.5,
+              ),
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
                 side: BorderSide(
@@ -185,7 +194,9 @@ class LiturgicalSeasonSheet extends StatelessWidget {
                   'Pray the Act of Contrition',
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
-                subtitle: const Text('Go to Daily Prayers to view the Act of Contrition.'),
+                subtitle: const Text(
+                  'Go to Daily Prayers to view the Act of Contrition.',
+                ),
                 trailing: const Icon(Icons.arrow_forward_ios_rounded, size: 16),
                 onTap: onOpenActOfContrition,
               ),
@@ -198,11 +209,11 @@ class LiturgicalSeasonSheet extends StatelessWidget {
   }
 
   Widget _buildPillarTile(
-      BuildContext context, {
-        required IconData icon,
-        required String title,
-        required String description,
-      }) {
+    BuildContext context, {
+    required IconData icon,
+    required String title,
+    required String description,
+  }) {
     final theme = Theme.of(context);
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),

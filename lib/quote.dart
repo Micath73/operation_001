@@ -4,20 +4,17 @@ class Quote {
   final String? textAm;
   final String? authorAm;
 
-  Quote({
-    required this.text,
-    required this.author,
-    this.textAm,
-    this.authorAm,
-  });
+  Quote({required this.text, required this.author, this.textAm, this.authorAm});
 
   factory Quote.fromMap(Map<String, dynamic> map) {
     return Quote(
-      text: _stringValue(map['text']) ??
+      text:
+          _stringValue(map['text']) ??
           _stringValue(map['quote']) ??
           _stringValue(map['content']) ??
           'Be not afraid, for I am with you always.',
-      author: _stringValue(map['author']) ??
+      author:
+          _stringValue(map['author']) ??
           _stringValue(map['verse']) ??
           _stringValue(map['reference']) ??
           'Isaiah 41:10',

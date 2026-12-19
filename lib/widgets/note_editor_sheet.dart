@@ -110,7 +110,9 @@ class _NoteEditorSheetState extends State<_NoteEditorSheet> {
     _lastSavedBody = widget.existing?.body.trim() ?? '';
     _lastSavedTitle = widget.existing?.title?.trim() ?? '';
     _controller = TextEditingController(text: widget.existing?.body ?? '');
-    _titleController = TextEditingController(text: widget.existing?.title ?? '');
+    _titleController = TextEditingController(
+      text: widget.existing?.title ?? '',
+    );
     _controller.addListener(_onTextChanged);
     _titleController.addListener(_onTextChanged);
   }
@@ -181,7 +183,8 @@ class _NoteEditorSheetState extends State<_NoteEditorSheet> {
               title: title,
               body: text,
             );
-            _note = updated ??
+            _note =
+                updated ??
                 existing.copyWith(
                   title: title.isEmpty ? null : title,
                   clearTitle: title.isEmpty,
@@ -502,7 +505,8 @@ class _NoteEditorSheetState extends State<_NoteEditorSheet> {
                     final text = _controller.text.trim();
                     final title = _titleController.text.trim();
                     final hasContent = text.isNotEmpty || title.isNotEmpty;
-                    final pending = hasContent &&
+                    final pending =
+                        hasContent &&
                         (text != _lastSavedBody || title != _lastSavedTitle);
                     final status = _saving || pending
                         ? l10n.noteSaving

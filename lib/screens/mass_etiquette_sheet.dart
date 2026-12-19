@@ -4,10 +4,7 @@ import 'package:operation_001/theme.dart';
 class MassEtiquetteSheet extends StatelessWidget {
   final VoidCallback? onGoToOrderOfMass;
 
-  const MassEtiquetteSheet({
-    super.key,
-    this.onGoToOrderOfMass,
-  });
+  const MassEtiquetteSheet({super.key, this.onGoToOrderOfMass});
 
   static void show(BuildContext context, {VoidCallback? onGoToOrderOfMass}) {
     showModalBottomSheet(
@@ -18,9 +15,8 @@ class MassEtiquetteSheet extends StatelessWidget {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
-      builder: (context) => MassEtiquetteSheet(
-        onGoToOrderOfMass: onGoToOrderOfMass,
-      ),
+      builder: (context) =>
+          MassEtiquetteSheet(onGoToOrderOfMass: onGoToOrderOfMass),
     );
   }
 
@@ -34,19 +30,22 @@ class MassEtiquetteSheet extends StatelessWidget {
         'action': 'Stand',
         'icon': Icons.accessibility_new_rounded,
         'when': 'Gospel, Creed, Opening & Closing Prayers',
-        'meaning': 'Active readiness, praise, and honor for Christ speaking in the Gospel.',
+        'meaning':
+            'Active readiness, praise, and honor for Christ speaking in the Gospel.',
       },
       {
         'action': 'Sit',
         'icon': Icons.airline_seat_recline_normal_rounded,
         'when': 'Old/New Testament Readings, Homily, Offertory',
-        'meaning': 'Receptive posture for listening, reflection, and spiritual instruction.',
+        'meaning':
+            'Receptive posture for listening, reflection, and spiritual instruction.',
       },
       {
         'action': 'Kneel',
         'icon': Icons.airline_seat_legroom_reduced_rounded,
         'when': 'Eucharistic Prayer (Consecration) & Post-Communion',
-        'meaning': 'Adoration, humility, and reverence before the Holy Eucharist.',
+        'meaning':
+            'Adoration, humility, and reverence before the Holy Eucharist.',
       },
     ];
 
@@ -143,9 +142,14 @@ class MassEtiquetteSheet extends StatelessWidget {
                           children: [
                             CircleAvatar(
                               radius: 20,
-                              backgroundColor:
-                                  primaryColor.withValues(alpha: 0.15),
-                              child: Icon(item['icon'] as IconData, size: 20, color: primaryColor),
+                              backgroundColor: primaryColor.withValues(
+                                alpha: 0.15,
+                              ),
+                              child: Icon(
+                                item['icon'] as IconData,
+                                size: 20,
+                                color: primaryColor,
+                              ),
                             ),
                             const SizedBox(width: 14),
                             Expanded(
@@ -154,10 +158,11 @@ class MassEtiquetteSheet extends StatelessWidget {
                                 children: [
                                   Text(
                                     item['action'] as String,
-                                    style: theme.textTheme.titleMedium?.copyWith(
-                                      fontWeight: FontWeight.bold,
-                                      color: primaryColor,
-                                    ),
+                                    style: theme.textTheme.titleMedium
+                                        ?.copyWith(
+                                          fontWeight: FontWeight.bold,
+                                          color: primaryColor,
+                                        ),
                                   ),
                                   const SizedBox(height: 2),
                                   Text(
@@ -197,7 +202,10 @@ class MassEtiquetteSheet extends StatelessWidget {
                       icon: const Icon(Icons.menu_book_rounded),
                       label: const Text(
                         'View Full Order of Mass',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       onPressed: () {
                         Navigator.pop(context); // Close sheet

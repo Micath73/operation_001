@@ -36,8 +36,9 @@ class QuoteService {
   }
 
   static Future<List<Quote>> _loadQuotes() async {
-    final String response =
-        await rootBundle.loadString('assets/json/quotes.json');
+    final String response = await rootBundle.loadString(
+      'assets/json/quotes.json',
+    );
     final dynamic decoded = jsonDecode(response);
 
     if (decoded is! List) {

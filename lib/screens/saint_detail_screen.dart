@@ -7,10 +7,7 @@ import 'package:operation_001/screens/saints_directory_screen.dart';
 class SaintDetailScreen extends StatelessWidget {
   final SaintModel saint;
 
-  const SaintDetailScreen({
-    super.key,
-    required this.saint,
-  });
+  const SaintDetailScreen({super.key, required this.saint});
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +56,8 @@ class SaintDetailScreen extends StatelessWidget {
                 ),
               ),
               background: Stack(
-                fit: StackFit.expand, // <-- FIXED: Changed from Stack.expand to StackFit.expand
+                fit: StackFit
+                    .expand, // <-- FIXED: Changed from Stack.expand to StackFit.expand
                 children: [
                   Image.asset(
                     imagePath,
@@ -100,11 +98,7 @@ class SaintDetailScreen extends StatelessWidget {
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [
-                          ac.scrim(0.5),
-                          ac.scrim(0.0),
-                          ac.scrim(0.85),
-                        ],
+                        colors: [ac.scrim(0.5), ac.scrim(0.0), ac.scrim(0.85)],
                         stops: const [0.0, 0.4, 1.0],
                       ),
                     ),
@@ -177,10 +171,14 @@ class SaintDetailScreen extends StatelessWidget {
                     Container(
                       padding: const EdgeInsets.all(16),
                       decoration: BoxDecoration(
-                        color: theme.colorScheme.primaryContainer.withValues(alpha: 0.3),
+                        color: theme.colorScheme.primaryContainer.withValues(
+                          alpha: 0.3,
+                        ),
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                          color: theme.colorScheme.primary.withValues(alpha: 0.3),
+                          color: theme.colorScheme.primary.withValues(
+                            alpha: 0.3,
+                          ),
                         ),
                       ),
                       child: Row(
@@ -277,7 +275,8 @@ class SaintDetailScreen extends StatelessWidget {
                               Navigator.pushReplacement(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (context) => SaintDetailScreen(saint: otherSaint),
+                                  builder: (context) =>
+                                      SaintDetailScreen(saint: otherSaint),
                                 ),
                               );
                             },

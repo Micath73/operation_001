@@ -127,7 +127,6 @@ class DatabaseHelper {
       CREATE INDEX IF NOT EXISTS idx_prayer_logs_completed_at 
       ON prayer_logs(completed_at)
     ''');
-
   }
 
   Future<void> _createLessonNotesIndexes(Database db) async {
@@ -258,17 +257,13 @@ class DatabaseHelper {
     final now = DateTime.now().millisecondsSinceEpoch;
     final batch = db.batch();
     for (final verse in verses) {
-      batch.insert(
-        'bible_highlights',
-        {
-          'book_id': bookId,
-          'chapter': chapter,
-          'verse': verse,
-          'color_key': colorKey,
-          'updated_at': now,
-        },
-        conflictAlgorithm: ConflictAlgorithm.replace,
-      );
+      batch.insert('bible_highlights', {
+        'book_id': bookId,
+        'chapter': chapter,
+        'verse': verse,
+        'color_key': colorKey,
+        'updated_at': now,
+      }, conflictAlgorithm: ConflictAlgorithm.replace);
     }
     await batch.commit(noResult: true);
   }
@@ -370,14 +365,10 @@ class DatabaseHelper {
 
   Future<int> insertFavoriteQuote(String text, String author) async {
     final db = await instance.database;
-    return await db.insert(
-      'favorite_quotes',
-      {
-        'text': text,
-        'author': author,
-      },
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
+    return await db.insert('favorite_quotes', {
+      'text': text,
+      'author': author,
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
   Future<int> removeFavoriteQuote(String text) async {
@@ -417,16 +408,12 @@ class DatabaseHelper {
     required bool isCompleted,
   }) async {
     final db = await instance.database;
-    await db.insert(
-      'novena_progress',
-      {
-        'novena_title': novenaTitle,
-        'day_number': dayNumber,
-        'is_completed': isCompleted ? 1 : 0,
-        'completed_at': isCompleted ? DateTime.now().toIso8601String() : null,
-      },
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
+    await db.insert('novena_progress', {
+      'novena_title': novenaTitle,
+      'day_number': dayNumber,
+      'is_completed': isCompleted ? 1 : 0,
+      'completed_at': isCompleted ? DateTime.now().toIso8601String() : null,
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
 
     if (isCompleted) {
       await logPrayerCompletion(
@@ -690,8 +677,8 @@ class DatabaseHelper {
   }
 
   Future<List<Map<String, dynamic>>> getFilteredPrayerHistory(
-      String filter,
-      ) async {
+    String filter,
+  ) async {
     final db = await instance.database;
     final now = DateTime.now();
     final todayStart = DateTime(now.year, now.month, now.day);
@@ -713,8 +700,9 @@ class DatabaseHelper {
       whereClause = 'completed_at >= ?';
       whereArgs = [lastWeek];
     } else if (filter == 'last_month') {
-      final lastMonth =
-      now.subtract(const Duration(days: 30)).toIso8601String();
+      final lastMonth = now
+          .subtract(const Duration(days: 30))
+          .toIso8601String();
       whereClause = 'completed_at >= ?';
       whereArgs = [lastMonth];
     }
@@ -738,7 +726,8 @@ class DatabaseHelper {
     final rows = await getFilteredPrayerHistory('today');
     final completed = <PrayerType>{};
     for (final row in rows) {
-      final type = PrayerType.fromDbValue(row['prayer_type'] as String?) ??
+      final type =
+          PrayerType.fromDbValue(row['prayer_type'] as String?) ??
           PrayerType.fromDbValue(row['prayer_name'] as String?);
       if (type != null) completed.add(type);
     }
@@ -748,8 +737,7 @@ class DatabaseHelper {
   Future<int> resetTodaysPrayers() async {
     final db = await instance.database;
     final now = DateTime.now();
-    final startOfDay =
-    DateTime(now.year, now.month, now.day).toIso8601String();
+    final startOfDay = DateTime(now.year, now.month, now.day).toIso8601String();
     return await db.delete(
       'prayer_logs',
       where: 'completed_at >= ?',

@@ -56,7 +56,9 @@ class SaintsRepository {
       _index.addAll(monthIndex);
       _loadedMonths.add(month);
     } catch (e) {
-      debugPrint('SaintsRepository: Month file not found or failed to parse: $path');
+      debugPrint(
+        'SaintsRepository: Month file not found or failed to parse: $path',
+      );
     }
   }
 
@@ -101,7 +103,8 @@ class SaintsRepository {
     return null;
   }
 
-  DailySaintsEntry? entryForToday({DateTime? now}) => entryForDate(now ?? DateTime.now());
+  DailySaintsEntry? entryForToday({DateTime? now}) =>
+      entryForDate(now ?? DateTime.now());
 
   List<SaintModel> getAllSaints() {
     final Map<String, SaintModel> uniqueSaints = {};
@@ -132,7 +135,9 @@ class SaintsRepository {
     final q = query.toLowerCase().trim();
     return all.where((saint) {
       final nameMatches = saint.name.toLowerCase().contains(q);
-      final patronageMatches = saint.patronage.any((p) => p.toLowerCase().contains(q));
+      final patronageMatches = saint.patronage.any(
+        (p) => p.toLowerCase().contains(q),
+      );
       final tagMatches = saint.tags.any((t) => t.toLowerCase().contains(q));
 
       return nameMatches || patronageMatches || tagMatches;

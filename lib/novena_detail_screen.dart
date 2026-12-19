@@ -65,11 +65,11 @@ class NovenaData {
 
     return List.generate(
       9,
-          (i) => NovenaDayContent(
+      (i) => NovenaDayContent(
         dayNumber: i + 1,
         theme: "Day ${i + 1}: Grace & Intentions",
         prayer:
-        "O Lord, as we reflect on $title during Day ${i + 1}, we place our humble prayer and heart's desires into Your holy hands. Amen.",
+            "O Lord, as we reflect on $title during Day ${i + 1}, we place our humble prayer and heart's desires into Your holy hands. Amen.",
       ),
     );
   }
@@ -100,7 +100,7 @@ class NovenaData {
         dayNumber: 1,
         theme: "First Day - All Mankind, Especially Sinners",
         prayer:
-        '"Today bring to Me all mankind, especially all sinners, and immerse them in the ocean of My mercy. In this way you will console Me in the bitter grief into which the loss of souls plunges Me."\n\n'
+            '"Today bring to Me all mankind, especially all sinners, and immerse them in the ocean of My mercy. In this way you will console Me in the bitter grief into which the loss of souls plunges Me."\n\n'
             'Most Merciful Jesus, whose very nature it is to have compassion on us and to forgive us, do not look upon our sins but upon our trust which we place in Your infinite goodness. Receive us all into the abode of Your Most Compassionate Heart, and never let us escape from It. We beg this of You by Your love which unites You to the Father and the Holy Spirit.\n\n'
             'Eternal Father, turn Your merciful gaze upon all mankind and especially upon poor sinners, all enfolded in the Most Compassionate Heart of Jesus. For the sake of His sorrowful Passion show us Your mercy, that we may praise the omnipotence of Your mercy for ever and ever. Amen.',
       ),
@@ -108,7 +108,7 @@ class NovenaData {
         dayNumber: 2,
         theme: "Second Day - Souls of Priests & Religious",
         prayer:
-        '"Today bring to Me the Souls of Priests and Religious, and immerse them in My unfathomable mercy. It was they who gave me strength to endure My bitter Passion. Through them as through channels My mercy flows out upon mankind."\n\n'
+            '"Today bring to Me the Souls of Priests and Religious, and immerse them in My unfathomable mercy. It was they who gave me strength to endure My bitter Passion. Through them as through channels My mercy flows out upon mankind."\n\n'
             'Most Merciful Jesus, from whom comes all that is good, increase Your grace in men and women consecrated to Your service, that they may perform worthy works of mercy; and that all who see them may glorify the Father of Mercy who is in heaven.\n\n'
             'Eternal Father, turn Your merciful gaze upon the company of chosen ones in Your vineyard -- upon the souls of priests and religious; and endow them with the strength of Your blessing. For the love of the Heart of Your Son in which they are enfolded, impart to them Your power and light, that they may be able to guide others in the way of salvation and with one voice sing praise to Your boundless mercy for ages without end. Amen.',
       ),
@@ -116,7 +116,7 @@ class NovenaData {
         dayNumber: 3,
         theme: "Third Day - Devout & Faithful Souls",
         prayer:
-        '"Today bring to Me all Devout and Faithful Souls, and immerse them in the ocean of My mercy. These souls brought me consolation on the Way of the Cross. They were a drop of consolation in the midst of an ocean of bitterness."\n\n'
+            '"Today bring to Me all Devout and Faithful Souls, and immerse them in the ocean of My mercy. These souls brought me consolation on the Way of the Cross. They were a drop of consolation in the midst of an ocean of bitterness."\n\n'
             'Most Merciful Jesus, from the treasury of Your mercy, You impart Your graces in great abundance to each and all. Receive us into the abode of Your Most Compassionate Heart and never let us escape from It. We beg this grace of You by that most wondrous love for the heavenly Father with which Your Heart burns so fiercely.\n\n'
             'Eternal Father, turn Your merciful gaze upon faithful souls, as upon the inheritance of Your Son. For the sake of His sorrowful Passion, grant them Your blessing and surround them with Your constant protection. Thus may they never fail in love or lose the treasure of the holy faith, but rather, with all the hosts of Angels and Saints, may they glorify Your boundless mercy for endless ages. Amen.',
       ),
@@ -124,7 +124,7 @@ class NovenaData {
         dayNumber: 4,
         theme: "Fourth Day - Those Who Do Not Believe in God",
         prayer:
-        '"Today bring to Me those who do not believe in God and those who do not know Me, I was thinking also of them during My bitter Passion, and their future zeal comforted My Heart. Immerse them in the ocean of My mercy."\n\n'
+            '"Today bring to Me those who do not believe in God and those who do not know Me, I was thinking also of them during My bitter Passion, and their future zeal comforted My Heart. Immerse them in the ocean of My mercy."\n\n'
             'Most compassionate Jesus, You are the Light of the whole world. Receive into the abode of Your Most Compassionate Heart the souls of those who do not believe in God and of those who as yet do not know You. Let the rays of Your grace enlighten them that they, too, together with us, may extol Your wonderful mercy; and do not let them escape from the abode which is Your Most Compassionate Heart.\n\n'
             'Eternal Father, turn Your merciful gaze upon the souls of those who do not believe in You, and of those who as yet do not know You, but who are enclosed in the Most Compassionate Heart of Jesus. Draw them to the light of the Gospel. These souls do not know what great happiness it is to love You. Grant that they, too, may extol the generosity of Your mercy for endless ages. Amen.',
       ),
@@ -132,7 +132,7 @@ class NovenaData {
         dayNumber: 5,
         theme: "Fifth Day - Those Who Separated Themselves From My Church",
         prayer:
-        '"Today bring to Me the Souls of those who have separated themselves from My Church, and immerse them in the ocean of My mercy. During My bitter Passion they tore at My Body and Heart, that is, My Church. As they return to unity with the Church My wounds heal and in this way they alleviate My Passion."\n\n'
+            '"Today bring to Me the Souls of those who have separated themselves from My Church, and immerse them in the ocean of My mercy. During My bitter Passion they tore at My Body and Heart, that is, My Church. As they return to unity with the Church My wounds heal and in this way they alleviate My Passion."\n\n'
             'Most Merciful Jesus, Goodness Itself, You do not refuse light to those who seek it of You. Receive into the abode of Your Most Compassionate Heart the souls of those who have separated themselves from Your Church. Draw them by Your light into the unity of the Church, and do not let them escape from the abode of Your Most Compassionate Heart; but bring it about that they, too, come to glorify the generosity of Your mercy.\n\n'
             'Eternal Father, turn Your merciful gaze upon the souls of those who have separated themselves from Your Son\'s Church, who have squandered Your blessings and misused Your graces by obstinately persisting in their errors. Do not look upon their errors, but upon the love of Your own Son and upon His bitter Passion, which He underwent for their sake, since they, too, are enclosed in His Most Compassionate Heart. Bring it about that they also may glorify Your great mercy for endless ages. Amen.',
       ),
@@ -140,7 +140,7 @@ class NovenaData {
         dayNumber: 6,
         theme: "Sixth Day - Meek and Humble Souls and Little Children",
         prayer:
-        '"Today bring to Me the Meek and Humble Souls and the Souls of Little Children, and immerse them in My mercy. These souls most closely resemble My Heart. They strengthened Me during My bitter agony. I saw them as earthly Angels, who will keep vigil at My altars. I pour out upon them whole torrents of grace. I favor humble souls with My confidence."\n\n'
+            '"Today bring to Me the Meek and Humble Souls and the Souls of Little Children, and immerse them in My mercy. These souls most closely resemble My Heart. They strengthened Me during My bitter agony. I saw them as earthly Angels, who will keep vigil at My altars. I pour out upon them whole torrents of grace. I favor humble souls with My confidence."\n\n'
             'Most Merciful Jesus, You yourself have said, "Learn from Me for I am meek and humble of heart." Receive into the abode of Your Most Compassionate Heart all meek and humble souls and the souls of little children. These souls send all heaven into ecstasy and they are the heavenly Father\'s favorites. They are a sweet-smelling bouquet before the throne of God; God Himself takes delight in their fragrance. These souls have a permanent abode in Your Most Compassionate Heart, O Jesus, and they unceasingly sing out a hymn of love and mercy.\n\n'
             'Eternal Father, turn Your merciful gaze upon meek souls, upon humble souls, and upon little children who are enfolded in the abode which is the Most Compassionate Heart of Jesus. These souls bear the closest resemblance to Your Son. Their fragrance rises from the earth and reaches Your very throne. Father of mercy and of all goodness, I beg You by the love You bear these souls and by the delight You take in them: Bless the whole world, that all souls together may sing out the praises of Your mercy for endless ages. Amen.',
       ),
@@ -148,7 +148,7 @@ class NovenaData {
         dayNumber: 7,
         theme: "Seventh Day - Souls Who Venerate & Glorify My Mercy",
         prayer:
-        '"Today bring to Me the Souls who especially venerate and glorify My Mercy, and immerse them in My mercy. These souls sorrowed most over my Passion and entered most deeply into My spirit. They are living images of My Compassionate Heart. These souls will shine with a special brightness in the next life. Not one of them will go into the fire of hell. I shall particularly defend each one of them at the hour of death."\n\n'
+            '"Today bring to Me the Souls who especially venerate and glorify My Mercy, and immerse them in My mercy. These souls sorrowed most over my Passion and entered most deeply into My spirit. They are living images of My Compassionate Heart. These souls will shine with a special brightness in the next life. Not one of them will go into the fire of hell. I shall particularly defend each one of them at the hour of death."\n\n'
             'Most Merciful Jesus, whose Heart is Love Itself, receive into the abode of Your Most Compassionate Heart the souls of those who particularly extol and venerate the greatness of Your mercy. These souls are mighty with the very power of God Himself. In the midst of all afflictions and adversities they go forward, confident of Your mercy; and united to You, O Jesus, they carry all mankind on their shoulders. These souls will not be judged severely, but Your mercy will embrace them as they depart from this life.\n\n'
             'Eternal Father, turn Your merciful gaze upon the souls who glorify and venerate Your greatest attribute, that of Your fathomless mercy, and who are enclosed in the Most Compassionate Heart of Jesus. These souls are a living Gospel; their hands are full of deeds of mercy, and their hearts, overflowing with joy, sing a canticle of mercy to You, O Most High!\n\n'
             'Show them Your mercy according to the hope and trust they have placed in You. Let there be accomplished in them the promise of Jesus, who said to them that during their life, but especially at the hour of death, the souls who will venerate this fathomless mercy of His, He, Himself, will defend as His glory. Amen.',
@@ -157,7 +157,7 @@ class NovenaData {
         dayNumber: 8,
         theme: "Eighth Day - Souls in the Prison of Purgatory",
         prayer:
-        '"Today bring to Me the Souls who are in the prison of Purgatory, and immerse them in the abyss of My mercy. Let the torrents of My Blood cool down their scorching flames. All these souls are greatly loved by Me. They are making retribution to My justice. It is in your power to bring them relief. Draw all the indulgences from the treasury of My Church and offer them on their behalf. Oh, if you only knew the torments they suffer, you would continually offer for them the alms of the spirit and pay off their debt to My justice."\n\n'
+            '"Today bring to Me the Souls who are in the prison of Purgatory, and immerse them in the abyss of My mercy. Let the torrents of My Blood cool down their scorching flames. All these souls are greatly loved by Me. They are making retribution to My justice. It is in your power to bring them relief. Draw all the indulgences from the treasury of My Church and offer them on their behalf. Oh, if you only knew the torments they suffer, you would continually offer for them the alms of the spirit and pay off their debt to My justice."\n\n'
             'Most Merciful Jesus, You Yourself have said that You desire mercy; so I bring into the abode of Your Most Compassionate Heart the souls in Purgatory, souls who are very dear to You, and yet, who must make retribution to Your justice. May the streams of Blood and Water which gushed forth from Your Heart put out the flames of Purgatory, that there, too, the power of Your mercy may be celebrated.\n\n'
             'Eternal Father, turn Your merciful gaze upon the souls suffering in Purgatory, who are enfolded in the Most Compassionate Heart of Jesus. I beg You, by the sorrowful Passion of Jesus Your Son, and by all the bitterness with which His most sacred Soul was flooded: Manifest Your mercy to the souls who are under Your just scrutiny. Look upon them in no other way but only through the Wounds of Jesus, Your dearly beloved Son; for we firmly believe that there is no limit to Your goodness and compassion. Amen.',
       ),
@@ -165,7 +165,7 @@ class NovenaData {
         dayNumber: 9,
         theme: "Ninth Day - Lukewarm Souls",
         prayer:
-        '"Today bring to Me the Souls who have become Lukewarm, and immerse them in the abyss of My mercy. These souls wound My Heart most painfully. My soul suffered the most dreadful loathing in the Garden of Olives because of lukewarm souls. They were the reason I cried out: \'Father, take this cup away from Me, if it be Your will.\' For them, the last hope of salvation is to run to My mercy."\n\n'
+            '"Today bring to Me the Souls who have become Lukewarm, and immerse them in the abyss of My mercy. These souls wound My Heart most painfully. My soul suffered the most dreadful loathing in the Garden of Olives because of lukewarm souls. They were the reason I cried out: \'Father, take this cup away from Me, if it be Your will.\' For them, the last hope of salvation is to run to My mercy."\n\n'
             'Most compassionate Jesus, You are Compassion Itself. I bring lukewarm souls into the abode of Your Most Compassionate Heart. In this fire of Your pure love, let these tepid souls who, like corpses, filled You with such deep loathing, be once again set aflame. O Most Compassionate Jesus, exercise the omnipotence of Your mercy and draw them into the very ardor of Your love, and bestow upon them the gift of holy love, for nothing is beyond Your power.\n\n'
             'Eternal Father, turn Your merciful gaze upon lukewarm souls who are nonetheless enfolded in the Most Compassionate Heart of Jesus. Father of Mercy, I beg You by the bitter Passion of Your Son and by His three-hour agony on the Cross: Let them, too, glorify the abyss of Your mercy. Amen.',
       ),
@@ -175,7 +175,7 @@ class NovenaData {
         dayNumber: 1,
         theme: "Day 1: Resting in the Heart of Jesus",
         prayer:
-        "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n"
+            "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n"
             "O Sacred Heart of Jesus, on this first day, I place my trust in Your infinite love. You invite all who labor and are heavy burdened to come to You for rest. Lord, take my worries, my doubts, and my intentions into Your Heart.\n\n"
             "• Our Father... • Hail Mary... • Glory be...\n"
             "Sacred Heart of Jesus, I place all my trust in You. Amen.",
@@ -184,7 +184,7 @@ class NovenaData {
         dayNumber: 2,
         theme: "Day 2: Trusting in Divine Mercy",
         prayer:
-        "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n"
+            "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n"
             "Sacred Heart of Jesus, on this second day, I seek the grace of complete confidence in Your divine will. When obstacles arise and my faith feels weak, draw my soul closer to the burning furnace of Your charity.\n\n"
             "• Our Father... • Hail Mary... • Glory be...\n"
             "Sacred Heart of Jesus, I place all my trust in You. Amen.",
@@ -193,7 +193,7 @@ class NovenaData {
         dayNumber: 3,
         theme: "Day 3: Healing of Our Weaknesses",
         prayer:
-        "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n"
+            "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n"
             "Lord Jesus, Your Sacred Heart was wounded for our transgressions. Today I ask for spiritual healing and forgiveness. Cleanse my heart from sin and fill it with peace, patience, and purity.\n\n"
             "• Our Father... • Hail Mary... • Glory be...\n"
             "Sacred Heart of Jesus, I place all my trust in You. Amen.",
@@ -202,7 +202,7 @@ class NovenaData {
         dayNumber: 4,
         theme: "Day 4: Growth in Charity and Love",
         prayer:
-        "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n"
+            "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n"
             "O Most Holy Heart of Jesus, teach me to love others as You have loved us. Remove all selfishness, pride, and resentment from my life, and let Your divine love shine through my daily actions.\n\n"
             "• Our Father... • Hail Mary... • Glory be...\n"
             "Sacred Heart of Jesus, I place all my trust in You. Amen.",
@@ -211,7 +211,7 @@ class NovenaData {
         dayNumber: 5,
         theme: "Day 5: Strength in Times of Trial",
         prayer:
-        "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n"
+            "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n"
             "Sacred Heart of Jesus, You experienced suffering and loneliness in the Garden of Olives. Give me courage when I face trials, and remind me that You walk with me through every shadow.\n\n"
             "• Our Father... • Hail Mary... • Glory be...\n"
             "Sacred Heart of Jesus, I place all my trust in You. Amen.",
@@ -220,7 +220,7 @@ class NovenaData {
         dayNumber: 6,
         theme: "Day 6: Peace for Our Families",
         prayer:
-        "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n"
+            "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n"
             "O Jesus, King and Center of all hearts, I consecrate my home and family to Your Sacred Heart. Bring unity, peace, and understanding into our relationships, and protect us from all harm.\n\n"
             "• Our Father... • Hail Mary... • Glory be...\n"
             "Sacred Heart of Jesus, I place all my trust in You. Amen.",
@@ -229,7 +229,7 @@ class NovenaData {
         dayNumber: 7,
         theme: "Day 7: Surrender of Our Intentions",
         prayer:
-        "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n"
+            "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n"
             "Loving Savior, today I surrender all my anxiety regarding the answer to my prayer. I lay my deepest longings at the foot of Your Cross, trusting that Your divine wisdom knows what is best for my soul.\n\n"
             "• Our Father... • Hail Mary... • Glory be...\n"
             "Sacred Heart of Jesus, I place all my trust in You. Amen.",
@@ -238,7 +238,7 @@ class NovenaData {
         dayNumber: 8,
         theme: "Day 8: Persevering Faith and Hope",
         prayer:
-        "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n"
+            "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n"
             "Sacred Heart of Jesus, keep my hope steadfast as I near the end of this novena. Grant me the gift of final perseverance, that I may remain faithful to You through all stages of my life journey.\n\n"
             "• Our Father... • Hail Mary... • Glory be...\n"
             "Sacred Heart of Jesus, I place all my trust in You. Amen.",
@@ -247,7 +247,7 @@ class NovenaData {
         dayNumber: 9,
         theme: "Day 9: Thanksgiving and Consecration",
         prayer:
-        "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n"
+            "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n"
             "O Sacred Heart of Jesus, on this final day, I thank You for Your endless mercies and for listening to my prayer. I consecrate my heart, my mind, and my entire life to Your service now and forever.\n\n"
             "• Our Father... • Hail Mary... • Glory be...\n"
             "Sacred Heart of Jesus, I place all my trust in You. Amen.",
@@ -259,9 +259,15 @@ class NovenaData {
           dayNumber: i,
           theme: "Day $i: Holiness of the Holy House",
           prayer:
-          "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n"
+              "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n"
               "O Blessed Virgin Mary, Queen of Loreto, whose holy home was sanctified by the presence of Jesus and Joseph, look with maternal tenderness upon our families and communities today.\n\n"
-              "On this $i${i == 1 ? 'st' : i == 2 ? 'nd' : i == 3 ? 'rd' : 'th'} day of our novena, we pray that you instill in our homes the virtues of love, humility, and obedience that filled your dwelling in Nazareth. Protect our households from every spiritual and physical danger.\n\n"
+              "On this $i${i == 1
+                  ? 'st'
+                  : i == 2
+                  ? 'nd'
+                  : i == 3
+                  ? 'rd'
+                  : 'th'} day of our novena, we pray that you instill in our homes the virtues of love, humility, and obedience that filled your dwelling in Nazareth. Protect our households from every spiritual and physical danger.\n\n"
               "• Our Father... • Hail Mary... • Glory be...\n\n"
               "Our Lady of Loreto, pray for our families and guide our steps toward eternal life. Amen.",
         ),
@@ -272,9 +278,15 @@ class NovenaData {
           dayNumber: i,
           theme: "Day $i: Healing and Immaculate Grace",
           prayer:
-          "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n"
+              "In the name of the Father, and of the Son, and of the Holy Spirit. Amen.\n\n"
               "O Immaculate Virgin Mary, Our Lady of Lourdes, refuge of the sick and comfort of the afflicted, we turn to your immaculate heart with complete trust.\n\n"
-              "On this $i${i == 1 ? 'st' : i == 2 ? 'nd' : i == 3 ? 'rd' : 'th'} day of our novena, intercede before your Divine Son for our physical and spiritual healing. Pour forth streams of grace upon all who suffer in body or spirit across our parishes and the world.\n\n"
+              "On this $i${i == 1
+                  ? 'st'
+                  : i == 2
+                  ? 'nd'
+                  : i == 3
+                  ? 'rd'
+                  : 'th'} day of our novena, intercede before your Divine Son for our physical and spiritual healing. Pour forth streams of grace upon all who suffer in body or spirit across our parishes and the world.\n\n"
               "• Our Father... • Hail Mary... • Glory be...\n\n"
               "Our Lady of Lourdes, health of the sick and mother of mercy, pray for us. Amen.",
         ),
@@ -283,13 +295,13 @@ class NovenaData {
 }
 
 void openNovenaDetailScreen(
-    BuildContext context, {
-      required String title,
-      required String novenaImage,
-      int targetDay = 1,
-      bool autoStart = false,
-      VoidCallback? onProgressUpdated,
-    }) {
+  BuildContext context, {
+  required String title,
+  required String novenaImage,
+  int targetDay = 1,
+  bool autoStart = false,
+  VoidCallback? onProgressUpdated,
+}) {
   Navigator.push(
     context,
     MaterialPageRoute(
@@ -360,11 +372,12 @@ class _NovenaDetailScreenState extends State<NovenaDetailScreen> {
   }
 
   Future<void> _loadSavedProgress() async {
-    final savedCompletedDays =
-    await DatabaseHelper.instance.getCompletedDaysForNovena(widget.title);
+    final savedCompletedDays = await DatabaseHelper.instance
+        .getCompletedDaysForNovena(widget.title);
 
-    final intentions = await DatabaseHelper.instance
-        .getIntentions(category: 'Novena_${widget.title}');
+    final intentions = await DatabaseHelper.instance.getIntentions(
+      category: 'Novena_${widget.title}',
+    );
 
     if (!mounted) return;
 
@@ -434,18 +447,16 @@ class _NovenaDetailScreenState extends State<NovenaDetailScreen> {
     _scrollToActiveDay();
 
     final l10n = AppLocalizations.of(context);
-    AppToast.info(
-      context,
-      l10n.novenaProgressReset(widget.title),
-    );
+    AppToast.info(context, l10n.novenaProgressReset(widget.title));
   }
 
   Future<void> _saveIntention() async {
     final text = intentionController.text.trim();
     final category = 'Novena_${widget.title}';
 
-    final existingIntentions =
-    await DatabaseHelper.instance.getIntentions(category: category);
+    final existingIntentions = await DatabaseHelper.instance.getIntentions(
+      category: category,
+    );
 
     for (final record in existingIntentions) {
       final int existingId = record['id'] as int;
@@ -502,7 +513,8 @@ class _NovenaDetailScreenState extends State<NovenaDetailScreen> {
               TextButton(
                 onPressed: () => Navigator.pop(ctx, false),
                 child: Text(
-                    'Go to ${unprayedDays.length == 1 ? "Day" : "Earliest Day"} ${unprayedDays.first}'),
+                  'Go to ${unprayedDays.length == 1 ? "Day" : "Earliest Day"} ${unprayedDays.first}',
+                ),
               ),
               ElevatedButton(
                 onPressed: () => Navigator.pop(ctx, true),
@@ -576,14 +588,14 @@ class _NovenaDetailScreenState extends State<NovenaDetailScreen> {
     final storyText = NovenaData.getStoryForTitle(widget.title);
 
     final activeDayData = widget.days.firstWhere(
-          (d) => d.dayNumber == currentDay,
+      (d) => d.dayNumber == currentDay,
       orElse: () => widget.days.isNotEmpty
           ? widget.days.first
           : NovenaDayContent(
-        dayNumber: currentDay,
-        theme: "Day $currentDay Intention",
-        prayer: "O Lord, hear our prayer...",
-      ),
+              dayNumber: currentDay,
+              theme: "Day $currentDay Intention",
+              prayer: "O Lord, hear our prayer...",
+            ),
     );
 
     return PopScope(
@@ -620,8 +632,10 @@ class _NovenaDetailScreenState extends State<NovenaDetailScreen> {
                     backgroundColor: Colors.black38,
                     child: IconButton(
                       tooltip: 'Reset Novena',
-                      icon: Icon(Icons.refresh_rounded,
-                          color: theme.colorScheme.error),
+                      icon: Icon(
+                        Icons.refresh_rounded,
+                        color: theme.colorScheme.error,
+                      ),
                       onPressed: () async {
                         final bool? confirm = await showDialog<bool>(
                           context: context,
@@ -643,7 +657,8 @@ class _NovenaDetailScreenState extends State<NovenaDetailScreen> {
                                 child: Text(
                                   'Reset',
                                   style: TextStyle(
-                                      color: theme.colorScheme.onError),
+                                    color: theme.colorScheme.onError,
+                                  ),
                                 ),
                               ),
                             ],
@@ -659,8 +674,10 @@ class _NovenaDetailScreenState extends State<NovenaDetailScreen> {
                 CircleAvatar(
                   backgroundColor: Colors.black38,
                   child: IconButton(
-                    icon: const Icon(Icons.text_decrease_rounded,
-                        color: Colors.white),
+                    icon: const Icon(
+                      Icons.text_decrease_rounded,
+                      color: Colors.white,
+                    ),
                     onPressed: () {
                       if (fontSize > 12) setState(() => fontSize -= 2);
                     },
@@ -670,8 +687,10 @@ class _NovenaDetailScreenState extends State<NovenaDetailScreen> {
                 CircleAvatar(
                   backgroundColor: Colors.black38,
                   child: IconButton(
-                    icon: const Icon(Icons.text_increase_rounded,
-                        color: Colors.white),
+                    icon: const Icon(
+                      Icons.text_increase_rounded,
+                      color: Colors.white,
+                    ),
                     onPressed: () {
                       if (fontSize < 26) setState(() => fontSize += 2);
                     },
@@ -680,8 +699,11 @@ class _NovenaDetailScreenState extends State<NovenaDetailScreen> {
                 const SizedBox(width: 12),
               ],
               flexibleSpace: FlexibleSpaceBar(
-                titlePadding:
-                const EdgeInsets.only(left: 16, bottom: 16, right: 60),
+                titlePadding: const EdgeInsets.only(
+                  left: 16,
+                  bottom: 16,
+                  right: 60,
+                ),
                 title: Text(
                   widget.title,
                   maxLines: 1,
@@ -702,8 +724,11 @@ class _NovenaDetailScreenState extends State<NovenaDetailScreen> {
                       alignment: Alignment.topCenter,
                       errorBuilder: (context, error, stackTrace) => Container(
                         color: theme.colorScheme.primaryContainer,
-                        child: Icon(Icons.church_rounded,
-                            size: 64, color: primaryAccent),
+                        child: Icon(
+                          Icons.church_rounded,
+                          size: 64,
+                          color: primaryAccent,
+                        ),
                       ),
                     ),
                     Container(
@@ -799,9 +824,10 @@ class _NovenaDetailScreenState extends State<NovenaDetailScreen> {
                           value: completedDays.length / 9,
                           minHeight: 4,
                           backgroundColor:
-                          theme.colorScheme.surfaceContainerHighest,
-                          valueColor:
-                          AlwaysStoppedAnimation<Color>(primaryAccent),
+                              theme.colorScheme.surfaceContainerHighest,
+                          valueColor: AlwaysStoppedAnimation<Color>(
+                            primaryAccent,
+                          ),
                         ),
                       ),
                     ),
@@ -823,11 +849,7 @@ class _NovenaDetailScreenState extends State<NovenaDetailScreen> {
                   const SizedBox(height: 20),
                   Row(
                     children: [
-                      Container(
-                        width: 3,
-                        height: 14,
-                        color: primaryAccent,
-                      ),
+                      Container(width: 3, height: 14, color: primaryAccent),
                       const SizedBox(width: 8),
                       Text(
                         'DAY $currentDay INTENTION',
@@ -909,11 +931,11 @@ class _NovenaDetailScreenState extends State<NovenaDetailScreen> {
   }
 
   Widget _buildDropCapBody(
-      String text,
-      Color textBodyColor,
-      Color dropColor,
-      double bodyFontSize,
-      ) {
+    String text,
+    Color textBodyColor,
+    Color dropColor,
+    double bodyFontSize,
+  ) {
     final trimmedText = text.trim();
     if (trimmedText.isEmpty) return const SizedBox.shrink();
 
@@ -1017,8 +1039,9 @@ class _DaySelectorHeader extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: kNovenaFontFamily,
                       fontSize: 13,
-                      fontWeight:
-                      isSelected ? FontWeight.bold : FontWeight.w500,
+                      fontWeight: isSelected
+                          ? FontWeight.bold
+                          : FontWeight.w500,
                       color: isSelected
                           ? theme.colorScheme.onPrimary
                           : textBodyColor,
@@ -1066,9 +1089,7 @@ class _PersonalIntentionCard extends StatelessWidget {
       color: theme.colorScheme.surfaceContainer,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: BorderSide(
-          color: primaryAccent.withValues(alpha: 0.3),
-        ),
+        side: BorderSide(color: primaryAccent.withValues(alpha: 0.3)),
       ),
       child: Padding(
         padding: const EdgeInsets.all(12),
